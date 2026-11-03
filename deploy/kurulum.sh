@@ -121,12 +121,13 @@ adim_nginx() {
   systemctl reload nginx
   tamam "nginx yeniden yüklendi"
   # "reload" beklemeden döner; nginx yeni ayarı birkaç saniye içinde yükler. En çok 10 sn denenir.
+  # Yalnızca "200" yetmez: yeni ayar yüklenmeden önce nginx'in varsayılan sitesi de 200 döner. Sitenin kendi cevabı beklenir.
   local k=""
   for _ in $(seq 1 10); do
-    k="$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $ALAN" http://127.0.0.1/)"
-    [ "$k" = "200" ] && break; sleep 1
+    k="$(curl -s -H "Host: $ALAN" http://127.0.0.1/)"
+    [ "$k" = "Veli Akademisi çalışıyor." ] && break; sleep 1
   done
-  [ "$k" = "200" ] && tamam "site açılıyor (200)" || dur "site açılmadı (gelen: $k; cevap: $(curl -s -H "Host: $ALAN" http://127.0.0.1/ | head -c 120 | tr '\n' ' '); etkin siteler: $(ls /etc/nginx/sites-enabled | tr '\n' ' '); nginx.conf içerir: $(grep -E '^\s*include' /etc/nginx/nginx.conf | tr -s ' ' | tr '\n' ' '))."
+  [ "$k" = "Veli Akademisi çalışıyor." ] && tamam "site açılıyor" || dur "site açılmadı (cevap: $(printf '%s' "$k" | head -c 120 | tr '\n' ' '); etkin siteler: $(ls /etc/nginx/sites-enabled | tr '\n' ' '); nginx.conf içerir: $(grep -E '^\s*include' /etc/nginx/nginx.conf | tr -s ' ' | tr '\n' ' '))."
 }
 
 adim_https() {

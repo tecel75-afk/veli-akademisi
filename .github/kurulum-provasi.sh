@@ -21,7 +21,8 @@ $K uygulama "$PAKET"
 kontrol "servis çalışıyor" active "$(systemctl is-active veliakademisi)"
 kontrol "servis kendi kullanıcısıyla çalışıyor" veliakademisi "$(ps -o user= -p "$(systemctl show -p MainPID --value veliakademisi)" | tr -d ' ')"
 $K nginx
-kontrol "ana sayfa şifresiz açılıyor" "Veli Akademisi çalışıyor." "$(curl -s "${A[@]}" http://127.0.0.1/)"
+kontrol "sağlık adresi şifresiz cevap veriyor" "Veli Akademisi çalışıyor." "$(curl -s "${A[@]}" http://127.0.0.1/saglik)"
+if curl -s "${A[@]}" http://127.0.0.1/ | gq "Okul yöneticisi girişi"; then kontrol "ana sayfa (tanıtım) şifresiz açılıyor" var var; else kontrol "ana sayfa (tanıtım) şifresiz açılıyor" var yok; fi
 
 printf 'Prova Yönetici\nprova\nprova-yonetici-123\n' | $K yonetici
 OKUL="$($K okul-ekle "Prova Okulu" | sed -n 's/^Okul no: //p')"
@@ -88,7 +89,7 @@ kontrol "güncellemeden sonra oturum sürüyor (anahtarlar korunmuş)" 200 "$(ko
 # Bozuk paket: kurulmamalı, eski sürüm çalışmaya devam etmeli
 printf 'bozuk' > "$S/bozuk.zip"
 kontrol "bozuk paket kurulmaz (hata koduyla durur)" evet "$(/usr/local/sbin/veliakademisi-guncelle "$S/bozuk.zip" >/dev/null 2>&1 && echo hayır || echo evet)"
-kontrol "bozuk paketten sonra site çalışıyor" "Veli Akademisi çalışıyor." "$(curl -s http://127.0.0.1:5080/)"
+kontrol "bozuk paketten sonra site çalışıyor" "Veli Akademisi çalışıyor." "$(curl -s http://127.0.0.1:5080/saglik)"
 
 $K durum
 [ $hata -eq 0 ] || { echo "SONUÇ: kurulum provasında tutmayan kontroller var."; exit 1; }

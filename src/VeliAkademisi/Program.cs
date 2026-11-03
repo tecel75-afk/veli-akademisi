@@ -114,8 +114,9 @@ app.Use(async (http, sonraki) =>
     await sonraki();
 });
 
-// "/" adresine gelen isteğe düz bir yazıyla cevap ver (geçici).
-app.MapGet("/", () => "Veli Akademisi çalışıyor.");
+// Sağlık denetimi: kurulum ve güncelleme betikleri sitenin çalıştığını bu adresten anlar.
+// Ana adres ("/") kısa tanıtım sayfasıdır (Pages/Index.cshtml).
+app.MapGet("/saglik", () => "Veli Akademisi çalışıyor.");
 
 // wwwroot klasöründeki dosyalar (kanca.js, moduller.js) doğrudan sunulur.
 app.UseStaticFiles();

@@ -105,7 +105,11 @@ trap 'kill "$SITE_PID" 2>/dev/null || true; wait "$SITE_PID" 2>/dev/null || true
 for i in $(seq 1 30); do curl -s "$ADRES/" > /dev/null && break; sleep 1; done
 
 echo "4) Kontroller"
-kontrol "ana sayfa yazısı" "Veli Akademisi çalışıyor." "$(curl -s "$ADRES/")"
+kontrol "sağlık adresi yazısı" "Veli Akademisi çalışıyor." "$(curl -s "$ADRES/saglik")"
+ANA="$(curl -s "$ADRES/")"
+kontrol "ana sayfa (tanıtım) açılıyor" 200 "$(durum "$ADRES/")"
+if printf '%s' "$ANA" | gq "Okul yöneticisi girişi"; then kontrol "ana sayfada yönetici girişi bağlantısı" var var; else kontrol "ana sayfada yönetici girişi bağlantısı" var yok; fi
+if printf '%s' "$ANA" | gq "<title>Veli Akademisi</title>"; then kontrol "ana sayfada uygulama adı" var var; else kontrol "ana sayfada uygulama adı" var yok; fi
 TABLOLAR="$(python3 -c "import sqlite3,sys; print(','.join(sorted(r[0] for r in sqlite3.connect(sys.argv[1]).execute(\"select name from sqlite_master where type='table' and name not like 'sqlite_%'\"))))" "$VeriTabani__Yol")"
 kontrol "veritabanı tabloları (şema güncelleme kaydıyla)" "Cevaplar,Ilerlemeler,Kullanicilar,Okullar,Veliler,__EFMigrationsHistory,__EFMigrationsLock" "$TABLOLAR"
 kontrol "şema güncellemeleri kaydedildi" "20261028103255_IlkSema,20261028104055_CokOkul" "$(python3 -c "import sqlite3,sys; print(','.join(r[0] for r in sqlite3.connect(sys.argv[1]).execute('select MigrationId from __EFMigrationsHistory order by MigrationId')))" "$VeriTabani__Yol")"

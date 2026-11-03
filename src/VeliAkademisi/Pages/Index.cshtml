@@ -1,0 +1,56 @@
+@page "/"
+@inject Microsoft.Extensions.Configuration.IConfiguration Ayarlar
+@{
+    // Sitenin ana adresi: kısa tanıtım. Veliler buraya değil, kendi bağlantılarıyla (/v/kod) gelir.
+    // Uygulama adı yapılandırmadan gelir ("Uygulama:Ad"); ad kesinleşince yalnızca ayar değişir.
+    Layout = null;
+    var ad = Ayarlar["Uygulama:Ad"] is { Length: > 0 } a ? a : "Veli Akademisi";
+}
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@ad</title>
+  <link rel="icon" href="/simge/simge-192.png">
+  <link rel="apple-touch-icon" href="/simge/simge-180.png">
+  <link rel="stylesheet" href="/yazitipleri/yazitipleri.css">
+  <style>
+    /* Renkler ve yazı tipleri hikâye sayfalarıyla aynı. */
+    :root{--bg:#EEF2F1;--surface:#FFFFFF;--ink:#1E2B2E;--muted:#5B6B6E;--accent:#1E6B66;--accent-ink:#FFFFFF;--line:#D5DEDC;--soft:#E2EEEC}
+    @@media (prefers-color-scheme: dark){:root{--bg:#121A1B;--surface:#1B2628;--ink:#E8EFEE;--muted:#A3B3B2;
+      --accent:#5FB7AE;--accent-ink:#0E1A1A;--line:#2C3A3C;--soft:#22322F;color-scheme:dark}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.55}
+    .kap{max-width:640px;margin:0 auto;padding:40px 20px 32px}
+    .simge{width:96px;height:96px;border-radius:22px;display:block}
+    h1{font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1.1;color:var(--accent);margin:20px 0 12px}
+    .giris{font-size:20px;font-weight:700;margin:0 0 16px}
+    p{margin:0 0 14px}
+    .kart{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:24px 0}
+    .kart h2{font-size:18px;margin:0 0 6px}
+    .kart p{margin:0;color:var(--muted)}
+    .btn{display:inline-block;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 20px;background:var(--accent);color:var(--accent-ink)}
+    .alt{margin-top:40px;font-size:14px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main class="kap">
+    <img class="simge" src="/simge/simge-192.png" alt="">
+    <h1>@ad</h1>
+    <p class="giris">Özel gereksinimli çocuğu olan ailelere telefonlarından ulaşan bir destek.</p>
+    <p>Veliler sekiz kısa, sesli hikâye dinler. Hikâyelerde zor bir durumu yaşayan bir aile, benzer bir durumu
+      çözmüş başka bir aile ve çözümün evde nasıl uygulandığı anlatılır. Hikâye yer yer durur ve veliye
+      “Siz olsanız ne yapardınız?” diye sorar. Her hikâyenin sonunda evde kullanılacak kartlar vardır.</p>
+
+    <div class="kart">
+      <h2>Veliler</h2>
+      <p>Size özel bağlantıyı çocuğunuzun okulundan alırsınız. Kayıt olmanız ya da şifre hatırlamanız gerekmez.</p>
+    </div>
+
+    <p><a class="btn" href="/yonetim/giris">Okul yöneticisi girişi</a></p>
+
+    <p class="alt">Seslendirme ve görseller yapay zekâ ile hazırlanmıştır.</p>
+  </main>
+</body>
+</html>

@@ -58,7 +58,7 @@ saglik() {  # site yerelde cevap veriyor mu ve cevabı gerçekten bu servis mi v
   for _ in $(seq 1 30); do
     local pid; pid="$(systemctl show -p MainPID --value "$SERVIS")"
     if [ "$pid" != "0" ] && ss -ltnpH '( sport = :5080 )' | grep -q "pid=$pid," \
-       && [ "$(curl -s http://127.0.0.1:5080/ || true)" = "Veli Akademisi çalışıyor." ]; then return 0; fi
+       && [ "$(curl -s http://127.0.0.1:5080/saglik || true)" = "Veli Akademisi çalışıyor." ]; then return 0; fi
     sleep 1
   done
   return 1
@@ -124,7 +124,7 @@ adim_nginx() {
   # Yalnızca "200" yetmez: yeni ayar yüklenmeden önce nginx'in varsayılan sitesi de 200 döner. Sitenin kendi cevabı beklenir.
   local k=""
   for _ in $(seq 1 10); do
-    k="$(curl -s -H "Host: $ALAN" http://127.0.0.1/)"
+    k="$(curl -s -H "Host: $ALAN" http://127.0.0.1/saglik)"
     [ "$k" = "Veli Akademisi çalışıyor." ] && break; sleep 1
   done
   [ "$k" = "Veli Akademisi çalışıyor." ] && tamam "site açılıyor" || dur "site açılmadı (cevap: $(printf '%s' "$k" | head -c 120 | tr '\n' ' '); etkin siteler: $(ls /etc/nginx/sites-enabled | tr '\n' ' '); nginx.conf içerir: $(grep -E '^\s*include' /etc/nginx/nginx.conf | tr -s ' ' | tr '\n' ' '))."

@@ -16,7 +16,7 @@ saglik() {
   for _ in $(seq 1 30); do
     local pid; pid="$(systemctl show -p MainPID --value "$SERVIS")"
     if [ "$pid" != "0" ] && ss -ltnpH '( sport = :5080 )' | grep -q "pid=$pid," \
-       && [ "$(curl -s http://127.0.0.1:5080/ || true)" = "Veli Akademisi çalışıyor." ]; then return 0; fi
+       && [ "$(curl -s http://127.0.0.1:5080/saglik || true)" = "Veli Akademisi çalışıyor." ]; then return 0; fi
     sleep 1
   done
   return 1

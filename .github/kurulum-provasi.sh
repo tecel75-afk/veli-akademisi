@@ -8,7 +8,7 @@ PAKET="$(readlink -f "$1")"
 K="bash $(dirname "$0")/../deploy/kurulum.sh"
 ALAN="veliakademisi.bep-uda-projeler.com"
 A=(-H "Host: $ALAN")                 # nginx'e gerçek alan adıyla gelinmiş gibi
-O=(-u "onizleme:prova-onizleme-1")    # önizleme şifresi
+O=()                                 # önizleme şifresi 3 Kasım 2026'da kaldırıldı; istekler şifresiz
 hata=0
 kontrol() { if [ "$2" == "$3" ]; then echo "  TAMAM  $1"; else echo "  HATA   $1 — beklenen: [$2], gelen: [$3]"; echo "::error::Kurulum: $1 — beklenen: [$2], gelen: [$3]"; hata=1; fi; }
 kod() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
@@ -20,9 +20,8 @@ $K hazirlik
 $K uygulama "$PAKET"
 kontrol "servis çalışıyor" active "$(systemctl is-active veliakademisi)"
 kontrol "servis kendi kullanıcısıyla çalışıyor" veliakademisi "$(ps -o user= -p "$(systemctl show -p MainPID --value veliakademisi)" | tr -d ' ')"
-ONIZLEME_SIFRE="prova-onizleme-1" $K nginx
-kontrol "şifreyle ana sayfa" "Veli Akademisi çalışıyor." "$(curl -s "${A[@]}" "${O[@]}" http://127.0.0.1/)"
-kontrol "yanlış önizleme şifresi → 401" 401 "$(kod "${A[@]}" -u onizleme:yanlis http://127.0.0.1/)"
+$K nginx
+kontrol "ana sayfa şifresiz açılıyor" "Veli Akademisi çalışıyor." "$(curl -s "${A[@]}" http://127.0.0.1/)"
 
 printf 'Prova Yönetici\nprova\nprova-yonetici-123\n' | $K yonetici
 OKUL="$($K okul-ekle "Prova Okulu" | sed -n 's/^Okul no: //p')"
@@ -36,7 +35,8 @@ echo "::notice::Ayar dosyası: $(tr '\n' ' ' < /etc/veliakademisi/ayarlar.env)"
 echo "::notice::Veritabanı dosyaları: $(find / -xdev -name 'veliakademisi.db' 2>/dev/null | tr '\n' ' ')"
 kontrol "veritabanı servis kullanıcısına ait" veliakademisi "$(stat -c %U /var/lib/veliakademisi/veliakademisi.db)"
 kontrol "veli bağlantısı (şifreyle) → Modül 1" "302 /v/$KOD/m1/" "$(yon "${A[@]}" "${O[@]}" "http://127.0.0.1/v/$KOD")"
-kontrol "veli bağlantısı şifresiz açılmaz (önizleme)" 401 "$(kod "${A[@]}" "http://127.0.0.1/v/$KOD/m1/")"
+kontrol "veli hikâye sayfası şifresiz açılıyor" 200 "$(kod "${A[@]}" "http://127.0.0.1/v/$KOD/m1/")"
+kontrol "olmayan veli kodu → 404" 404 "$(kod "${A[@]}" "http://127.0.0.1/v/olmayan-kod/")"
 kontrol "uygulama tanımı şifresiz alınabiliyor (ana ekrana ekleme için)" 200 "$(kod "${A[@]}" "http://127.0.0.1/v/$KOD/manifest.webmanifest")"
 kontrol "simge şifresiz alınabiliyor" 200 "$(kod "${A[@]}" http://127.0.0.1/simge/simge-192.png)"
 

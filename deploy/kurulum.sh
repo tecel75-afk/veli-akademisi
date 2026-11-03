@@ -4,7 +4,7 @@
 # Her adım ayrı çalıştırılır ve çıktısı kontrol edilir (KURULUM.md):
 #   sudo bash kurulum.sh hazirlik             1) gerekli paketler, .NET denetimi
 #   sudo bash kurulum.sh uygulama [paket.zip] 2) kullanıcı, klasörler, ayar dosyası, servis, uygulama
-#   sudo bash kurulum.sh nginx                3) nginx ayarı + önizleme şifresi
+#   sudo bash kurulum.sh nginx                3) nginx ayarı
 #   sudo bash kurulum.sh https                4) HTTPS sertifikası (DNS kaydı açıldıktan sonra)
 #   sudo bash kurulum.sh sesler <ses.zip>     5) ses dosyaları
 #   sudo bash kurulum.sh yonetici             6) sistem yöneticisi hesabı (ad, kullanıcı adı, şifre sorulur)
@@ -111,22 +111,11 @@ adim_uygulama() {
 }
 
 adim_nginx() {
-  baslik "3) nginx ve önizleme şifresi"
+  baslik "3) nginx"
   install -m 644 "$BURASI/nginx-veliakademisi-gunluk.conf" /etc/nginx/conf.d/veliakademisi-gunluk.conf
   install -m 644 "$BURASI/nginx-veliakademisi.conf" /etc/nginx/sites-available/veliakademisi
   ln -sf /etc/nginx/sites-available/veliakademisi /etc/nginx/sites-enabled/veliakademisi
   install -m 644 "$BURASI/logrotate-veliakademisi" /etc/logrotate.d/veliakademisi
-  local h=/etc/nginx/veliakademisi-onizleme.htpasswd
-  if [ ! -f "$h" ]; then
-    echo "Önizleme şifresi belirleyin (kullanıcı adı: onizleme). Yazarken ekranda görünmez; iki kez sorulur."
-    local o
-    if [ -n "${ONIZLEME_SIFRE:-}" ]; then o="$(openssl passwd -apr1 "$ONIZLEME_SIFRE")"; else o="$(openssl passwd -apr1)"; fi
-    printf 'onizleme:%s\n' "$o" > "$h"
-    chown root:www-data "$h"; chmod 640 "$h"
-    tamam "önizleme şifresi kaydedildi"
-  else
-    tamam "önizleme şifresi zaten var, dokunulmadı"
-  fi
   nginx -t 2>&1 | sed 's/^/         /'
   nginx -t >/dev/null 2>&1 || dur "nginx ayarında hata var."
   systemctl reload nginx
@@ -135,9 +124,9 @@ adim_nginx() {
   local k=""
   for _ in $(seq 1 10); do
     k="$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $ALAN" http://127.0.0.1/)"
-    [ "$k" = "401" ] && break; sleep 1
+    [ "$k" = "200" ] && break; sleep 1
   done
-  [ "$k" = "401" ] && tamam "site şifre istiyor (401)" || dur "site şifre istemedi (gelen: $k; cevap: $(curl -s -H "Host: $ALAN" http://127.0.0.1/ | head -c 120 | tr '\n' ' '); etkin siteler: $(ls /etc/nginx/sites-enabled | tr '\n' ' '); nginx.conf içerir: $(grep -E '^\s*include' /etc/nginx/nginx.conf | tr -s ' ' | tr '\n' ' '))."
+  [ "$k" = "200" ] && tamam "site açılıyor (200)" || dur "site açılmadı (gelen: $k; cevap: $(curl -s -H "Host: $ALAN" http://127.0.0.1/ | head -c 120 | tr '\n' ' '); etkin siteler: $(ls /etc/nginx/sites-enabled | tr '\n' ' '); nginx.conf içerir: $(grep -E '^\s*include' /etc/nginx/nginx.conf | tr -s ' ' | tr '\n' ' '))."
 }
 
 adim_https() {

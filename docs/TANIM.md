@@ -36,6 +36,7 @@ hiçbir şey kaydetmez. Site:
 - HTTPS zorunlu: Let's Encrypt (certbot), HTTP → HTTPS yönlendirme, HSTS.
 - **Önizleme dönemi:** site gerçek adresinde çalışır ama nginx'te ek bir şifrenin arkasında durur.
   Yönetici onay verince şifre kaldırılır ve veli bağlantıları gönderilir ("yayına alma" budur).
+  *3 Kasım 2026: okul idaresinin kararıyla yayına alındı, önizleme şifresi kaldırıldı (KURULUM.md, "Yayına alma").*
 - Arayüz dili Türkçe.
 
 ## 4. Depo ve lisans

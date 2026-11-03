@@ -1,7 +1,7 @@
-# Veli Akademisi · Sunucu kurulumu (önizleme)
+# Veli Akademisi · Sunucu kurulumu
 
-Bu kılavuz, siteyi sunucuya **şifreli önizleme** olarak kurar. Siteyi siz ve yalnızca önizleme şifresini
-bilenler görebilir. Velilere bağlantı gönderilmez; "Yayına alma" ayrı ve sonraki bir iştir.
+Bu kılavuz, siteyi sunucuya kurar. Site **3 Kasım 2026'da yayına alındı**: önizleme şifresi kaldırıldı,
+sayfalar şifresiz açılıyor (ayrıntı: "Yayına alma" bölümü).
 
 **Çalışma biçimi:** Her adımda tek komut yazılır. Komutun çıktısını (ekrandaki yazıları) seçip kopyalayarak
 sohbete yapıştırırsınız. Her şey yolundaysa sonraki adıma geçeriz. Bir adım `HATA` yazarsa orada durulur.
@@ -59,11 +59,11 @@ Her satırı ayrı çalıştırın; çıktısını gönderin.
 |---|---|---|
 | 4.1 | `sudo bash kurulum.sh hazirlik` | Gerekli paketleri kurar; .NET 10 ve nginx'i denetler. |
 | 4.2 | `sudo bash kurulum.sh uygulama` | Servis kullanıcısını, klasörleri ve ayar dosyasını oluşturur; son sürümü GitHub'dan indirip kurar. |
-| 4.3 | `sudo bash kurulum.sh nginx` | nginx ayarını kurar. **Önizleme şifresi** sorulur (kullanıcı adı: `onizleme`); iki kez yazılır, görünmez. |
+| 4.3 | `sudo bash kurulum.sh nginx` | nginx ayarını kurar. **Dikkat:** kurulu bir sunucuda yeniden çalıştırılırsa certbot'un eklediği HTTPS satırları silinir; ardından `kurulum.sh https` de çalıştırılmalıdır. |
 | 4.4 | `sudo bash kurulum.sh yonetici` | **Sistem yöneticisi hesabı**: ad soyad, kullanıcı adı ve şifre (en az 10 karakter) sorulur; şifre iki kez yazılır, görünmez. |
 | 4.5 | `sudo bash kurulum.sh yedek` | Her gece 03:30'da otomatik yedek kurar ve ilk yedeği hemen alır. |
 
-Önizleme şifresi ile sistem yöneticisi şifresi **farklı** olsun. İkisini de bir yere not edin.
+Sistem yöneticisi şifresini bir yere not edin.
 
 ## 5) Sesleri yükleme
 
@@ -104,12 +104,11 @@ Yine de bir sorun olursa Turhost'un VNC konsolundan sunucuya her zaman girilebil
 ## 8) Deneme
 
 1. Bilgisayarda tarayıcıyla `https://veliakademisi.bep-uda-projeler.com/yonetim` adresini açın.
-   Önce **önizleme** kullanıcı adı ve şifresi (`onizleme` + önizleme şifresi), sonra **sistem yöneticisi**
-   kullanıcı adı ve şifresi istenir. Sistem yöneticisi sayfası (Okullar) açılır.
+   **Sistem yöneticisi** kullanıcı adı ve şifresi istenir. Sistem yöneticisi sayfası (Okullar) açılır.
 2. "Okul ekle" ile okulu, ilk iki yöneticisiyle birlikte ekleyin. İki geçici şifre bir kez gösterilir; not alın.
 3. Okul yöneticisi olarak girin (başka bir tarayıcıda ya da gizli pencerede): geçici şifreyle girince önce kendi
    şifrenizi belirlersiniz. "Veli ekle" ile bir deneme velisi ekleyin, bağlantıyı WhatsApp'tan telefonunuza gönderin.
-4. Telefonda bağlantıyı açın (önizleme şifresi istenir). Hikâyeyi başlatın, bir soruda şık seçin.
+4. Telefonda bağlantıyı açın. Hikâyeyi başlatın, bir soruda şık seçin.
 5. Okul yöneticisi sayfasında ilerlemeyi ve seçimi görün; Excel'i indirin.
 6. Sistem yöneticisi sayfasında "Haftalık yedek" bölümünden şifreli yedeği indirin; 7-Zip ile açılabildiğini görün.
 
@@ -162,7 +161,18 @@ deneme verisi olduğu doğrulandıktan sonra (28 Ekim kararı) şöyle yapılır
 
 ## Sonraki ayrı işler (şimdi değil)
 
-- **Yayına alma:** önizleme şifresinin kaldırılması (İlçe MEM ve müdür onayı, onam metni ve deneme bittikten sonra).
+- Yayından önce kalan işler: deneme velilerinin ("Deneme Veli", "Android Deneme") ve `deneme.yonetici` hesabının
+  kaldırılması; Android'de WhatsApp'ın kendi tarayıcısında deneme.
+
+## Yayına alma (3 Kasım 2026)
+
+Okul idaresinin kararıyla önizleme şifresi kaldırıldı; İlçe MEM'in resmi yazısı sonradan gelecek.
+- `/etc/nginx/sites-available/veliakademisi` dosyasındaki iki satır (`auth_basic`, `auth_basic_user_file`)
+  başına `#` konarak kapatıldı; `nginx -t` geçti, nginx yeniden yüklendi.
+- Önceki dosyanın yedeği: `/root/nginx-veliakademisi-yedek-3kasim.conf`.
+- Denetim: `/` → 200, `/yonetim/giris` → 200, `/v/olmayan-kod/` → 404.
+- Kullanılmayan şifre dosyası `/etc/nginx/veliakademisi-onizleme.htpasswd` sunucuda duruyor; silinebilir.
+- Depodaki nginx ayarı ve `kurulum.sh nginx` adımı da şifresiz hâle getirildi.
 
 ## Sunucudaki yerler (bilgi için)
 

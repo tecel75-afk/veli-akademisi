@@ -24,6 +24,9 @@
     '.va-baslik{display:flex;align-items:center;gap:10px}.va-baslik .h2{flex:1}' +
     '.va-satir{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;' +
     'background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:68px}' +
+    '.va-giris{display:flex;align-items:center;min-height:56px;padding:12px 14px;font-size:18px;font-weight:800;text-decoration:none;' +
+    'color:var(--accent);background:var(--surface);border:2px solid var(--line);border-radius:16px}' +
+    '.va-giris:focus-visible{outline:3px solid var(--accent);outline-offset:3px}' +
     '.va-satir.su-an{border-color:var(--accent)}' +
     '.va-satir[aria-disabled="true"]{opacity:.5;cursor:not-allowed}' +
     '.va-satir .va-ad{flex:1;display:flex;flex-direction:column;gap:2px}' +
@@ -59,8 +62,10 @@
       '<div class="va-baslik"><h2 class="h2" id="va-baslik">Modüller</h2>' +
       '<button class="icon" id="va-kapat">Kapat</button></div>' +
       '<p class="note" id="va-liste-durum" style="margin:0">Yükleniyor…</p>' +
+      '<a class="va-giris" id="va-baslarken">Başlarken</a>' +
       '<div id="va-liste" style="display:flex;flex-direction:column;gap:10px"></div></div>';
     document.body.appendChild(perde);
+    perde.querySelector('#va-baslarken').href = '/v/' + kod + '/baslarken/';
     perde.querySelector('#va-kapat').onclick = kapat;
     perde.onclick = function (o) { if (o.target === perde) kapat(); };   // panelin dışına dokununca kapanır
     perde.querySelector('#va-kapat').focus();

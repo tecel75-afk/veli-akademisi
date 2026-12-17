@@ -26,7 +26,7 @@ durum() { curl -s -o /dev/null -w "%{http_code}" "$1"; }
 # alır ve "set -o pipefail" yüzünden eşleşme olsa bile sonuç başarısız sayılır (büyük sayfalarda rastgele "hayır").
 # gq bütün girdiyi okur, yalnızca sonucu döndürür.
 gq() { grep "$@" > /dev/null; }
-yonlendirme() { curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "$1"; }
+yonlendirme() { curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -H "Cookie: va-baslarken=1" "$1"; }   # "Başlarken" ekranını görmüş veli
 
 echo "0) Hesaplar ve okullar (komutlarla)"
 VA() { dotnet "$YAYIN/VeliAkademisi.dll" "$@"; }
@@ -115,6 +115,16 @@ TABLOLAR="$(python3 -c "import sqlite3,sys; print(','.join(sorted(r[0] for r in 
 kontrol "veritabanı tabloları (şema güncelleme kaydıyla)" "Cevaplar,Ilerlemeler,Kullanicilar,Okullar,Veliler,__EFMigrationsHistory,__EFMigrationsLock" "$TABLOLAR"
 kontrol "şema güncellemeleri kaydedildi" "20261028103255_IlkSema,20261028104055_CokOkul" "$(python3 -c "import sqlite3,sys; print(','.join(r[0] for r in sqlite3.connect(sys.argv[1]).execute('select MigrationId from __EFMigrationsHistory order by MigrationId')))" "$VeriTabani__Yol")"
 
+# "Başlarken" ekranı: ilk açılışta çıkar, görüldükten sonra çıkmaz; ses dosyası yoksa yalnızca yazı.
+BAS="$GECICI/bas.cerez"
+kontrol "ilk açılış → Başlarken ekranı" "302 $ADRES/v/$KOD/baslarken/" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD")"
+kontrol "  ekran açılıyor, metin yerinde, ses yokken Dinle düğmesi yok" "200|1|0" "$(curl -s -o "$GECICI/bas.html" -w '%{http_code}' "$ADRES/v/$KOD/baslarken/")|$(grep -c 'hangimize ulaşabilirseniz ulaşın' "$GECICI/bas.html")|$(grep -c 'id="dinle"' "$GECICI/bas.html" || true)"
+kontrol "  Hikâyelere başla → bağlantı, sonra Modül 1" "302 $ADRES/v/$KOD|302 $ADRES/v/$KOD/m1/" "$(curl -s -c "$BAS" -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD/baslarken/tamam")|$(curl -s -b "$BAS" -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD")"
+kontrol "  geçersiz kodla açılmaz" 404 "$(durum "$ADRES/v/AAAAAAAAAAAAAAAAAAAAAA/baslarken/")"
+kontrol "  ses yokken ses adresi → 404" 404 "$(durum "$ADRES/v/$KOD/baslarken/ses/baslarken.mp3")"
+if [ -n "${BASLARKEN_SES:-}" ]; then cp "$BASLARKEN_SES" "$Ses__Yol/baslarken.mp3"
+else python3 -c "import wave,sys; w=wave.open(sys.argv[1],'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(b'\0\0'*160000); w.close()" "$Ses__Yol/baslarken.mp3"; fi
+kontrol "  ses konunca: Dinle düğmesi ve ses (yeniden başlatmadan)" "1|200 audio/mpeg" "$(curl -s "$ADRES/v/$KOD/baslarken/" | grep -c 'id="dinle"')|$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD/baslarken/ses/baslarken.mp3")"
 kontrol "/v/{kod} → Modül 1'e yönlendirme" "302 $ADRES/v/$KOD/m1/" "$(yonlendirme "$ADRES/v/$KOD")"
 kontrol "/v/{kod}/m1 → sonuna / eklenerek yönlendirme" "302 $ADRES/v/$KOD/m1/" "$(yonlendirme "$ADRES/v/$KOD/m1")"
 kontrol "yeni velide m1 sayfası açılıyor" 200 "$(durum "$ADRES/v/$KOD/m1/")"
@@ -767,7 +777,7 @@ kontrol "  m4 ona da açılmaz" "302 $K_ADRES/v/$KY" "$(yonlendirme "$K_ADRES/v/
 kontrol "  m4'ün görseli, kartı ve PDF'i verilmez" "404|404|404" "$(durum "$K_ADRES/v/$KY/m4/img/$(ls "$YAYIN/icerik/m4/img" | head -1)")|$(durum "$K_ADRES/v/$KY/m4/materyal/m4-kart-1.webp")|$(durum "$K_ADRES/v/$KY/m4/materyal/m4-kartlar.pdf")"
 kontrol "  m4'e kayıt yapılmaz" 403 "$(k_ilr "$KY" m4 13)"
 kontrol "  eski m4 kaydı duruyor" "12|0" "$(python3 -c "import sqlite3,sys; print(*sqlite3.connect(sys.argv[1]).execute(\"select i.EnIleriAdim,i.Tamamlandi from Ilerlemeler i join Veliler v on v.Id=i.VeliId where v.Kod=? and i.Hikaye='m4'\",(sys.argv[2],)).fetchone(),sep='|')" "$K_DB" "$KY")"
-kontrol "hepsini bitirmiş veli m4'e değil, açık bir hikâyeye gider" 200 "$(curl -s -L -o /dev/null -w "%{http_code}" --max-redirs 3 "$K_ADRES/v/$KH")"
+kontrol "hepsini bitirmiş veli m4'e değil, açık bir hikâyeye gider" 200 "$(curl -s -L -o /dev/null -w "%{http_code}" -H "Cookie: va-baslarken=1" --max-redirs 3 "$K_ADRES/v/$KH")"
 kontrol "  m4'e yönlenmiyor" hayır "$(yonlendirme "$K_ADRES/v/$KH" | gq '/m4/' && echo evet || echo hayır)"
 kill "$K_PID" 2>/dev/null || true; wait "$K_PID" 2>/dev/null || true
 

@@ -188,6 +188,35 @@ try {
       await sayfa.$$eval('#nav > button', l => l.map(x => x.id).join(',')));
   }
 
+  console.log('i1) Başlarken ekranı');
+  {
+    const baglam = await tarayici.createBrowserContext();   // ilk kez açan telefon
+    const t = await baglam.newPage();
+    t.on('pageerror', h => sayfaHatalari.push('baslarken: ' + h));
+    await t.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await t.goto(`${ADRES}/v/${KOD_HEPSI}`, { waitUntil: 'load' });
+    kontrol('ilk açılışta Başlarken ekranı', `/v/${KOD_HEPSI}/baslarken/`, new URL(t.url()).pathname);
+    kontrol('6 paragraf, yana kayma yok', '6|false', await t.evaluate(() => document.querySelectorAll('#metin p').length + '|'
+      + (document.documentElement.scrollWidth > window.innerWidth)));
+    await t.click('#dinle');
+    await t.waitForFunction(() => document.getElementById('dinle').textContent.includes('Duraklat'), { timeout: 8000 })
+      .then(() => kontrol('Dinle: ses çalıyor', true, true), () => kontrol('Dinle: ses çalıyor', true, false));
+    if (process.env.EKRAN) await t.screenshot({ path: `${process.env.EKRAN}/baslarken.png`, fullPage: true });
+    await t.click('#dinle');
+    await t.waitForFunction(() => document.getElementById('dinle').textContent.includes('Devam et'), { timeout: 8000 })
+      .then(() => kontrol('yeniden dokununca duraklıyor', true, true), () => kontrol('yeniden dokununca duraklıyor', true, false));
+    await Promise.all([t.waitForNavigation({ waitUntil: 'load' }), t.click('#basla')]);
+    kontrol('Hikâyelere başla → hikâye sayfası', true, /\/m\d[ab]?\/$/.test(new URL(t.url()).pathname));
+    await t.goto(`${ADRES}/v/${KOD_HEPSI}`, { waitUntil: 'load' });
+    kontrol('ikinci açılışta doğrudan hikâye', false, t.url().includes('baslarken'));
+    await t.click('#moduller');
+    await t.waitForSelector('.va-satir', { timeout: 10000 });
+    if (process.env.EKRAN) await t.screenshot({ path: `${process.env.EKRAN}/moduller.png` });
+    await Promise.all([t.waitForNavigation({ waitUntil: 'load' }), t.click('#va-baslarken')]);
+    kontrol('Modüller → Başlarken yeniden açılıyor; düğme "Hikâyelere dön"', 'Hikâyelere dön', await t.$eval('#basla', b => b.textContent.trim()));
+    await baglam.close();
+  }
+
   console.log('i2) "atla" işaretli adımlar gösterilmez; diğer adımların numarası ve sesi değişmez');
   for (const [h, adim, tur, ses, yazi] of [
     ['m2a', 36, 'q', 'ses/m2a_s038.mp3', 'okul da aynı kartları'],

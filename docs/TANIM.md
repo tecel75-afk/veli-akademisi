@@ -84,7 +84,11 @@ Geri almak için `"atla"` iki dosyadan da silinir.
 Veli tarafı olabildiğince sadedir: veli hikâyeleri izler ve sorulara cevap verir. Başka özellik yoktur.
 - Her veliye **tek, kalıcı bağlantı**: `/v/{kod}`. `kod`: 128 bit rastgele, URL-güvenli
   (base64url, ~22 karakter), tahmin edilemez.
-- Şifre, kayıt, bilgilendirme ekranı yoktur.
+- Şifre, kayıt, veli onam ekranı yoktur.
+- **Başlarken ekranı** (17 Aralık 2026, `Baslarken.cs`): bağlantı bir telefonda ilk açıldığında hikâyeden önce çıkar; amacı
+  (velinin yükünü hafifletmek, iyi oluşunu desteklemek) ve rehberlik servisine / sınıf öğretmenine ne zaman gidileceğini
+  anlatır. "Hikâyelere başla" denince `va-baslarken` çerezi yazılır (yalnızca "görüldü"; 1 yıl). Modüller listesinin en
+  üstünden yeniden açılır. Okunuşu sunucuda `ses/baslarken.mp3`; dosya yoksa yalnızca yazı görünür.
 - Hikâye sayfasının adresi: `/v/{kod}/{hikaye}/` (bkz. 16.1).
 - **Tek dokunuşla devam:** bağlantı açılınca başlangıç ekranında tek düğme bulunur:
   "Kaldığınız yerden devam edin". Dokununca veli doğrudan kaldığı adıma gider. (Telefon tarayıcıları

@@ -158,7 +158,7 @@ adim_sesler() {
   done
   rm -rf "$g"
   chmod -R a+rX "$KOK/ses"
-  local mp3 wav; mp3="$(find "$KOK/ses" -name '*.mp3' | wc -l)"; wav="$(find "$KOK/ses" -name 'ortam.wav' | wc -l)"
+  local mp3 wav; mp3="$(find "$KOK/ses" -mindepth 2 -name '*.mp3' | wc -l)"; wav="$(find "$KOK/ses" -name 'ortam.wav' | wc -l)"
   echo "         mp3: $mp3   ortam.wav: $wav"
   [ "$eksik" -eq 0 ] && [ "$wav" -eq 8 ] || dur "Bazı hikâyelerin sesleri eksik (yukarıda)."
   [ "$mp3" -eq "${BEKLENEN_MP3:-729}" ] || dur "mp3 sayısı ${BEKLENEN_MP3:-729} olmalıydı, $mp3 bulundu."

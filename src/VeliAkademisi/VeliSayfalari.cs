@@ -6,7 +6,8 @@ using VeliAkademisi.Veri;
 namespace VeliAkademisi;
 
 // Velinin gördüğü adresler:
-//   /v/{kod}                      → velinin açacağı hikâyeye yönlendirir
+//   /v/{kod}                      → velinin açacağı hikâyeye yönlendirir (ilk açılışta önce "Başlarken" ekranına)
+//   /v/{kod}/baslarken/           → "Başlarken" ekranı (Baslarken.cs)
 //   /v/{kod}/{hikaye}/            → hikâye sayfası (icerik/{hikaye}/index.html)
 //   /v/{kod}/{hikaye}/img/{dosya} → hikâyenin görselleri (depodaki icerik klasöründen)
 //   /v/{kod}/{hikaye}/ses/{dosya} → hikâyenin sesleri (sunucudaki ayrı ses klasöründen)
@@ -82,14 +83,33 @@ public static partial class VeliSayfalari
                 ? Results.NotFound()
                 : Results.Text(UygulamaTanimi(kod, uygulamaAdi), "application/manifest+json; charset=utf-8"));
 
+        // "Başlarken" ekranı. Adres "/" ile bitmeli: ses göreli yolla (ses/...) istenir.
+        v.MapGet("/baslarken", async (string kod, HttpContext http, VeriTabani db) =>
+        {
+            if (await VeliBul(db, kod) is null) return Gecersiz();
+            if (!http.Request.Path.Value!.EndsWith('/')) return Results.Redirect($"/v/{kod}/baslarken/");
+            return Results.Content(Baslarken.Sayfa(EkranSatiri + AnaEkranSatirlari(kod, uygulamaAdi), KendiYaziTipi, kod,
+                File.Exists(Path.Combine(sesYolu, Baslarken.SesDosyasi)), Baslarken.GorulduMu(http.Request)), "text/html; charset=utf-8");
+        });
+        v.MapGet("/baslarken/ses/" + Baslarken.SesDosyasi, async (string kod, VeriTabani db) =>
+            await VeliBul(db, kod) is null ? Results.NotFound() : Dosya(Path.Combine(sesYolu, Baslarken.SesDosyasi)));
+        // "Hikâyelere başla": görüldü diye işaretler, velinin bağlantısına döner.
+        v.MapGet("/baslarken/tamam", async (string kod, HttpContext http, VeriTabani db) =>
+        {
+            if (await VeliBul(db, kod) is null) return Gecersiz();
+            Baslarken.GorulduYaz(http);
+            return Results.Redirect($"/v/{kod}");
+        });
+
         // Velinin bağlantısı: velinin açacağı hikâyeye yönlendirir
         // (tamamlanmamış en ileri hikâye; hepsi bitmişse en son bakılan).
-        v.MapGet("/", async (string kod, VeriTabani db) =>
+        v.MapGet("/", async (string kod, HttpContext http, VeriTabani db) =>
         {
             var veli = await VeliBul(db, kod);
             if (veli is null) return Gecersiz();
             veli.SonGiris = DateTime.UtcNow;
             await db.SaveChangesAsync();
+            if (!Baslarken.GorulduMu(http.Request)) return Results.Redirect($"/v/{kod}/baslarken/");
             var durum = await VeliDurumu.Hesapla(db, veli.Id);
             return Results.Redirect($"/v/{kod}/{durum.AcilacakHikaye()}/");
         });

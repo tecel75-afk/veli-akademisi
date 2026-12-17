@@ -89,6 +89,8 @@ Veli tarafı olabildiğince sadedir: veli hikâyeleri izler ve sorulara cevap ve
   (velinin yükünü hafifletmek, iyi oluşunu desteklemek) ve rehberlik servisine / sınıf öğretmenine ne zaman gidileceğini
   anlatır. "Hikâyelere başla" denince `va-baslarken` çerezi yazılır (yalnızca "görüldü"; 1 yıl). Modüller listesinin en
   üstünden yeniden açılır. Okunuşu sunucuda `ses/baslarken.mp3`; dosya yoksa yalnızca yazı görünür.
+  Ses paketin içinde kilitli gelir (`baslarken-sesi.enc`); sunucuda `sudo bash /opt/veliakademisi/uygulama/baslarken.sh`
+  kilit kodunu sorar ve sesi yerine koyar.
 - Hikâye sayfasının adresi: `/v/{kod}/{hikaye}/` (bkz. 16.1).
 - **Tek dokunuşla devam:** bağlantı açılınca başlangıç ekranında tek düğme bulunur:
   "Kaldığınız yerden devam edin". Dokununca veli doğrudan kaldığı adıma gider. (Telefon tarayıcıları

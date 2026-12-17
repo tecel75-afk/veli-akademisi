@@ -59,6 +59,7 @@ jobs:
       - name: Paketle (uygulama + kurulum dosyaları)
         run: |
           printf 'commit %s\nderleme %s\n' "$GITHUB_SHA" "$(date -u '+%Y-%m-%d %H:%M UTC')" > yayin/SURUM.txt
+          cp deploy/baslarken.sh deploy/baslarken-sesi.enc yayin/
           (cd yayin && zip -qr ../veli-akademisi.zip .)
           (cd deploy && zip -qr ../kurulum.zip .)
           ls -l veli-akademisi.zip kurulum.zip

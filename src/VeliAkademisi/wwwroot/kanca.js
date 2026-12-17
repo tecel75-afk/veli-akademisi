@@ -104,6 +104,14 @@
     var son = oge('div', 'va-son');
     var mat = d.materyaller || { gorseller: [] };
 
+    // Güvenlik uyarısı: kapanış yazısının hemen altında, ayrı bir kutuda.
+    if (mat.uyari) {
+      var uyari = oge('div', 'card va-uyari');
+      uyari.style.cssText = 'border-left:6px solid var(--accent)';
+      uyari.appendChild(oge('h2', 'h2', 'Önemli'));
+      uyari.appendChild(oge('p', '', mat.uyari));
+      son.appendChild(uyari);
+    }
     if (mat.gorseller.length || mat.baglanti || mat.pdf) {
       var kart = oge('div', 'card va-materyaller');
       kart.style.cssText = 'display:flex;flex-direction:column;gap:12px';

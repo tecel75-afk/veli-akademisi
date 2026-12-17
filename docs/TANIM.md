@@ -120,8 +120,11 @@ Veli tarafı olabildiğince sadedir: veli hikâyeleri izler ve sorulara cevap ve
   3–4. sayfa m2b), sayfaların 150 dpi WebP görüntüleri ve sayfa başlıkları. PDF'ler meta verisiz yeniden yazıldı.
   Sonradan doldurulur; dosya yoksa ya da boşsa materyal kartı gösterilmez. Dosya hatalıysa (olmayan görsel,
   https olmayan adres) site açılmaz ve hatanın yeri yazılır.
-- 17 Aralık: beceri öğretme basamağı veren iki kart sayfası geçici olarak kaldırıldı (görsel ve PDF sayfası): m3 “Çorap giyme
-  adımları”, m6 “İstek kartları / Kendi istek kartlarınız”. Hikâyeler ve sesler değişmedi. Geri almak için bu commit geri alınır.
+- 17 Aralık: yalnızca veliye yönelik sayfalar bırakıldı: m5 "Evimizin üç kuralı", m6 "Beni nasıl anlarsınız?", m7'nin iki sayfası
+  (ve kapalı olan m4'ünkiler). Çocukla uygulanan bütün kartlar kaldırıldı (m1, m2a, m2b, m3; m5 akşam sırası ve değişiklik
+  kartı; m6 istek kartları). Hikâyeler ve sesler değişmedi. Kartlar git geçmişindedir; geri almak için ilgili commit geri alınır.
+- `"uyari"` (isteğe bağlı): kapanışın altında "Önemli" kutusunda gösterilen kısa güvenlik uyarısı. Kaldırılan kartlardaki
+  uyarılar buraya taşındı (m1, m2b, m5).
 
 ### 6b. Ana ekrana ekleme (PWA)
 - Site telefonun ana ekranına eklenebilir. Mağaza uygulaması yapılmaz. Ekleme isteğe bağlıdır;

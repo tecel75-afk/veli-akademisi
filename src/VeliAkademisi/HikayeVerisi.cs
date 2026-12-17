@@ -11,10 +11,10 @@ public record MateryalGorseli(string Dosya, string Baslik);
 public record DisBaglanti(string Adres, string Yazi);
 // Hikâyenin sonundaki yazdırılabilir PDF (icerik/{kod}/materyal/{Dosya}); düğmede Yazi yazar.
 public record MateryalPdf(string Dosya, string Yazi);
-public record Materyaller(IReadOnlyList<MateryalGorseli> Gorseller, DisBaglanti? Baglanti, MateryalPdf? Pdf = null)
+public record Materyaller(IReadOnlyList<MateryalGorseli> Gorseller, DisBaglanti? Baglanti, MateryalPdf? Pdf = null, string? Uyari = null)
 {
     public static readonly Materyaller Bos = new(Array.Empty<MateryalGorseli>(), null);
-    public bool BosMu => Gorseller.Count == 0 && Baglanti is null && Pdf is null;
+    public bool BosMu => Gorseller.Count == 0 && Baglanti is null && Pdf is null && Uyari is null;
 }
 
 // Bir hikâyenin sunucunun bilmesi gereken bilgileri.
@@ -53,7 +53,8 @@ public class HikayeVerisi
     // icerik/{kod}/materyaller.json (isteğe bağlı). Biçim:
     //   { "gorseller": [ { "dosya": "kart1.webp", "baslik": "Önce-sonra kartı" } ],
     //     "pdf":       { "dosya": "m1-kartlar.pdf", "yazi": "Kartları yazdırmak için PDF olarak indir" },
-    //     "baglanti":  { "adres": "https://...", "yazi": "Tohum Otizm Vakfı: ..." } }   (her biri isteğe bağlı)
+    //     "baglanti":  { "adres": "https://...", "yazi": "Tohum Otizm Vakfı: ..." },
+    //     "uyari":     "Hikâyenin sonunda ayrı bir kutuda gösterilen kısa güvenlik uyarısı" }   (her biri isteğe bağlı)
     // Dosya yoksa ya da boşsa materyal gösterilmez. Hatalıysa site açılmaz ve hatanın nerede olduğu yazılır
     // (yanlış bir dosyanın sessizce atlanması yerine).
     static Materyaller MateryalleriOku(string icerikYolu, string kod)
@@ -93,6 +94,7 @@ public class HikayeVerisi
                 throw new InvalidDataException(Hata($"\"materyal/{dosya}\" bulunamadı"));
             pdf = new MateryalPdf(dosya, pd.TryGetProperty("yazi", out var y) ? y.GetString() ?? "PDF olarak indir" : "PDF olarak indir");
         }
-        return new Materyaller(gorseller, baglanti, pdf);
+        var uyari = kok.TryGetProperty("uyari", out var uy) ? uy.GetString() : null;
+        return new Materyaller(gorseller, baglanti, pdf, string.IsNullOrWhiteSpace(uyari) ? null : uyari);
     }
 }

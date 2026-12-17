@@ -272,7 +272,7 @@ kontrol "durum: m7 son hikâye (sıradaki yok); 2 kart görseli, yazdırılabili
 import json,sys; d=json.load(sys.stdin); m=d['materyaller']; print(d['sonraki'], len(m['gorseller']), (m['pdf'] or {}).get('dosya'), m['baglanti'] is None, sep='|')")"
 kontrol "  m7 PDF'i iniyor (application/pdf)" "200 application/pdf" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD3/m7/materyal/m7-kartlar.pdf")"
 # Gerçek materyaller: 8 hikâyenin her birinde materyaller.json, görseller ve PDF yerinde mi?
-kontrol "8 hikâyenin materyalleri yerinde (görsel sayısı)" "m1:2 m2a:2 m2b:2 m3:2 m4:2 m5:3 m6:1 m7:2" "$(for h in m1 m2a m2b m3 m4 m5 m6 m7; do printf '%s:%s ' "$h" "$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1],encoding='utf-8'))['gorseller']))" "$YAYIN/icerik/$h/materyaller.json")"; done | sed 's/ $//')"
+kontrol "8 hikâyenin materyalleri yerinde (görsel sayısı)" "m1:0 m2a:0 m2b:0 m3:0 m4:2 m5:1 m6:1 m7:2" "$(for h in m1 m2a m2b m3 m4 m5 m6 m7; do printf '%s:%s ' "$h" "$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1],encoding='utf-8'))['gorseller']))" "$YAYIN/icerik/$h/materyaller.json")"; done | sed 's/ $//')"
 kontrol "8 sayfanın hepsi: onaylı sayfa + yalnızca belgelenmiş ekler; Google bağlantısı yok" "yok" \
   "$(python3 "$GECICI/sayfa_denetle.py" "$YAYIN/icerik" "$ADRES" "$KOD3" m1 m2a m2b m3 m4 m5 m6 m7)"
 

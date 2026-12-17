@@ -35,6 +35,7 @@ var icerikYolu = Yol("Icerik:Yol", "icerik");                     // hikâye say
 var sesYolu = Yol("Ses:Yol", "ses");                              // ses dosyaları (sunucuya ayrıca yüklenir)
 var veriKlasoru = Path.GetDirectoryName(dbYolu)!;
 Directory.CreateDirectory(veriKlasoru);
+Hikayeler.KapalilariAyarla(builder.Configuration["Uygulama:KapaliHikayeler"]);   // geçici olarak kapatılan hikâyeler
 
 builder.Services.AddScoped<OkulKapsami>();                     // isteğin görebileceği okul (bkz. VeriTabani)
 builder.Services.AddDbContext<VeriTabani>(o => o.UseSqlite($"Data Source={dbYolu}"));

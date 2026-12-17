@@ -25,7 +25,6 @@ public static class KayitApi
             var durum = await VeliDurumu.Hesapla(db, veli!.Id);
             var (adim, yarim) = durum.Baslangic(hikaye!);
             var m = hv.Bilgi(hikaye!).Materyaller;
-            int sira = Hikayeler.SiraNo(hikaye!);
             return Results.Ok(new
             {
                 // Hikâye sonu: materyaller ve sıradaki hikâye (son hikâyede null).
@@ -35,7 +34,7 @@ public static class KayitApi
                     baglanti = m.Baglanti is null ? null : new { adres = m.Baglanti.Adres, yazi = m.Baglanti.Yazi },
                     pdf = m.Pdf is null ? null : new { dosya = m.Pdf.Dosya, yazi = m.Pdf.Yazi },
                 },
-                sonraki = sira + 1 < Hikayeler.Sira.Count ? Hikayeler.Sira[sira + 1] : null,
+                sonraki = Hikayeler.Sonraki(hikaye!),   // kapalı hikâyeler atlanır
                 hikaye,
                 baslangicAdimi = adim,     // yarım kaldıysa son bulunulan adım, değilse 0
                 yarimKaldi = yarim,        // true ise düğme "Kaldığınız yerden devam edin" olur

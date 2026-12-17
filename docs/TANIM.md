@@ -90,6 +90,10 @@ Veli tarafı olabildiğince sadedir: veli hikâyeleri izler ve sorulara cevap ve
   açılır. Açılmış hikâyeler açık kalır.
 - **Modüller düğmesi:** üst çubukta. Liste: 8 hikâye; her birinde "Tamamlandı / Devam ediyor / Kilitli".
   Kilitliler tıklanamaz. Tamamlanmış bir hikâye listeden açılırsa baştan başlar.
+- **Kapatılmış hikâye** (17 Aralık 2026): `Uygulama:KapaliHikayeler` ayarında kodu yazan hikâye (kartlarıyla birlikte)
+  hiçbir veliye açılmaz, listede "Kilitli" görünür ve sırada atlanır; velilerin kayıtları silinmez. Şu an kapalı: `m4`
+  (Markete Kadar; içerik incelemesi bitene kadar). Yeniden açmak için sunucuda
+  `/etc/veliakademisi/ayarlar.env` dosyasına `Uygulama__KapaliHikayeler=''` yazılıp servis yeniden başlatılır.
 - **Hikâye sonu:** materyaller kapanış ekranının altında, ayrı bir ekran olmadan gösterilir (6a).
   "Sonraki modüle geç" alttaki sabit çubukta, "Baştan izle"nin solundadır (son hikâyede yoktur).
   (27 Ekim: sayfa içine konduğunda kaydırırken çubuğun altında kaldığı ölçüldü; bu yüzden çubuğa alındı.)

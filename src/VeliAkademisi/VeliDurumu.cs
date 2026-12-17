@@ -10,6 +10,7 @@ public enum HikayeDurumu { Kilitli, Baslanmadi, DevamEdiyor, Tamamlandi }
 //  - Sıralı açılma: m1 her zaman açıktır; diğerleri, sıradaki bir önceki hikâye tamamlanınca açılır.
 //  - Bağlantı açılınca gidilecek hikâye: tamamlanmamış en ileri açık hikâye;
 //    hepsi tamamlanmışsa en son bakılan hikâye.
+//  - Kapatılmış hikâye (Hikayeler.KapaliMi) herkese kilitlidir ve sırada atlanır.
 //  - Başlangıç adımı: yarım kalmış hikâyede son bulunulan adım; başlanmamış ya da tamamlanmış hikâyede baş (0).
 public class VeliDurumu
 {
@@ -22,6 +23,7 @@ public class VeliDurumu
 
     public HikayeDurumu Durum(string hikaye)
     {
+        if (Hikayeler.KapaliMi(hikaye)) return HikayeDurumu.Kilitli;
         if (_ilerlemeler.TryGetValue(hikaye, out var i))
             return i.Tamamlandi ? HikayeDurumu.Tamamlandi : HikayeDurumu.DevamEdiyor;
         return AcikMi(hikaye) ? HikayeDurumu.Baslanmadi : HikayeDurumu.Kilitli;
@@ -29,11 +31,12 @@ public class VeliDurumu
 
     public bool AcikMi(string hikaye)
     {
-        int sira = Hikayeler.SiraNo(hikaye);
-        if (sira == 0) return true;
+        if (Hikayeler.KapaliMi(hikaye)) return false;
+        var oncekiHikaye = Hikayeler.Onceki(hikaye);
+        if (oncekiHikaye is null) return true;   // ilk hikâye
         // Bir kez açılmış (ilerlemesi olan) hikâye hep açık kalır.
         if (_ilerlemeler.ContainsKey(hikaye)) return true;
-        return _ilerlemeler.TryGetValue(Hikayeler.Sira[sira - 1], out var onceki) && onceki.Tamamlandi;
+        return _ilerlemeler.TryGetValue(oncekiHikaye, out var onceki) && onceki.Tamamlandi;
     }
 
     // Bağlantı açılınca gidilecek hikâye.
@@ -41,7 +44,7 @@ public class VeliDurumu
     {
         var tamamlanmamis = Hikayeler.Sira.Where(h => AcikMi(h) && Durum(h) != HikayeDurumu.Tamamlandi).ToList();
         if (tamamlanmamis.Count > 0) return tamamlanmamis[^1];          // en ileri olanı
-        return _ilerlemeler.Values.OrderByDescending(x => x.SonGuncelleme).First().Hikaye;  // hepsi bitmiş
+        return _ilerlemeler.Values.Where(x => !Hikayeler.KapaliMi(x.Hikaye)).OrderByDescending(x => x.SonGuncelleme).First().Hikaye;  // hepsi bitmiş
     }
 
     // Hikâye sayfası açılınca başlanacak adım ve "yarım kaldı mı" bilgisi.

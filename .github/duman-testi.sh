@@ -14,6 +14,7 @@ cd "$GECICI"
 export VeriTabani__Yol="$GECICI/veri/veliakademisi.db"
 export Ses__Yol="$GECICI/ses"
 export ASPNETCORE_URLS="http://127.0.0.1:5080"
+export Uygulama__KapaliHikayeler=""   # 1-9: sekiz hikâye de açıkken denenir; kapalı hikâye ayrıca 8k'da denenir
 ADRES="http://127.0.0.1:5080"
 
 hata=0
@@ -725,6 +726,50 @@ kontrol "izleyici hesabı kapatıldı, oturumu kapandı" "0|302 $ADRES/yonetim/g
 echo "8e) Uygulama günlüğü (KVKK): veli kodları ve istek adresleri yazılmıyor"
 kontrol "günlükte hiçbir veli kodu geçmiyor" yok "$(grep -qE "$KOD|$KOD3|$YENIKOD" "$GECICI/site.log" && echo var || echo yok)"
 kontrol "günlükte istek adresleri yazılmıyor" yok "$(grep -q 'Request starting' "$GECICI/site.log" && echo var || echo yok)"
+
+echo "8k) Kapatılmış hikâye: paketteki ayarla (ayrı site ve veritabanı)"
+K_ADRES="http://127.0.0.1:5083"
+K_DB="$GECICI/kapali/v.db"
+kapali_VA() { env -u Uygulama__KapaliHikayeler VeriTabani__Yol="$K_DB" ASPNETCORE_URLS="$K_ADRES" dotnet "$YAYIN/VeliAkademisi.dll" "$@"; }
+kontrol "pakette kapalı olan hikâye: yalnızca m4" "m4" "$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['Uygulama']['KapaliHikayeler'])" "$YAYIN/appsettings.json")"
+HATALI_KOD="$(Uygulama__KapaliHikayeler=m9 VeriTabani__Yol="$GECICI/kapali-hatali.db" dotnet "$YAYIN/VeliAkademisi.dll" okul-ekle X 2>&1 || true)"
+kontrol "yanlış yazılmış hikâye kodunda site açılmaz, nedeni yazılır" evet "$(echo "$HATALI_KOD" | gq 'bilinmeyen hikâye kodu "m9"' && echo evet || echo hayır)"
+kapali_VA okul-ekle "Kapalı Deneme" > /dev/null
+KA="$(kapali_VA veli-ekle "Yeni" "1" 1 | sed -n 's/^Kod: //p')"      # sırayla ilerleyen veli
+KY="$(kapali_VA veli-ekle "Yarida" "1" 1 | sed -n 's/^Kod: //p')"    # m4 kapatılmadan önce m4'ün ortasında kalmış veli
+KH="$(kapali_VA veli-ekle "Hepsi" "1" 1 | sed -n 's/^Kod: //p')"     # hepsini bitirmiş, en son m4'e bakmış veli
+python3 - "$K_DB" "$KY" "$KH" <<'PY'
+import sqlite3, sys
+db = sqlite3.connect(sys.argv[1])
+no = lambda kod: db.execute("select Id from Veliler where Kod=?", (kod,)).fetchone()[0]
+def ekle(veli, h, adim, bitti, zaman):
+    db.execute("insert into Ilerlemeler (VeliId,Hikaye,EnIleriAdim,SonAdim,Tamamlandi,IlkGiris,SonGuncelleme) values (?,?,?,?,?,?,?)",
+               (veli, h, adim, adim, bitti, zaman, zaman))
+for h in ["m1", "m2a", "m2b", "m3"]: ekle(no(sys.argv[2]), h, 5, 1, "2026-12-01 10:00:00")
+ekle(no(sys.argv[2]), "m4", 12, 0, "2026-12-02 10:00:00")
+for h in ["m1", "m2a", "m2b", "m3", "m5", "m6", "m7"]: ekle(no(sys.argv[3]), h, 5, 1, "2026-12-01 10:00:00")
+ekle(no(sys.argv[3]), "m4", 5, 1, "2026-12-02 10:00:00")
+db.commit()
+PY
+# (İşlev yerine doğrudan "env" ile başlatılır; böylece K_PID sitenin kendi numarasıdır ve site test bitince kapanır.)
+env -u Uygulama__KapaliHikayeler VeriTabani__Yol="$K_DB" ASPNETCORE_URLS="$K_ADRES" dotnet "$YAYIN/VeliAkademisi.dll" > "$GECICI/kapali.log" 2>&1 &
+K_PID=$!
+trap 'kill "$SITE_PID" "$K_PID" 2>/dev/null || true; wait "$SITE_PID" "$K_PID" 2>/dev/null || true' EXIT
+for i in $(seq 1 30); do curl -s "$K_ADRES/saglik" > /dev/null && break; sleep 1; done
+k_ilr() { curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" -d "{\"kod\":\"$1\",\"hikaye\":\"$2\",\"adim\":$3}" "$K_ADRES/api/ilerleme"; }
+k_dur() { curl -s "$K_ADRES/api/durum?kod=$1&hikaye=$2" | python3 -c "import json,sys; d=json.load(sys.stdin); h={x['kod']:x['durum'] for x in d['hikayeler']}; print(d['sonraki'], h['m4'], h['m5'], sep='|')"; }
+for h in m1 m2a m2b m3; do k_ilr "$KA" $h $(( $(toplam $h) - 1 )) > /dev/null; done
+kontrol "m3 bitince sıradaki m5; m4 kilitli görünür, m5 açılır" "m5|kilitli|baslanmadi" "$(k_dur "$KA" m3)"
+kontrol "  veli bağlantısı m5'e gider" "302 $K_ADRES/v/$KA/m5/" "$(yonlendirme "$K_ADRES/v/$KA")"
+kontrol "  m4 adresi elle yazılsa da açılmaz" "302 $K_ADRES/v/$KA" "$(yonlendirme "$K_ADRES/v/$KA/m4/")"
+kontrol "m4'ün ortasındaki veli m5'e geçer" "302 $K_ADRES/v/$KY/m5/" "$(yonlendirme "$K_ADRES/v/$KY")"
+kontrol "  m4 ona da açılmaz" "302 $K_ADRES/v/$KY" "$(yonlendirme "$K_ADRES/v/$KY/m4/")"
+kontrol "  m4'ün görseli, kartı ve PDF'i verilmez" "404|404|404" "$(durum "$K_ADRES/v/$KY/m4/img/$(ls "$YAYIN/icerik/m4/img" | head -1)")|$(durum "$K_ADRES/v/$KY/m4/materyal/m4-kart-1.webp")|$(durum "$K_ADRES/v/$KY/m4/materyal/m4-kartlar.pdf")"
+kontrol "  m4'e kayıt yapılmaz" 403 "$(k_ilr "$KY" m4 13)"
+kontrol "  eski m4 kaydı duruyor" "12|0" "$(python3 -c "import sqlite3,sys; print(*sqlite3.connect(sys.argv[1]).execute(\"select i.EnIleriAdim,i.Tamamlandi from Ilerlemeler i join Veliler v on v.Id=i.VeliId where v.Kod=? and i.Hikaye='m4'\",(sys.argv[2],)).fetchone(),sep='|')" "$K_DB" "$KY")"
+kontrol "hepsini bitirmiş veli m4'e değil, açık bir hikâyeye gider" 200 "$(curl -s -L -o /dev/null -w "%{http_code}" --max-redirs 3 "$K_ADRES/v/$KH")"
+kontrol "  m4'e yönlenmiyor" hayır "$(yonlendirme "$K_ADRES/v/$KH" | gq '/m4/' && echo evet || echo hayır)"
+kill "$K_PID" 2>/dev/null || true; wait "$K_PID" 2>/dev/null || true
 
 echo "9) Site günlüğü"
 sed 's/^/     /' "$GECICI/site.log"

@@ -29,4 +29,26 @@ public static class Hikayeler
 
     // Adresteki hikâye kodu bu listede yoksa geçersizdir.
     public static bool GecerliMi(string hikaye) => Sira.Contains(hikaye);
+
+    // Geçici olarak kapatılan hikâyeler (ayar: "Uygulama:KapaliHikayeler", ör. "m4" ya da "m3,m4").
+    // Kapalı hikâye hiçbir veliye açılmaz, sırada atlanır; velilerin kayıtları silinmez.
+    static IReadOnlySet<string> _kapali = new HashSet<string>();
+
+    public static bool KapaliMi(string hikaye) => _kapali.Contains(hikaye);
+
+    // Site açılırken bir kez çağrılır. Yanlış yazılmış bir ayar sessizce geçilmez: site açılmaz ve nedenini yazar.
+    public static void KapalilariAyarla(string? ayar)
+    {
+        var kodlar = (ayar ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet();
+        var bilinmeyen = kodlar.Where(k => !GecerliMi(k)).ToList();
+        if (bilinmeyen.Count > 0)
+            throw new InvalidDataException($"Uygulama:KapaliHikayeler: bilinmeyen hikâye kodu \"{string.Join(", ", bilinmeyen)}\"");
+        if (kodlar.Count == Sira.Count)
+            throw new InvalidDataException("Uygulama:KapaliHikayeler: bütün hikâyeler kapatılamaz");
+        _kapali = kodlar;
+    }
+
+    // Sıradaki bir önceki / bir sonraki hikâye; kapalı olanlar atlanır. Yoksa null.
+    public static string? Onceki(string hikaye) => Sira.Take(SiraNo(hikaye)).LastOrDefault(h => !KapaliMi(h));
+    public static string? Sonraki(string hikaye) => Sira.Skip(SiraNo(hikaye) + 1).FirstOrDefault(h => !KapaliMi(h));
 }

@@ -227,6 +227,7 @@
  },
  {
   "t": "think",
+  "atla": true,
   "q": "Çocuğunuzun en sevdiği ama bekleyebileceği şey ne? Resimle istemeyi onunla başlatabilir misiniz?",
   "sec": 2,
   "bridge": {

@@ -267,6 +267,7 @@
  {
   "t": "frame",
   "img": "img/m2a_b2_kare5.webp",
+  "atla": true,
   "text": "“Ve unutmayın: bütün aile aynı kuralı uygulamalı, okul da aynı kartları kullanmalı.”",
   "sec": 2
  },

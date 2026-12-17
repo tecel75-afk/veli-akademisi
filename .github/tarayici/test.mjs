@@ -188,6 +188,26 @@ try {
       await sayfa.$$eval('#nav > button', l => l.map(x => x.id).join(',')));
   }
 
+  console.log('i2) "atla" işaretli adımlar gösterilmez; diğer adımların numarası ve sesi değişmez');
+  for (const [h, adim, tur, ses, yazi] of [
+    ['m2a', 36, 'q', 'ses/m2a_s038.mp3', 'okul da aynı kartları'],
+    ['m6', 31, 'section', 'ses/m6_s033.mp3', 'Resimle istemeyi onunla']]) {
+    const p3 = await tarayici.newPage();
+    await p3.goto(`${ADRES}/v/${KOD_HEPSI}/${h}/`, { waitUntil: 'load' });
+    const oku = () => p3.evaluate('[i, STEPS[i].t, currentSrc(), stage.textContent].join("¦")');
+    const isaretli = await p3.evaluate('STEPS.map((s, k) => s.atla ? k : -1).filter(k => k >= 0).join(",")');
+    kontrol(`${h}: yalnızca adım ${adim} işaretli`, String(adim), isaretli);
+    await p3.evaluate(`i = ${adim - 1}; render();`);
+    kontrol(`${h}: önceki adım olduğu gibi`, adim - 1, (await oku()).split('¦')[0]);
+    await p3.evaluate('next();');
+    let g = await oku();
+    kontrol(`${h}: "devam" sonrası sıradaki adım ve kendi sesi`, `${adim + 1}|${tur}|${ses}`, g.split('¦').slice(0, 3).join('|'));
+    kontrol(`${h}: atlanan yazı ekranda yok`, false, g.includes(yazi));
+    await p3.evaluate(`i = ${adim}; render();`);   // tam o adımda kalmış veli
+    kontrol(`${h}: o adımda kalmış veli sıradakinden sürer`, adim + 1, (await oku()).split('¦')[0]);
+    await p3.close();
+  }
+
   console.log('j) Ana ekrana eklenebilirlik (Chrome\'un kendi denetimi)');
   {
     const p2 = await tarayici.newPage();

@@ -66,6 +66,11 @@ Sesler sunucuda aynı klasörün `ses/` alt klasöründedir.
 
 Her hikâyede ayrıca 3 düşünme sorusu vardır.
 
+**Atlanan adım** (17 Aralık 2026): `steps.json`'da (ve sayfaya gömülü listede) `"atla": true` yazan adım gösterilmez ve
+okunmaz, sıradakine geçilir (`kanca.js`). Adım numaraları değişmez; sesler ve kayıtlı cevaplar yerinde kalır. Atlananlar:
+m2a adım 36 ("…okul da aynı kartları kullanmalı") ve m6 adım 31 ("Resimle istemeyi onunla başlatabilir misiniz?").
+Geri almak için `"atla"` iki dosyadan da silinir.
+
 İçerikle ilgili doğrulanmış bilgiler (26 Ekim, okuma incelemesi):
 - 8 sayfanın betiği aynıdır; farklar yalnızca başlık, süre ve dosya adı önekidir.
 - Her sayfaya gömülü adım listesi, yanındaki `steps.json` ile birebir aynıdır.

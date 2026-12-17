@@ -65,6 +65,9 @@
     // Önceki kapanıştan kalan "Sonraki modüle geç" düğmesi (alt çubukta) kaldırılır.
     var eskiSonraki = document.getElementById('va-sonraki');
     if (eskiSonraki) eskiSonraki.remove();
+    // "atla" işaretli adım gösterilmez ve okunmaz; sıradakine geçilir. Adım numaraları değişmediği için
+    // ses dosyaları, kayıtlı cevaplar ve "kaldığı yer" aynı kalır. (Kapanış adımı atlanmaz.)
+    try { while (STEPS[i] && STEPS[i].atla && i < STEPS.length - 1) i++; } catch (e) {}
     asilRender.apply(this, arguments);
     try { if (i >= 0) sonIlerleme = gonder('/api/ilerleme', { kod: kod, hikaye: hikaye, adim: i }); } catch (e) {}
     try { if (STEPS[i] && STEPS[i].t === 'close') durumSozu.then(hikayeSonu); } catch (e) {}

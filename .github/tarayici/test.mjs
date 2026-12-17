@@ -209,7 +209,8 @@ try {
   }
 
   console.log('i3) Hikâye sonu: güvenlik uyarısı; kartı kalkan hikâyede materyal kutusu yok');
-  for (const [h, uyari, kart] of [['m2a', '', 0], ['m2b', 'Doktorunuza da danışın.', 0], ['m3', '', 0], ['m5', 'Çocuğunuzun dengesi zayıfsa', 1]]) {
+  for (const [h, uyari, kart] of [['m2a', '', 0], ['m2b', 'Doktorunuza da danışın.', 0], ['m3', 'çocuğunuzun öğretmeniyle konuşun', 0], ['m5', 'Çocuğunuzun dengesi zayıfsa', 1],
+    ['m6', 'çocuğunuzun öğretmeniyle konuşun', 1]]) {
     const p4 = await tarayici.newPage();
     await p4.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
     await p4.goto(`${ADRES}/v/${KOD_HEPSI}/${h}/`, { waitUntil: 'load' });

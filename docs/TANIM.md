@@ -124,7 +124,7 @@ Veli tarafı olabildiğince sadedir: veli hikâyeleri izler ve sorulara cevap ve
   (ve kapalı olan m4'ünkiler). Çocukla uygulanan bütün kartlar kaldırıldı (m1, m2a, m2b, m3; m5 akşam sırası ve değişiklik
   kartı; m6 istek kartları). Hikâyeler ve sesler değişmedi. Kartlar git geçmişindedir; geri almak için ilgili commit geri alınır.
 - `"uyari"` (isteğe bağlı): kapanışın altında "Önemli" kutusunda gösterilen kısa güvenlik uyarısı. Kaldırılan kartlardaki
-  uyarılar buraya taşındı (m1, m2b, m5).
+  uyarılar buraya taşındı (m1, m2b, m5). m3 ve m6'da veliyi denemeden önce çocuğun öğretmenine yönlendirir.
 
 ### 6b. Ana ekrana ekleme (PWA)
 - Site telefonun ana ekranına eklenebilir. Mağaza uygulaması yapılmaz. Ekleme isteğe bağlıdır;

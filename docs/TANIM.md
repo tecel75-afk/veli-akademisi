@@ -20,6 +20,7 @@ yönetici tarafından onaylanmıştır.
   (`ElEle_sesler.zip`, içinde `sesler.sha256`) gelir; kilitli Başlarken paketi kaldırıldı.
 - "Modüller" düğmesi "Hikâyeler" oldu; hikâye sonundaki düğme "Sonraki hikâye".
 - Materyal yalnızca `el7`'dedir (velinin kendisi için iki sayfa).
+- Başlarken çerezinin adı `el-baslarken`: eski siteyi görmüş telefonlarda da yeni Başlarken bir kez çıkar.
 - Eski veliler, ilerlemeler, cevaplar ve bağlantılar silinir (`kurulum.sh kayitlari-sil`); okul ve yönetici hesapları kalır.
 
 ## 1. Amaç

@@ -8,7 +8,7 @@ namespace VeliAkademisi;
 // Sonradan Hikâyeler listesinin en üstündeki "Başlarken" satırından açılır. Ses dosyası yoksa yalnızca yazı görünür.
 public static class Baslarken
 {
-    public const string Cerez = "va-baslarken";
+    public const string Cerez = "el-baslarken";   // yeni ad: eski sitenin çerezi olan telefonlarda da yeni ekran bir kez çıksın
     public const string SesDosyasi = "baslarken.mp3";
 
     // Her satır bir paragraf; ses kaydı da bu metindir. Biri değişirse öteki de değişmelidir.

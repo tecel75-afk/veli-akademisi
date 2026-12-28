@@ -26,7 +26,7 @@ durum() { curl -s -o /dev/null -w "%{http_code}" "$1"; }
 # alır ve "set -o pipefail" yüzünden eşleşme olsa bile sonuç başarısız sayılır (büyük sayfalarda rastgele "hayır").
 # gq bütün girdiyi okur, yalnızca sonucu döndürür.
 gq() { grep "$@" > /dev/null; }
-yonlendirme() { curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -H "Cookie: va-baslarken=1" "$1"; }   # "Başlarken" ekranını görmüş veli
+yonlendirme() { curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -H "Cookie: el-baslarken=1" "$1"; }   # "Başlarken" ekranını görmüş veli
 
 echo "0) Hesaplar ve okullar (komutlarla)"
 VA() { dotnet "$YAYIN/VeliAkademisi.dll" "$@"; }
@@ -118,6 +118,7 @@ kontrol "şema güncellemeleri kaydedildi" "20261028103255_IlkSema,2026102810405
 # "Başlarken" ekranı: ilk açılışta çıkar, görüldükten sonra çıkmaz; ses dosyası yoksa yalnızca yazı.
 BAS="$GECICI/bas.cerez"
 kontrol "ilk açılış → Başlarken ekranı" "302 $ADRES/v/$KOD/baslarken/" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD")"
+kontrol "  eski sitenin çerezi olan telefonda da yeni Başlarken çıkar" "302 $ADRES/v/$KOD/baslarken/" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Cookie: va-baslarken=1' "$ADRES/v/$KOD")"
 kontrol "  ekran açılıyor, metin yerinde, ses yokken Dinle düğmesi yok" "200|1|0" "$(curl -s -o "$GECICI/bas.html" -w '%{http_code}' "$ADRES/v/$KOD/baslarken/")|$(grep -c 'hangimize ulaşabilirseniz ulaşın' "$GECICI/bas.html")|$(grep -c 'id="dinle"' "$GECICI/bas.html" || true)"
 kontrol "  Hikâyelere başla → bağlantı, sonra 1. hikâye" "302 $ADRES/v/$KOD|302 $ADRES/v/$KOD/el1/" "$(curl -s -c "$BAS" -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD/baslarken/tamam")|$(curl -s -b "$BAS" -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD")"
 kontrol "  geçersiz kodla açılmaz" 404 "$(durum "$ADRES/v/AAAAAAAAAAAAAAAAAAAAAA/baslarken/")"
@@ -765,7 +766,7 @@ kontrol "  el5 ona da açılmaz" "302 $K_ADRES/v/$KY" "$(yonlendirme "$K_ADRES/v
 kontrol "  el5'ün görseli verilmez" "404" "$(durum "$K_ADRES/v/$KY/el5/img/$(ls "$YAYIN/icerik/el5/img" | head -1)")"
 kontrol "  el5'e kayıt yapılmaz" 403 "$(k_ilr "$KY" el5 13)"
 kontrol "  eski el5 kaydı duruyor" "12|0" "$(python3 -c "import sqlite3,sys; print(*sqlite3.connect(sys.argv[1]).execute(\"select i.EnIleriAdim,i.Tamamlandi from Ilerlemeler i join Veliler v on v.Id=i.VeliId where v.Kod=? and i.Hikaye='el5'\",(sys.argv[2],)).fetchone(),sep='|')" "$K_DB" "$KY")"
-kontrol "hepsini bitirmiş veli el5'e değil, açık bir hikâyeye gider" 200 "$(curl -s -L -o /dev/null -w "%{http_code}" -H "Cookie: va-baslarken=1" --max-redirs 3 "$K_ADRES/v/$KH")"
+kontrol "hepsini bitirmiş veli el5'e değil, açık bir hikâyeye gider" 200 "$(curl -s -L -o /dev/null -w "%{http_code}" -H "Cookie: el-baslarken=1" --max-redirs 3 "$K_ADRES/v/$KH")"
 kontrol "  el5'e yönlenmiyor" hayır "$(yonlendirme "$K_ADRES/v/$KH" | gq '/el5/' && echo evet || echo hayır)"
 kill "$K_PID" 2>/dev/null || true; wait "$K_PID" 2>/dev/null || true
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Yük ölçümü: 1.000 veli (ilçe için öngörülen en yüksek sayı, 28 Ekim) ile yönetim ekranlarının ve veli
 # uçlarının ne kadar sürede cevap verdiğini ölçer. En kötü durum için 1.000 velinin hepsi tek okulda;
-# her veli 8 hikâyenin hepsini bitirmiş ve bütün sorulara iki kez cevap vermiş sayılır.
+# her veli hikâyelerin hepsini bitirmiş ve bütün sorulara iki kez cevap vermiş sayılır.
 # Bir süre sınırı aşılırsa hata koduyla biter.
 # Kullanım: .github/yuk-olcumu.sh <derlenmiş klasör>
 set -euo pipefail
@@ -24,7 +24,7 @@ VA veli-ekle "İlk Veli" "1-A" 1 >/dev/null   # kodu gerçek biçimde olsun diye
 python3 - "$VeriTabani__Yol" "$YAYIN/icerik" <<'PY'
 import sqlite3, sys, json, os, random, secrets, base64
 db, icerik = sys.argv[1], sys.argv[2]
-hikayeler = ["m1", "m2a", "m2b", "m3", "m4", "m5", "m6", "m7"]
+hikayeler = ["el1", "el2", "el3", "el4", "el5", "el6", "el7"]
 bilgi = {}
 for h in hikayeler:
     s = json.load(open(os.path.join(icerik, h, "steps.json"), encoding="utf-8"))
@@ -57,7 +57,7 @@ c.commit()
 print(f"     veli: {len(idler)}  ilerleme: {len(ilr)}  cevap: {len(cvp)}")
 PY
 KOD="$(python3 -c "import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute(\"select Kod from Veliler where Ad='İlk Veli'\").fetchone()[0])" "$VeriTabani__Yol")"
-for h in m1 m2a m2b m3 m4 m5 m6 m7; do mkdir -p "$Ses__Yol/$h"; done
+for h in el1 el2 el3 el4 el5 el6 el7; do mkdir -p "$Ses__Yol/$h"; done
 
 echo "2) Site başlatılıyor"
 dotnet "$YAYIN/VeliAkademisi.dll" > "$GECICI/site.log" 2>&1 &
@@ -98,8 +98,8 @@ olc "takip tablosu (1.000 satır)"                 3 "$ADRES/yonetim" -b "$C"
 olc "takip tablosu, sınıf süzgeci"                3 "$ADRES/yonetim?sinif=4-A" -b "$C"
 olc "Excel (1.000 veli, bütün cevaplar)"         15 "$ADRES/yonetim?handler=excel" -b "$C"
 olc "veli ayrıntısı"                              2 "$ADRES/yonetim/veli/500" -b "$C"
-olc "veli: hikâye sayfası açılışı (durum)"        1 "$ADRES/api/durum?kod=$KOD&hikaye=m1"
-olc "veli: hikâye sayfası (m1)"                  1 "$ADRES/v/$KOD/m1/"
+olc "veli: hikâye sayfası açılışı (durum)"        1 "$ADRES/api/durum?kod=$KOD&hikaye=el1"
+olc "veli: hikâye sayfası (el1)"                  1 "$ADRES/v/$KOD/el1/"
 SATIR="$(curl -s -b "$C" "$ADRES/yonetim" | grep -c '<tr data-veli=' || true)"
 if [ "$SATIR" = 1000 ]; then echo "  TAMAM  takip tablosunda 1.000 satır"; else echo "  HATA   takip tablosu satır sayısı: $SATIR"; hata=1; fi
 
@@ -126,29 +126,29 @@ while time.time()-t<15:
 OKUYAN=$!
 for tur in 1 2 3; do
   xargs -P 40 -I{} curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Content-Type: application/json' \
-    -d '{"kod":"{}","hikaye":"m1","adim":'"$tur"'}' "$ADRES/api/ilerleme" < "$GECICI/kodlar.txt"
+    -d '{"kod":"{}","hikaye":"el1","adim":'"$tur"'}' "$ADRES/api/ilerleme" < "$GECICI/kodlar.txt"
 done > "$GECICI/eszamanli.txt"
 wait "$OKUYAN" || true
 BASARILI="$(grep -c '^204$' "$GECICI/eszamanli.txt" || true)"
 TOPLAM="$(wc -l < "$GECICI/eszamanli.txt")"
 if [ "$BASARILI" = "$TOPLAM" ] && [ "$TOPLAM" = 600 ]; then echo "  TAMAM  600 eşzamanlı kaydın hepsi kabul edildi"
 else echo "  HATA   eşzamanlı kayıt: $TOPLAM istekten $BASARILI başarılı"; echo "::error::Yük: eşzamanlı kayıt $BASARILI/$TOPLAM"; hata=1; fi
-echo "5) Aynı veliden aynı anda gelen ilk kayıtlar (henüz ilerlemesi yokken, m2a'da 4 kayıt birden; 200 veli)"
+echo "5) Aynı veliden aynı anda gelen ilk kayıtlar (henüz ilerlemesi yokken, el2'da 4 kayıt birden; 200 veli)"
 # 28 Ekim'de bulundu: ikisi de yeni satır eklemeye çalışınca biri "UNIQUE constraint failed" ile 500 alıyordu.
 python3 - "$ADRES" "$GECICI/kodlar.txt" "$VeriTabani__Yol" <<'PY' > "$GECICI/ayni.txt"
 import json, sys, urllib.request, concurrent.futures, collections, sqlite3
 A, kodlar, db = sys.argv[1], open(sys.argv[2]).read().split(), sys.argv[3]
-# m2a herkese açık olsun diye m1 bitirilmiş sayılır (veriler bu ölçüm için uyduruldu; hepsi 8 hikâyeyi bitirmiş)
-c = sqlite3.connect(db); c.execute("delete from Ilerlemeler where Hikaye='m2a'"); c.commit(); c.close()
+# el2 herkese açık olsun diye el1 bitirilmiş sayılır (veriler bu ölçüm için uyduruldu; hepsi bütün hikâyeleri bitirmiş)
+c = sqlite3.connect(db); c.execute("delete from Ilerlemeler where Hikaye='el2'"); c.commit(); c.close()
 def gonder(v):
     r = urllib.request.Request(A + '/api/ilerleme', data=json.dumps(v).encode(), headers={'Content-Type': 'application/json'}, method='POST')
     try:
         with urllib.request.urlopen(r, timeout=60) as x: return x.status
     except urllib.error.HTTPError as h: return h.code
-isler = [{'kod': k, 'hikaye': 'm2a', 'adim': a} for k in kodlar for a in range(4)]
+isler = [{'kod': k, 'hikaye': 'el2', 'adim': a} for k in kodlar for a in range(4)]
 with concurrent.futures.ThreadPoolExecutor(40) as h: say = collections.Counter(h.map(gonder, isler))
 c = sqlite3.connect(db)
-satir, eniler = c.execute("select count(*), min(EnIleriAdim) from Ilerlemeler where Hikaye='m2a'").fetchone()
+satir, eniler = c.execute("select count(*), min(EnIleriAdim) from Ilerlemeler where Hikaye='el2'").fetchone()
 print(f"{say.get(204,0)}|{sum(say.values())}|{satir}|{eniler}")
 PY
 IFS='|' read -r KABUL TOPLAM SATIR ENILERI < "$GECICI/ayni.txt"

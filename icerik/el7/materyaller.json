@@ -1,0 +1,16 @@
+{
+  "gorseller": [
+    {
+      "dosya": "el7-kart-1.webp",
+      "baslik": "Evdeki işler: görünenler ve görünmeyenler"
+    },
+    {
+      "dosya": "el7-kart-2.webp",
+      "baslik": "Benim saatim"
+    }
+  ],
+  "pdf": {
+    "dosya": "el7-kartlar.pdf",
+    "yazi": "Kartları yazdırmak için PDF olarak indir"
+  }
+}

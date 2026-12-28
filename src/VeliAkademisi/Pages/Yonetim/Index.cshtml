@@ -4,7 +4,7 @@
     ViewData["Baslik"] = "Yönetim";
 }
 <div class="ust">
-  <span class="marka">Veli Akademisi · Yönetim</span>
+  <span class="marka">El Ele · Yönetim</span>
   <span class="sag">@User.Identity?.Name</span>
   <a href="/yonetim/yoneticiler">Yöneticiler</a>
   <a href="/yonetim/sifre">Şifremi değiştir</a>
@@ -54,7 +54,7 @@ else
           <th>Veli</th><th>Sınıf</th>
           @foreach (var t in Hikayeler.Tanimlar)
           {
-            <th title="@t.Modul · @t.Ad">@t.Kod.ToUpper(VeliAkademisi.Yonetim.Takip.Turkce)</th>
+            <th title="@t.Modul · @t.Ad">@t.Modul</th>
           }
         </tr>
       </thead>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>El Ele · Bu Kez Kurabiyeler Benden</title>
+<link rel="stylesheet" href="/yazitipleri/yazitipleri.css">
+<style>
+/* Tek sütun, telefon önce: çizim üstte, yazı kartı altta, büyük düğmeler başparmak bölgesinde. */
+:root{
+  --bg:#EEF2F1; --surface:#FFFFFF; --ink:#1E2B2E; --muted:#5B6B6E;
+  --accent:#1E6B66; --accent-ink:#FFFFFF; --line:#D5DEDC;
+  --o1:#F6C8A4; --o2:#BFDCC6; --o3:#C3D3EE; --sel:#1E6B66; --soft:#E2EEEC;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121A1B; --surface:#1B2628; --ink:#E8EFEE; --muted:#A3B3B2; --accent:#5FB7AE; --accent-ink:#0E1A1A;
+  --line:#2C3A3C; --o1:#5A3F2C; --o2:#2F4A37; --o3:#2F3D57; --sel:#5FB7AE; --soft:#22322F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121A1B; --surface:#1B2628; --ink:#E8EFEE; --muted:#A3B3B2; --accent:#5FB7AE; --accent-ink:#0E1A1A;
+  --line:#2C3A3C; --o1:#5A3F2C; --o2:#2F4A37; --o3:#2F3D57; --sel:#5FB7AE; --soft:#22322F; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+[hidden]{display:none!important}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:12px;
+  padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;color:var(--accent);margin-right:auto}
+.sec{display:none}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.stage{display:flex;flex-direction:column;gap:12px;flex:1}
+.pic{width:100%;max-width:100%;aspect-ratio:1/1;border-radius:18px;object-fit:cover;background:var(--line);display:block}
+.card{background:var(--surface);border-radius:18px;padding:16px 18px;border:1px solid var(--line)}
+.kim{display:block;font-size:16px;font-weight:800;color:var(--accent);margin-bottom:2px}
+.text{margin:0;font-size:21px;font-weight:700;line-height:1.42;text-wrap:pretty}
+.h1{font-family:var(--display);font-size:34px;line-height:1.12;font-weight:700;text-wrap:balance;margin:0}
+.h2{font-family:var(--display);font-size:24px;line-height:1.22;font-weight:700;text-wrap:balance;margin:0}
+.eyebrow{font-size:16px;font-weight:800;color:var(--muted)}
+.hero{position:relative;border-radius:18px;overflow:hidden}
+.hero .over{position:absolute;inset:auto 0 0 0;padding:64px 20px 18px;background:linear-gradient(transparent,rgba(10,20,22,.86));color:#fff;display:flex;flex-direction:column;gap:4px}
+.hero .over .eyebrow{color:#cfe6e2}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:3px solid transparent;border-radius:16px;padding:10px 14px;
+  font:inherit;font-size:19px;line-height:1.3;font-weight:700;color:var(--ink);cursor:pointer;min-height:68px}
+.opt .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--display);font-size:24px}
+.opt[data-i="0"]{background:var(--o1)}.opt[data-i="1"]{background:var(--o2)}.opt[data-i="2"]{background:var(--o3)}
+.opt.on{border-color:var(--sel)}
+.opt.dim{opacity:.5}
+.opt:focus-visible,.btn:focus-visible,.icon:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.fb{background:var(--soft);border-radius:16px;padding:14px 18px;font-size:19px;font-weight:700;line-height:1.45}
+.nav{display:flex;gap:10px;position:sticky;bottom:0;padding-block:10px calc(4px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.btn{flex:1;min-height:60px;border-radius:16px;border:0;font:inherit;font-size:20px;font-weight:800;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.start{display:flex;flex-direction:column;gap:12px}
+.start .btn{flex:none}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:6px 12px;cursor:pointer}
+.icon[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.note{margin:0;font-size:16px;color:var(--muted);font-weight:700}
+/* Soru ekranı: son sahnenin karartılmış çizimi üzerinde açılır */
+.ustu{position:relative;border-radius:18px;overflow:hidden;padding:14px;flex:1;min-height:56vh}
+.ustu .perde{position:absolute;inset:-8px;background:center/cover no-repeat;filter:brightness(.55) blur(1px)}
+.ustu .icerik{position:relative;display:flex;flex-direction:column;gap:12px}
+.ustu .note{color:#F2F7F6}
+.card.rehber{background:var(--soft);border-color:var(--accent)}
+.close{display:flex;flex-direction:column;gap:12px}
+.close p{margin:0;font-size:20px;font-weight:700;line-height:1.45;opacity:.45;transition:opacity .3s}
+.close p.okundu{opacity:1}
+@media (prefers-reduced-motion: reduce){.bar i,.close p{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <span class="brand">El Ele</span>
+    <span class="sec" id="sec"></span>
+    <button class="icon" id="basa" title="Bu bölümün başına döner">Bölüm başı</button>
+    <button class="icon" id="tekrar" title="Bu cümleyi yeniden dinle">Tekrar</button>
+    <button class="icon" id="dur" aria-pressed="false">Duraklat</button>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <main class="stage" id="stage" aria-live="polite"></main>
+  <div class="nav" id="nav" hidden><button class="btn" id="ileri">Devam</button></div>
+</div>
+
+<script>
+// Adımlar steps.json ile aynıdır. t: section (bölüm başlığı) · frame (sahne) · q (şıklı soru) · think (düşünme sorusu) · close (kapanış)
+const STEPS = [{"t": "section", "n": 1, "title": "Şu an", "img": "img/6-01.webp", "ses": "ses/el6_001.mp3", "sec": 1}, {"t": "frame", "img": "img/6-01.webp", "text": "Can on yaşındaydı. Otizmliydi. Orta-ağır düzeyde zihinsel yetersizliği vardı.", "ses": "ses/el6_002.mp3", "sec": 1}, {"t": "frame", "img": "img/6-01.webp", "text": "Bir ilkokulun özel eğitim sınıfına gidiyordu. Birkaç kelime söylüyordu.", "ses": "ses/el6_003.mp3", "sec": 1}, {"t": "frame", "img": "img/6-01.webp", "text": "Can sık sık ellerini çırpıyor, olduğu yerde sallanıyordu. Bazen de hiç beklenmedik bir anda çığlık atıyordu.", "ses": "ses/el6_004.mp3", "sec": 1}, {"t": "frame", "img": "img/6-01.webp", "text": "Bir gün annesi Hülya ve babası Burak’la durakta otobüs bekliyorlardı. Hülya’nın gözü Can’daydı.", "ses": "ses/el6_005.mp3", "sec": 1}, {"t": "frame", "img": "img/6-01.webp", "text": "Geçen sefer yarı yolda inmişlerdi. Ondan önceki de öyle bitmişti.", "ses": "ses/el6_006.mp3", "sec": 1}, {"t": "frame", "img": "img/6-01.webp", "text": "Burak alçak sesle sordu:", "ses": "ses/el6_007.mp3", "sec": 1}, {"t": "frame", "img": "img/6-01.webp", "text": "“Yürüsek mi?”", "ses": "ses/el6_008.mp3", "sec": 1, "kim": "Burak"}, {"t": "frame", "img": "img/6-01.webp", "text": "“Yağmur geliyor,” dedi Hülya. “Belki bu kez olur.” Kendi de pek inanmıyordu.", "ses": "ses/el6_009.mp3", "sec": 1}, {"t": "frame", "img": "img/6-02.webp", "text": "Otobüs kalabalıktı. Hülya Can’ın elini sıkı sıkı tuttu. Can sallanmaya başladı, sonra çığlık attı. Öndeki bebek uyandı, ağladı.", "ses": "ses/el6_010.mp3", "sec": 1}, {"t": "frame", "img": "img/6-02.webp", "text": "Kimse bir şey demedi ama ufaktan homurdanmalarla beraber başlar Hülya, Burak ve Can’a döndü. Hülya gözlerini yere indirdi.", "ses": "ses/el6_011.mp3", "sec": 1}, {"t": "frame", "img": "img/6-03.webp", "text": "Birkaç durak sonra otobüsten inmek zorunda kaldılar. Gidecekleri yere gidemediler, tekrar eve yürüyerek döndüler.", "ses": "ses/el6_012.mp3", "sec": 1}, {"t": "frame", "img": "img/6-03.webp", "text": "Hülya yol boyunca ağladı. Dışarı çıktıkları günler çoğu zaman böyle bitiyordu.", "ses": "ses/el6_013.mp3", "sec": 1}, {"t": "frame", "img": "img/6-04.webp", "text": "O günden sonra beraber hiçbir yere gitmemeye başladılar.", "ses": "ses/el6_014.mp3", "sec": 1}, {"t": "frame", "img": "img/6-04.webp", "text": "Arkadaşı Meltem birkaç kez aradı. Hülya açmadı.", "ses": "ses/el6_015.mp3", "sec": 1}, {"t": "frame", "img": "img/6-04.webp", "text": "Meltem’le oturmayı çok özlemişti ama evde başka birinin varlığı bazen Can’ı çok rahatsız ediyordu.", "ses": "ses/el6_016.mp3", "sec": 1}, {"t": "frame", "img": "img/6-04.webp", "text": "Böyle anlarda misafirler de erkenden kalkmak zorunda kalıyordu.", "ses": "ses/el6_017.mp3", "sec": 1}, {"t": "section", "n": 2, "title": "İlerleyen günlerde", "img": "img/6-05.webp", "ses": "ses/el6_018.mp3", "sec": 2}, {"t": "frame", "img": "img/6-05.webp", "text": "Okulda aile katılım günüydü. O gün anne babalar derse giriyor, çocuklarının yanına oturup etkinliği onlarla birlikte yapıyordu.", "ses": "ses/el6_019.mp3", "sec": 2}, {"t": "frame", "img": "img/6-05.webp", "text": "Can’ın sınıfı küçüktü. O sabah da birkaç çocuk, birkaç veli vardı. Hülya Can’ın yanına oturdu.", "ses": "ses/el6_020.mp3", "sec": 2}, {"t": "frame", "img": "img/6-05.webp", "text": "Müzik öğretmeni Barış Bey gitarını aldı. Çocukların yüksek ve ani seslerden rahatsız olabildiğini biliyordu. Hafif tempolu, yumuşak tınılı bir ezgi seçti.", "ses": "ses/el6_021.mp3", "sec": 2}, {"t": "frame", "img": "img/6-05.webp", "text": "Can sallanmaya, ellerini çırpmaya başladı. Hülya kızardı, onu durdurmak için uzandı.", "ses": "ses/el6_022.mp3", "sec": 2}, {"t": "frame", "img": "img/6-05.webp", "text": "“Bırakın, ritmi yakaladı.”", "ses": "ses/el6_023.mp3", "sec": 2, "kim": "Barış Bey"}, {"t": "frame", "img": "img/6-06.webp", "text": "Barış Bey gitarını Can’ın çırpışına uydurdu. Öteki çocuklar da el çırpmaya başladı.", "ses": "ses/el6_024.mp3", "sec": 2}, {"t": "frame", "img": "img/6-06.webp", "text": "Hülya’nın eli havada kaldı. Oğlunun el çırpmasını ilk kez biri yadırgamıyordu.", "ses": "ses/el6_025.mp3", "sec": 2}, {"t": "frame", "img": "img/6-06.webp", "text": "Ders bitince Hülya, Barış Bey’in yanına gitti. “Teşekkür ederim hocam,” dedi. “Can’a çok güzel yaklaştınız.”", "ses": "ses/el6_026.mp3", "sec": 2}, {"t": "frame", "img": "img/6-06.webp", "text": "Barış Bey gülümsedi.", "ses": "ses/el6_027.mp3", "sec": 2}, {"t": "frame", "img": "img/6-06.webp", "text": "“O da bugün bize tempo tuttu.”", "ses": "ses/el6_028.mp3", "sec": 2, "kim": "Barış Bey"}, {"t": "frame", "img": "img/6-06.webp", "text": "Hülya’nın sesi kısıldı. “Ben hep durdurmaya çalışıyorum,” dedi. “El çırpınca herkes bize bakıyor.”", "ses": "ses/el6_029.mp3", "sec": 2}, {"t": "frame", "img": "img/6-06.webp", "text": "“En çok nerelerde zorlanıyorsunuz?”", "ses": "ses/el6_030.mp3", "sec": 2, "kim": "Barış Bey"}, {"t": "frame", "img": "img/6-06.webp", "text": "“Otobüste, kalabalıkta,” dedi Hülya. “Bir de çığlıkları var. Artık beraber hiçbir yere gitmiyoruz.”", "ses": "ses/el6_031.mp3", "sec": 2}, {"t": "frame", "img": "img/6-06.webp", "text": "“Çığlık atmadan önce ne oluyor, hiç dikkatinizi çekti mi?”", "ses": "ses/el6_032.mp3", "sec": 2, "kim": "Barış Bey"}, {"t": "frame", "img": "img/6-06.webp", "text": "Hülya düşündü. “Bilmiyorum,” dedi. “Bana birden başlıyor gibi geliyor.”", "ses": "ses/el6_033.mp3", "sec": 2}, {"t": "q", "q": "Hülya çığlıkların neden geldiğini bilemiyor. Bunu kiminle ele alabilir?", "o": ["Kimseyle, dışarı çıkmazlarsa sorun olmaz.", "Can’ın özel eğitim öğretmeniyle.", "Başka ailelerin yaptığını dener."], "fb": ["Zor günlerden sonra evde kalmak istemek çok anlaşılır. Can’ı dışarıda neyin zorladığına özel eğitim öğretmeniyle birlikte bakabilirler.", "Özel eğitim öğretmeni Can’ı her gün görüyor. Neye ihtiyacı olduğuna birlikte bakabilirler.", "Başka ailelerin deneyimi insana umut verir. Can’a neyin uyacağını özel eğitim öğretmeniyle birlikte bulabilirler."], "donus": "Haydi devam edelim. Bakalım Barış Bey, Hülya’yı kime götürecek?", "ses": "ses/el6_034.mp3", "sesFb": ["ses/el6_034a.mp3", "ses/el6_034b.mp3", "ses/el6_034c.mp3"], "sesDonus": "ses/el6_035.mp3", "sec": 2}, {"t": "frame", "img": "img/6-06.webp", "text": "“Derste ben de duyuyorum. Çoğu, ses birden yükselince geliyor. Ama bunu en iyi özel eğitim öğretmenimiz Nihal Hanım değerlendirir. İsterseniz onunla birlikte konuşalım.”", "ses": "ses/el6_036.mp3", "sec": 2, "kim": "Barış Bey"}, {"t": "section", "n": 3, "title": "Birlikte çalışırken", "img": "img/6-07.webp", "ses": "ses/el6_037.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "Hülya ertesi gün Burak’la birlikte geldi. Özel eğitim öğretmeni Nihal Hanım’ın masasında Can’ın yaptığı bir resim vardı.", "ses": "ses/el6_038.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "“Sallanmasını, el çırpmasını durdurabilir miyiz?” diye sordu Hülya.", "ses": "ses/el6_039.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "“Can bunu çoğu zaman kendini sakinleştirmek için yapıyor. Kimseye zararı yok. Elinden alırsak daha çok zorlanır.”", "ses": "ses/el6_040.mp3", "sec": 3, "kim": "Nihal Hanım"}, {"t": "frame", "img": "img/6-07.webp", "text": "“Çığlık ise bize bir şey anlatıyor. Hareketlerini yok etmeye çalışmayalım, neye ihtiyacı olduğunu anlayalım.”", "ses": "ses/el6_041.mp3", "sec": 3, "kim": "Nihal Hanım"}, {"t": "frame", "img": "img/6-07.webp", "text": "“Ağrısı da olabilir. Doktoru bir görsün, içimiz rahat etsin.”", "ses": "ses/el6_042.mp3", "sec": 3, "kim": "Nihal Hanım"}, {"t": "frame", "img": "img/6-08.webp", "text": "Can’ı her zaman muayene eden doktora gittiler. Doktor Can’ı iyi tanıyordu. Muayene etti, bir sağlık sorunu bulmadı. Hülya’nın içi rahatladı.", "ses": "ses/el6_043.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "Sonra sonuçla birlikte özel eğitim öğretmeni Nihal Hanım’ın yanına gittiler. Nihal Hanım hangi ortamların Can’ı zorladığına baktı.", "ses": "ses/el6_044.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "Barış Bey müzik saatinde ona eşlik etti. Hülya ile Burak, Can’ın evde ne zaman rahat, ne zaman huzursuz olduğunu anlattı.", "ses": "ses/el6_045.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "Nihal Hanım onlara Can zorlanınca ne yapacaklarını gösterdi, sınıfta birlikte denediler.", "ses": "ses/el6_046.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "Hülya yine de tedirgindi. “Ya sonuç alamazsak?” dedi bir görüşmede.", "ses": "ses/el6_047.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "“Kaç kez denedik, hep başa döndük. Her şeye yeniden başlamak istemiyorum hocam.”", "ses": "ses/el6_048.mp3", "sec": 3}, {"t": "q", "q": "Hülya yine başa dönmekten korkuyor. Bu korkusunu kiminle konuşabilir?", "o": ["Okulun rehber öğretmeniyle.", "Kimseyle, korkusu geçince yeniden dener.", "Çalışmayı bırakır, böylece üzülmez."], "fb": ["Bu kez desteğe ihtiyacı olan Hülya’nın kendisi. Rehber öğretmen onu dinlemek için orada.", "Kendine zaman tanımak iyi gelir. Bu sırada rehber öğretmenle konuşmak da bir yol.", "Çok denemiş biri için bırakmak istemek çok anlaşılır. Rehber öğretmen, korkusunu hafifletmesine yardım edebilir."], "donus": "Bakalım Hülya bu korkuyla ne yapacak?", "ses": "ses/el6_049.mp3", "sesFb": ["ses/el6_049a.mp3", "ses/el6_049b.mp3", "ses/el6_049c.mp3"], "sesDonus": "ses/el6_050.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "“Bu kez birlikte deniyoruz. İsterseniz bu tedirginliğinizi okulumuzun rehber öğretmeni Aslı Hanım’la da konuşun.”", "ses": "ses/el6_051.mp3", "sec": 3, "kim": "Nihal Hanım"}, {"t": "frame", "img": "img/6-09.webp", "text": "Hülya ertesi gün Aslı Hanım’ın odasındaydı. “Yine başa dönmekten korkuyorum,” dedi.", "ses": "ses/el6_052.mp3", "sec": 3}, {"t": "frame", "img": "img/6-09.webp", "text": "Otobüsü, üstlerine dönen bakışları, açmadığı telefonları anlattı.", "ses": "ses/el6_053.mp3", "sec": 3}, {"t": "frame", "img": "img/6-09.webp", "text": "“Bu korku sizi nelerden uzak tuttu?”", "ses": "ses/el6_054.mp3", "sec": 3, "kim": "Aslı Hanım"}, {"t": "frame", "img": "img/6-09.webp", "text": "Hülya bir an durdu. “Arkadaşımdan,” dedi. “Pazar yürüyüşlerimizden. Ailece bir yere gitmekten.”", "ses": "ses/el6_055.mp3", "sec": 3}, {"t": "frame", "img": "img/6-09.webp", "text": "“Korktuğunuz hâlde yaptığınız bir şey oldu mu?”", "ses": "ses/el6_056.mp3", "sec": 3, "kim": "Aslı Hanım"}, {"t": "frame", "img": "img/6-09.webp", "text": "Hülya düşündü. “Aile katılım günü,” dedi. “Gelmeyecektim. Kapıdan iki kez döndüm. Sonra geldim.”", "ses": "ses/el6_057.mp3", "sec": 3}, {"t": "frame", "img": "img/6-09.webp", "text": "“Korkuyordunuz ama geldiniz.”", "ses": "ses/el6_058.mp3", "sec": 3, "kim": "Aslı Hanım"}, {"t": "frame", "img": "img/6-09.webp", "text": "Hülya bunu hiç böyle düşünmemişti.", "ses": "ses/el6_059.mp3", "sec": 3}, {"t": "frame", "img": "img/6-09.webp", "text": "“Şimdi küçük bir adım atacak olsanız, bu ne olurdu?”", "ses": "ses/el6_060.mp3", "sec": 3, "kim": "Aslı Hanım"}, {"t": "frame", "img": "img/6-09.webp", "text": "“Meltem’i aramak,” dedi Hülya. “Arkadaşım. Kaç zamandır telefonunu açamıyorum.”", "ses": "ses/el6_061.mp3", "sec": 3}, {"t": "frame", "img": "img/6-09.webp", "text": "“Peki aramayı düşünür müsünüz?”", "ses": "ses/el6_062.mp3", "sec": 3, "kim": "Aslı Hanım"}, {"t": "frame", "img": "img/6-09.webp", "text": "“Bilmiyorum,” dedi Hülya.", "ses": "ses/el6_063.mp3", "sec": 3}, {"t": "think", "q": "Uzun zamandır aramadığınız, özlediğiniz biri var mı?", "donus": "Bakalım Hülya o akşam telefonu eline alacak mı?", "ses": "ses/el6_064.mp3", "sesDonus": "ses/el6_065.mp3", "sec": 3}, {"t": "frame", "img": "img/6-10.webp", "text": "Akşam eve dönünce biraz düşündü. Sonra telefonu eline aldı, Meltem’i aradı.", "ses": "ses/el6_066.mp3", "sec": 3}, {"t": "frame", "img": "img/6-10.webp", "text": "“Kaç kez aradım seni.”", "ses": "ses/el6_067.mp3", "sec": 3, "kim": "Meltem"}, {"t": "frame", "img": "img/6-10.webp", "text": "“Biliyorum. Seni çok özledim,” dedi Hülya. “Ama eve biri gelince Can bazen çok zorlanıyor. Dışarıda da herkes bakıyor.”", "ses": "ses/el6_068.mp3", "sec": 3}, {"t": "frame", "img": "img/6-10.webp", "text": "“Baksınlar. Parkta buluşuruz. Kurabiyelerle sandviçler benden, sen çay getir yeter.”", "ses": "ses/el6_069.mp3", "sec": 3, "kim": "Meltem"}, {"t": "frame", "img": "img/6-10.webp", "text": "Nereye, ne zaman gideceklerini telefonda birlikte planladılar. Sakin bir park, sakin bir saat seçtiler.", "ses": "ses/el6_070.mp3", "sec": 3}, {"t": "frame", "img": "img/6-11.webp", "text": "Pazar sabahı Hülya kapının önünde durdu, içi daraldı.", "ses": "ses/el6_071.mp3", "sec": 3}, {"t": "frame", "img": "img/6-11.webp", "text": "Burak, Can’ın montunu giydirirken şöyle dedi:", "ses": "ses/el6_072.mp3", "sec": 3}, {"t": "frame", "img": "img/6-11.webp", "text": "“Olmazsa döneriz.”", "ses": "ses/el6_073.mp3", "sec": 3, "kim": "Burak"}, {"t": "frame", "img": "img/6-12.webp", "text": "Park boştu, Meltem bankta onları bekliyordu. Can salıncağa bindi, sallandı. Yirmi dakika kaldılar, eve döndüler.", "ses": "ses/el6_074.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "Ertesi gün Hülya parkı özel eğitim öğretmeni Nihal Hanım’a anlattı. “Yirmi dakika kaldık hocam,” dedi. Sesi sevinçliydi.", "ses": "ses/el6_075.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "“Ne güzel. Biz de sınıfı Can için daha sakin bir hâle getirdik, gününü yeniden düzenledik. Barış Bey’le birlikte, seslere yavaş yavaş alışması için çalışıyoruz.”", "ses": "ses/el6_076.mp3", "sec": 3, "kim": "Nihal Hanım"}, {"t": "frame", "img": "img/6-07.webp", "text": "Sonra dışarıda nelere dikkat edeceklerini, Can zorlanırsa ne yapacaklarını Hülya’ya bir bir anlattı.", "ses": "ses/el6_077.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "“Zorlandığı bir an olursa bana söyleyin. Sınıfta da onun üzerinde çalışırız.”", "ses": "ses/el6_078.mp3", "sec": 3, "kim": "Nihal Hanım"}, {"t": "frame", "img": "img/6-13.webp", "text": "İkinci hafta bir köpek havladı, Can çığlık attı. Karşı banktaki kadın başını çevirdi. Hülya’nın içi sıkıştı, eve kaçmak istedi.", "ses": "ses/el6_079.mp3", "sec": 3}, {"t": "frame", "img": "img/6-13.webp", "text": "Burak Can’la ilgilendi. Nihal Hanım’ın gösterdiği gibi yaptı. Meltem de Hülya’nın koluna girdi.", "ses": "ses/el6_080.mp3", "sec": 3}, {"t": "frame", "img": "img/6-13.webp", "text": "“Otur. Buradayız.”", "ses": "ses/el6_081.mp3", "sec": 3, "kim": "Meltem"}, {"t": "frame", "img": "img/6-13.webp", "text": "Çığlık bitti. Parkta kaldılar.", "ses": "ses/el6_082.mp3", "sec": 3}, {"t": "frame", "img": "img/6-07.webp", "text": "Hülya pazartesi bunu anlattı. Nihal Hanım köpek sesini not aldı. Sınıfta da benzer anlarda ne yapacaklarına birlikte baktılar.", "ses": "ses/el6_083.mp3", "sec": 3}, {"t": "frame", "img": "img/6-04.webp", "text": "Herkes Meltem gibi değildi. Bir komşu selamı kesti, bir akraba “Evde dursanız daha iyi,” dedi.", "ses": "ses/el6_084.mp3", "sec": 3}, {"t": "frame", "img": "img/6-10.webp", "text": "Hülya üzüldü. Ama o akşam telefon edeceği insanlar vardı.", "ses": "ses/el6_085.mp3", "sec": 3}, {"t": "frame", "img": "img/6-14.webp", "text": "Aylar sonra ailece bir akrabanın bahçesine davet edildiler.", "ses": "ses/el6_086.mp3", "sec": 3}, {"t": "frame", "img": "img/6-14.webp", "text": "“Gidelim mi?”", "ses": "ses/el6_087.mp3", "sec": 3, "kim": "Burak"}, {"t": "frame", "img": "img/6-14.webp", "text": "“Gidelim,” dedi Hülya. Can bahçede biraz sallandı, bir kez çığlık attı.", "ses": "ses/el6_088.mp3", "sec": 3}, {"t": "frame", "img": "img/6-14.webp", "text": "Burak yanına oturdu, özel eğitim öğretmeni Nihal Hanım’ın onlara öğrettiğini yaptı. Can bir süre sonra sakinleşti. Akşama kadar kaldılar.", "ses": "ses/el6_089.mp3", "sec": 3}, {"t": "frame", "img": "img/6-15.webp", "text": "Dönüşte otobüste Hülya camdan dışarı bakıyordu. Birden Burak’a döndü.", "ses": "ses/el6_090.mp3", "sec": 3}, {"t": "frame", "img": "img/6-15.webp", "text": "“Eskiden böyle günlerden dönerken hep ağlardım,” dedi. “Bugün aklıma bile gelmedi.”", "ses": "ses/el6_091.mp3", "sec": 3}, {"t": "frame", "img": "img/6-15.webp", "text": "Can yanlarında sallanıyordu. Çığlıkları azalmıştı ama bitmemişti. Bakan yine bakıyordu.", "ses": "ses/el6_092.mp3", "sec": 3}, {"t": "frame", "img": "img/6-15.webp", "text": "Hülya telefonunu çıkardı, Meltem’e yazdı: “Pazar günü parktayız. Bu kez kurabiyeler benden.”", "ses": "ses/el6_093.mp3", "sec": 3}, {"t": "close", "img": "img/6-15.webp", "lines": ["Bakanlar yine bakıyor. Ama Hülya artık parka gidiyor, yanında da onu bekleyen insanlar var. Siz de yalnız değilsiniz.", "Çocuğunuzun çığlıkları ya da başka bir davranışı sizi zorluyorsa, özel eğitim öğretmeniyle konuşun.", "Bakışlardan çekinip eve kapandıysanız, yeniden denemekten korkuyorsanız, rehberlik servisinin kapısını çalın.", "Çocuğunuzun bir ağrısı olabileceğini düşünüyorsanız okul hemşiresine veya doktora danışın.", "Kime soracağınızı bilemezseniz hangimize ulaşırsanız ulaşın. Gerisini birlikte buluruz."], "ses": ["ses/el6_094.mp3", "ses/el6_095.mp3", "ses/el6_096.mp3", "ses/el6_097.mp3", "ses/el6_098.mp3"], "sec": 3}];
+let i = -1; const answers = {}; let paused = false, timer = null, token = 0;
+// Adımın içindeki yer: q → 'soru','cevap','donus' · think → 'soru','donus' · close → okunan satırın sırası
+let yer = 'soru';
+const $ = id => document.getElementById(id);
+const stage = $('stage'), nav = $('nav'), ileri = $('ileri'), durBtn = $('dur'), tekrarBtn = $('tekrar'), basaBtn = $('basa');
+const GAP = 350;          // iki cümle arası bekleme (ms)
+const DUSUNME = 5000;     // düşünme sorusundan sonra bekleme (ms)
+const CEVAP_SONRA = 1200; // geri bildirimden sonra bekleme (ms)
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const sureTahmini = t => Math.max(2600, 900 + t.split(/\s+/).length * 430);
+
+// --- Ses ---
+const player = new Audio(); player.preload = 'auto';
+const onYuk = {};
+function yukle(u){ if(u && !onYuk[u]){ const a = new Audio(); a.preload = 'auto'; a.src = u; onYuk[u] = a; } }
+function preload(){ for(let k = i+1; k <= i+2 && k < STEPS.length; k++) yukle([].concat(STEPS[k].ses)[0]); }
+// Ses dosyasını çalar, bitince bekle ms sonra done() çağrılır. Dosya çalınamazsa okuma süresi kadar beklenir.
+function say(metin, src, done, bekle){
+  const my = ++token; clearTimeout(timer);
+  let bitti = false;
+  const son = () => { if(my !== token || bitti) return; bitti = true; clearTimeout(timer);
+    if(done) timer = setTimeout(() => { if(my === token && !paused) done(); }, bekle == null ? GAP : bekle); };
+  const sessiz = () => { if(my !== token || bitti) return; clearTimeout(timer); timer = setTimeout(son, sureTahmini(metin)); };
+  player.onended = son; player.onerror = sessiz;
+  player.src = src;
+  const p = player.play(); if(p && p.catch) p.catch(sessiz);
+  timer = setTimeout(son, sureTahmini(metin)*2 + 6000);   // bitti bilgisi gelmezse güvenlik
+}
+function stopAll(){ token++; clearTimeout(timer); player.onended = player.onerror = null; try{ player.pause(); }catch(e){} }
+function bedStart(){ ekranAcik(); }   // sitedeki kayıt kancası bu adı çağırır
+// Hikâye sürerken telefonun ekranı kendiliğinden kapanmasın (destekleyen telefonlarda).
+let kilit = null;
+async function ekranAcik(){ try{ if(!kilit && navigator.wakeLock){ kilit = await navigator.wakeLock.request('screen'); kilit.addEventListener('release', () => { kilit = null; }); } }catch(e){} }
+function ekranBirak(){ try{ if(kilit) kilit.release(); }catch(e){} kilit = null; }
+
+// --- Ekranlar ---
+const sonSahne = k => { for(let j = k; j >= 0; j--) if(STEPS[j].img) return STEPS[j].img; return STEPS.find(x => x.img).img; };
+const ustu = html => `<div class="ustu"><div class="perde" style="background-image:url('${sonSahne(i)}')"></div><div class="icerik">${html}</div></div>`;
+function next(){ if(i < STEPS.length-1){ i++; render(); } }
+
+function startScreen(){
+  stage.innerHTML = `<div class="hero"><img class="pic" src="img/6-01.webp" alt=""><div class="over">
+    <span class="eyebrow">6. hikâye</span><h1 class="h1">Bu Kez Kurabiyeler Benden</h1><span>Sesli bir hikâye. Yaklaşık 10 dakika sürer.</span></div></div>
+    <div class="start"><p class="note">Hikâye kendiliğinden ilerler, sorularda seçiminizi bekler. Sesi açmayı unutmayın.</p>
+    <button class="btn" id="basla">Hikâyeyi başlat</button></div>`;
+  $('basla').onclick = () => { bedStart(); i = 0; render(); };
+  durBtn.hidden = tekrarBtn.hidden = basaBtn.hidden = true; nav.hidden = true;
+}
+function duraklatSifirla(){ paused = false; durBtn.textContent = 'Duraklat'; durBtn.setAttribute('aria-pressed', 'false'); }
+
+function render(){
+  stopAll(); duraklatSifirla();
+  const s = STEPS[i]; yer = s.t === 'close' ? 0 : 'soru';
+  durBtn.hidden = tekrarBtn.hidden = basaBtn.hidden = false;
+  $('prog').style.width = ((i+1)/STEPS.length*100)+'%';
+  nav.hidden = true; ileri.textContent = 'Devam';
+  if(s.t === 'section'){
+    stage.innerHTML = `<div class="hero"><img class="pic" src="${s.img}" alt=""><div class="over"><h1 class="h1">${esc(s.title)}</h1></div></div>`;
+  } else if(s.t === 'frame'){
+    let pic = stage.querySelector(':scope > .pic'), kart = stage.querySelector(':scope > .sahne');
+    if(!pic || !kart){ stage.innerHTML = `<img class="pic" alt=""><div class="card sahne"></div>`; pic = stage.querySelector('.pic'); kart = stage.querySelector('.sahne'); }
+    if(pic.getAttribute('src') !== s.img) pic.src = s.img;
+    kart.innerHTML = (s.kim ? `<span class="kim">${esc(s.kim)}</span>` : '') + `<p class="text">${esc(s.text)}</p>`;
+  } else if(s.t === 'q'){
+    drawQ(s); nav.hidden = answers[i] === undefined;
+  } else if(s.t === 'think'){
+    stage.innerHTML = ustu(`<div class="card"><h2 class="h2">${esc(s.q)}</h2></div><p class="note">Seçim yapmanız gerekmiyor. Biraz düşünün, hikâye kendiliğinden devam edecek.</p>`);
+  } else {
+    stage.innerHTML = `<img class="pic" src="${s.img}" alt=""><div class="card close">${s.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>`;
+    ileri.textContent = 'Baştan izle'; nav.hidden = false;
+  }
+  oku(); preload();
+  window.scrollTo({top:0});
+}
+function drawQ(s){
+  const a = answers[i];
+  stage.innerHTML = ustu(`<div class="card"><h2 class="h2">${esc(s.q)}</h2></div>
+    <div class="opts">${s.o.map((o,k) => `<button class="opt ${a===undefined?'':(a===k?'on':'dim')}" data-i="${k}" aria-pressed="${a===k}"><span class="n">${"ABC"[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+    ${a===undefined ? '<p class="note">İçinizden geleni seçin.</p>' : `<div class="fb">${esc(s.fb[a])}</div>`}`);
+  stage.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    answers[i] = +b.dataset.i; yer = 'cevap'; duraklatSifirla(); drawQ(s); nav.hidden = false;
+    const f = stage.querySelector('.fb'); if(f) f.scrollIntoView({behavior:'smooth', block:'nearest'});
+    bedStart(); oku();
+  });
+}
+// Bulunulan yerin sesini çalar ve bitince ne olacağını belirler.
+function oku(){
+  const s = STEPS[i]; if(!s) return;
+  bedStart();
+  if(yer === 'donus') return say(s.donus, s.sesDonus, next);
+  if(s.t === 'section') return say(s.title, s.ses, next, 600);
+  if(s.t === 'frame') return say(s.text, s.ses, next);
+  if(s.t === 'think') return say(s.q, s.ses, donusBasla, DUSUNME);
+  if(s.t === 'q'){
+    if(yer === 'cevap') return say(s.fb[answers[i]], s.sesFb[answers[i]], donusBasla, CEVAP_SONRA);
+    s.sesFb.forEach(yukle);
+    return say(s.q + ' ' + s.o.join(' '), s.ses, null);     // seçim beklenir
+  }
+  // kapanış: satırlar sırayla okunur, okunan satır belirginleşir
+  const p = stage.querySelectorAll('.close p'); if(p[yer]){ p[yer].classList.add('okundu'); if(yer) p[yer].scrollIntoView({behavior:'smooth', block:'center'}); }
+  say(s.lines[yer], s.ses[yer], () => { if(yer < s.lines.length-1){ yer++; oku(); } else ekranBirak(); }, 500);
+}
+// Hikâyeye dönüş: son sahne geri gelir, merak cümlesi okunur, hikâye sürer.
+function donusBasla(){
+  const s = STEPS[i]; stopAll(); yer = 'donus'; nav.hidden = true; duraklatSifirla();
+  stage.innerHTML = `<img class="pic" src="${sonSahne(i)}" alt=""><div class="card rehber"><p class="text">${esc(s.donus)}</p></div>`;
+  window.scrollTo({top:0}); oku();
+}
+ileri.onclick = () => {
+  if(i === STEPS.length-1){ for(const k in answers) delete answers[k]; i = 0; render(); }
+  else if(STEPS[i].t === 'q' && yer !== 'donus') donusBasla(); else next();
+};
+durBtn.onclick = () => {
+  paused = !paused; durBtn.textContent = paused ? 'Devam et' : 'Duraklat'; durBtn.setAttribute('aria-pressed', paused);
+  if(paused){ stopAll(); ekranBirak(); } else oku();
+};
+tekrarBtn.onclick = () => { duraklatSifirla(); oku(); };
+// Bölüm başı: bulunduğu bölümün başlığına döner; zaten oradaysa bir önceki bölümün başına.
+basaBtn.onclick = () => { let j = i; if(STEPS[j].t === 'section') j--; while(j > 0 && STEPS[j].t !== 'section') j--; i = Math.max(0, j); render(); };
+document.addEventListener('visibilitychange', () => { if(document.hidden && !paused && i >= 0) durBtn.click(); });
+startScreen();
+[...new Set(STEPS.filter(s => s.img).map(s => s.img))].forEach(u => { const im = new Image(); im.src = u; });
+</script>
+</body>
+</html>

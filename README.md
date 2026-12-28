@@ -1,6 +1,6 @@
-# Veli Akademisi
+# El Ele
 
-Etkileşimli, sesli veli eğitimi hikâyeleri ve kayıt sitesi.
+Özel çocukların aileleri için sesli hikâyeler ve kayıt sitesi. (Deponun ve sunucudaki servisin adı eski adıyla, `veli-akademisi` olarak kaldı.)
 
 ## Lisans
 

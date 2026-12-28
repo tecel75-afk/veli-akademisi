@@ -36,8 +36,8 @@ echo "::notice::Ayar dosyası: $(tr '\n' ' ' < /etc/veliakademisi/ayarlar.env)"
 echo "::notice::Veritabanı dosyaları: $(find / -xdev -name 'veliakademisi.db' 2>/dev/null | tr '\n' ' ')"
 kontrol "veritabanı servis kullanıcısına ait" veliakademisi "$(stat -c %U /var/lib/veliakademisi/veliakademisi.db)"
 kontrol "veli bağlantısı (şifreyle) → Başlarken ekranı" "302 /v/$KOD/baslarken/" "$(yon "${A[@]}" "${O[@]}" "http://127.0.0.1/v/$KOD")"
-kontrol "  görülmüşse → Modül 1" "302 /v/$KOD/m1/" "$(yon "${A[@]}" "${O[@]}" -H "Cookie: va-baslarken=1" "http://127.0.0.1/v/$KOD")"
-kontrol "veli hikâye sayfası şifresiz açılıyor" 200 "$(kod "${A[@]}" "http://127.0.0.1/v/$KOD/m1/")"
+kontrol "  görülmüşse → 1. hikâye" "302 /v/$KOD/el1/" "$(yon "${A[@]}" "${O[@]}" -H "Cookie: va-baslarken=1" "http://127.0.0.1/v/$KOD")"
+kontrol "veli hikâye sayfası şifresiz açılıyor" 200 "$(kod "${A[@]}" "http://127.0.0.1/v/$KOD/el1/")"
 kontrol "olmayan veli kodu → 404" 404 "$(kod "${A[@]}" "http://127.0.0.1/v/olmayan-kod/")"
 kontrol "uygulama tanımı şifresiz alınabiliyor (ana ekrana ekleme için)" 200 "$(kod "${A[@]}" "http://127.0.0.1/v/$KOD/manifest.webmanifest")"
 kontrol "simge şifresiz alınabiliyor" 200 "$(kod "${A[@]}" http://127.0.0.1/simge/simge-192.png)"
@@ -51,32 +51,43 @@ kontrol "sistem yöneticisi girişi" "302 /yonetim/sistem" \
      --data-urlencode "Sifre=prova-yonetici-123" --data-urlencode "__RequestVerificationToken=$T" http://127.0.0.1/yonetim/giris)"
 kontrol "giriş sonrası sistem sayfası" 200 "$(kod -b "$C" "${A[@]}" "${O[@]}" http://127.0.0.1/yonetim/sistem)"
 
-# Sesler: küçük bir deneme paketi (8 hikâyenin ortam.wav'ı + bir mp3)
+# Sesler: küçük bir deneme paketi (yedi hikâyeden birer mp3, Başlarken ve özet dosyası)
 S="$(mktemp -d)"
-for h in m1 m2a m2b m3 m4 m5 m6 m7; do
-  mkdir -p "$S/icerik/$h/ses"
-  python3 -c "import wave,sys; w=wave.open(sys.argv[1],'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(b'\0\0'*800); w.close()" "$S/icerik/$h/ses/ortam.wav"
-done
-printf 'ID3deneme' > "$S/icerik/m1/ses/m1_s001.mp3"
-(cd "$S" && zip -qr ses.zip icerik)
-BEKLENEN_MP3=1 $K sesler "$S/ses.zip"
-kontrol "ses dosyası site üzerinden veriliyor" "200 audio/mpeg" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "${A[@]}" "${O[@]}" "http://127.0.0.1/v/$KOD/m1/ses/m1_s001.mp3")"
-kontrol "eksik ses paketi reddedilir" 1 "$(mkdir -p "$S/eksik/icerik/m1/ses" && printf x > "$S/eksik/icerik/m1/ses/m1_s001.mp3" && (cd "$S/eksik" && zip -qr ../eksik.zip icerik) && $K sesler "$S/eksik.zip" >/dev/null 2>&1; echo $?)"
+for h in el1 el2 el3 el4 el5 el6 el7; do mkdir -p "$S/p/icerik/$h/ses"; printf 'ID3deneme' > "$S/p/icerik/$h/ses/${h}_001.mp3"; done
+printf 'ID3bas' > "$S/p/icerik/baslarken.mp3"
+(cd "$S/p" && find icerik -name '*.mp3' -print0 | sort -z | xargs -0 sha256sum > sesler.sha256 && zip -qr ../ses.zip .)
+$K sesler "$S/ses.zip"
+kontrol "Başlarken sesi yerinde" "ID3bas" "$(cat /opt/veliakademisi/ses/baslarken.mp3)"
+kontrol "ses dosyası site üzerinden veriliyor" "200 audio/mpeg" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "${A[@]}" "${O[@]}" "http://127.0.0.1/v/$KOD/el1/ses/el1_001.mp3")"
+(cd "$S/p" && printf 'ID3degisti' > icerik/el1/ses/el1_001.mp3 && rm icerik/el3/ses/el3_001.mp3 && zip -qr ../eksik.zip .)
+kontrol "eksik ya da bozuk ses paketi reddedilir" 1 "$($K sesler "$S/eksik.zip" >/dev/null 2>&1; echo $?)"
+kontrol "  sesler değişmedi" "ID3deneme" "$(cat /opt/veliakademisi/ses/el1/el1_001.mp3)"
 
 # Ses güncelleme: yalnızca var olan dosyalar değişir; hatalı bir dosya varsa hiçbiri değişmez; eskiler yedeklenir.
-mkdir -p "$S/guncel/alt" && printf 'ID3yeni' > "$S/guncel/alt/m1_s001.mp3" && (cd "$S/guncel" && zip -qr ../guncel.zip alt)
-mkdir -p "$S/hatali" && printf 'ID3hatali' > "$S/hatali/m1_s001.mp3" && printf 'x' > "$S/hatali/m9_s001.mp3" && (cd "$S/hatali" && zip -qr ../hatali.zip .)
-SES_ONCE="$(cat /opt/veliakademisi/ses/m1/m1_s001.mp3)"
+mkdir -p "$S/guncel/alt" && printf 'ID3yeni' > "$S/guncel/alt/el1_001.mp3" && (cd "$S/guncel" && zip -qr ../guncel.zip alt)
+mkdir -p "$S/hatali" && printf 'ID3hatali' > "$S/hatali/el1_001.mp3" && printf 'x' > "$S/hatali/el9_001.mp3" && (cd "$S/hatali" && zip -qr ../hatali.zip .)
+SES_ONCE="$(cat /opt/veliakademisi/ses/el1/el1_001.mp3)"
 kontrol "ses güncelleme: hatalı adlı dosya varsa durur" evet "$($K ses-guncelle "$S/hatali.zip" >/dev/null 2>&1 && echo hayır || echo evet)"
-kontrol "  hiçbir dosya değişmedi" "$SES_ONCE" "$(cat /opt/veliakademisi/ses/m1/m1_s001.mp3)"
+kontrol "  hiçbir dosya değişmedi" "$SES_ONCE" "$(cat /opt/veliakademisi/ses/el1/el1_001.mp3)"
 $K ses-guncelle "$S/guncel.zip"
-kontrol "ses güncelleme: dosya yenilendi" "ID3yeni" "$(cat /opt/veliakademisi/ses/m1/m1_s001.mp3)"
-kontrol "  eski hâli yedeklendi" "$SES_ONCE" "$(cat /var/backups/veliakademisi/ses-*/m1/m1_s001.mp3)"
-kontrol "  site yeni sesi veriyor" "ID3yeni" "$(curl -s "${A[@]}" "${O[@]}" "http://127.0.0.1/v/$KOD/m1/ses/m1_s001.mp3")"
+kontrol "ses güncelleme: dosya yenilendi" "ID3yeni" "$(cat /opt/veliakademisi/ses/el1/el1_001.mp3)"
+kontrol "  eski hâli yedeklendi" "$SES_ONCE" "$(cat /var/backups/veliakademisi/ses-*/el1/el1_001.mp3)"
+kontrol "  site yeni sesi veriyor" "ID3yeni" "$(curl -s "${A[@]}" "${O[@]}" "http://127.0.0.1/v/$KOD/el1/ses/el1_001.mp3")"
 
 $K yedek
 kontrol "yedek dosyası alındı" 1 "$(ls /var/backups/veliakademisi/veliakademisi-*.db | wc -l)"
 kontrol "yedek geçerli (veli sayısı 1)" 1 "$(sqlite3 /var/backups/veliakademisi/veliakademisi-*.db 'select count(*) from Veliler')"
+
+# Bütün kayıtları silme: onaysız silinmez; onayla veliler gider, okul ve hesap kalır, silmeden önceki yedek durur.
+DBP=/var/lib/veliakademisi/veliakademisi.db
+kontrol "kayıtları silme: onay yazılmazsa durur, veli yerinde" "1|1" "$(echo hayir | $K kayitlari-sil >/dev/null 2>&1; echo "$?|$(sqlite3 $DBP 'select count(*) from Veliler')")"
+echo SIL | $K kayitlari-sil
+kontrol "  onayla: veli 0, okul 1, hesap 1" "0|1|1" "$(sqlite3 $DBP 'select (select count(*) from Veliler),(select count(*) from Okullar),(select count(*) from Kullanicilar)')"
+kontrol "  silmeden önceki yedekte veli 1" 1 "$(sqlite3 /var/backups/veliakademisi/silmeden-once-*.db 'select count(*) from Veliler')"
+kontrol "  eski bağlantı artık geçersiz" 404 "$(kod "${A[@]}" "http://127.0.0.1/v/$KOD")"
+kontrol "  veritabanı hâlâ servis kullanıcısının" veliakademisi "$(stat -c %U $DBP)"
+KOD="$($K veli-ekle "Yeni Veli" "1-A" "$OKUL" | sed -n 's/^Kod: //p')"
+kontrol "  yeni veli eklenebiliyor, bağlantısı açılıyor" "302 /v/$KOD/baslarken/" "$(yon "${A[@]}" "http://127.0.0.1/v/$KOD")"
 
 GUNLUK="$(cat /var/log/nginx/veliakademisi-erisim.gunluk)"
 kontrol "günlükte IP kısaltılmış (127.0.0.0)" evet "$(echo "$GUNLUK" | gq '^127\.0\.0\.0 ' && echo evet || echo hayır)"

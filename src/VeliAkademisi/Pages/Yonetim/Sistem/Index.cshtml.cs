@@ -39,7 +39,7 @@ public class IndexModel : PageModel
         var damga = (DateTime.UtcNow + TimeSpan.FromHours(3)).ToString("yyyy-MM-dd-HHmm");
         var zip = Yedek.SifreliZip(_yol.Db, YedekSifre!, $"veliakademisi-yedek-{damga}.db");
         Yedek.IndirildiYaz(_yol.Db);
-        return File(zip, "application/zip", $"veli-akademisi-yedek-{damga}.zip");
+        return File(zip, "application/zip", $"el-ele-yedek-{damga}.zip");
     }
 
     public record OkulSatiri(Okul Okul, int AcikYonetici);

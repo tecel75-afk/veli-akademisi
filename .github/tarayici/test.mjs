@@ -1,9 +1,9 @@
-// Tarayıcı testi: m1 hikâye sayfasını gerçek bir Chrome'da açar ve kayıt kancasını (kanca.js) sınar.
+// Tarayıcı testi: el1 hikâye sayfasını gerçek bir Chrome'da açar ve kayıt kancasını (kanca.js) sınar.
 // Kullanım: node test.mjs <site adresi> <veli kodu> <ilk sorunun adım numarası>
 // Bir kontrol tutmazsa hata koduyla biter.
 import puppeteer from 'puppeteer';
 
-const [ADRES, KOD, SORU, KOD_HEPSI, KOD_MATERYAL] = process.argv.slice(2);   // KOD_HEPSI: 8 hikâyeyi bitirmiş veli
+const [ADRES, KOD, SORU, KOD_HEPSI, KOD_MATERYAL] = process.argv.slice(2);   // KOD_HEPSI: bütün hikâyeleri bitirmiş veli
 const SORU_ADIMI = Number(SORU);
 let hata = 0;
 function kontrol(aciklama, beklenen, gelen) {
@@ -42,7 +42,7 @@ try {
 
   console.log('a) Sayfa açılıyor (yeni veli)');
   let durumCevabi = durumBekle();
-  await sayfa.goto(`${ADRES}/v/${KOD}/m1/`, { waitUntil: 'load' });
+  await sayfa.goto(`${ADRES}/v/${KOD}/el1/`, { waitUntil: 'load' });
   kontrol('açılışta durum soruldu ve cevap geldi', 200, (await durumCevabi).status());
   kontrol('başlat düğmesi görünüyor', true, !!(await sayfa.$('#basla')));
   kontrol('yarım ilerleme yok: düğme yazısı değişmedi', 'Hikâyeyi başlat', await sayfa.$eval('#basla', b => b.textContent.trim()));
@@ -88,7 +88,7 @@ try {
 
   console.log('f) Sayfa kapatılıp yeniden açılıyor (kaldığı yerden devam)');
   durumCevabi = durumBekle();
-  await sayfa.goto(`${ADRES}/v/${KOD}/m1/`, { waitUntil: 'load' });
+  await sayfa.goto(`${ADRES}/v/${KOD}/el1/`, { waitUntil: 'load' });
   await durumCevabi;
   await sayfa.waitForFunction(() => document.getElementById('basla').textContent.trim() !== 'Hikâyeyi başlat', { timeout: 5000 })
     .catch(() => {});
@@ -99,44 +99,53 @@ try {
   kontrol(`dokununca doğrudan kaldığı adım (${SORU_ADIMI}) açıldı`, SORU_ADIMI, JSON.parse(dk.request().postData()).adim);
   kontrol('açılan ekran soru ekranı (3 şık)', 3, (await sayfa.$$('.opt')).length);
 
-  console.log('g) Modüller listesi');
-  kontrol('Modüller düğmesi üst çubukta', true, !!(await sayfa.$('.top #moduller')));
+  console.log('g) Hikâyeler listesi');
+  kontrol('Hikâyeler düğmesi üst çubukta', true, !!(await sayfa.$('.top #moduller')));
   await sayfa.click('#moduller');
   await sayfa.waitForSelector('.va-satir', { timeout: 10000 });
   const satirlar = await sayfa.$$eval('.va-satir', s => s.map(x => x.dataset.hikaye + ':' + x.querySelector('.va-durum').textContent
     + (x.getAttribute('aria-disabled') === 'true' ? ':kapalı' : '')));
-  kontrol('listede 8 hikâye var', 8, satirlar.length);
-  kontrol('m1 "Devam ediyor", tıklanabilir', 'm1:Devam ediyor', satirlar[0]);
-  kontrol('m2a "Kilitli", tıklanamaz', 'm2a:Kilitli:kapalı', satirlar[1]);
-  kontrol('bulunulan hikâye işaretli', 'm1', await sayfa.$eval('.va-satir.su-an', x => x.dataset.hikaye));
+  kontrol('listede 7 hikâye var', 7, satirlar.length);
+  kontrol('el1 "Devam ediyor", tıklanabilir', 'el1:Devam ediyor', satirlar[0]);
+  kontrol('el2 "Kilitli", tıklanamaz', 'el2:Kilitli:kapalı', satirlar[1]);
+  kontrol('bulunulan hikâye işaretli', 'el1', await sayfa.$eval('.va-satir.su-an', x => x.dataset.hikaye));
   kontrol('liste açılınca hikâye duraklatıldı', 'Devam et', await sayfa.$eval('#dur', b => b.textContent.trim()));
-  await sayfa.click('.va-satir[data-hikaye="m2a"]');
+  await sayfa.click('.va-satir[data-hikaye="el2"]');
   await new Promise(r => setTimeout(r, 500));
-  kontrol('kilitli hikâyeye dokununca sayfa değişmedi', `/v/${KOD}/m1/`, new URL(sayfa.url()).pathname);
+  kontrol('kilitli hikâyeye dokununca sayfa değişmedi', `/v/${KOD}/el1/`, new URL(sayfa.url()).pathname);
   await sayfa.click('#va-kapat');
   kontrol('Kapat ile liste kapandı', false, !!(await sayfa.$('.va-perde')));
   await sayfa.click('#moduller');
   await sayfa.waitForSelector('.va-satir', { timeout: 10000 });
-  await Promise.all([sayfa.waitForNavigation({ waitUntil: 'load' }), sayfa.click('.va-satir[data-hikaye="m1"]')]);
-  kontrol('açık hikâyeye dokununca o hikâye açıldı', `/v/${KOD}/m1/`, new URL(sayfa.url()).pathname);
+  await Promise.all([sayfa.waitForNavigation({ waitUntil: 'load' }), sayfa.click('.va-satir[data-hikaye="el1"]')]);
+  kontrol('açık hikâyeye dokununca o hikâye açıldı', `/v/${KOD}/el1/`, new URL(sayfa.url()).pathname);
 
   console.log('h) Telefon ekranı (iPhone 13 taklidi)');
   {
     const telefon = await tarayici.newPage();
     // iPhone 13 ekranı: 390×844, mobil tarayıcı (isMobile: sayfadaki ekran satırını dikkate alır)
     await telefon.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
-    await telefon.goto(`${ADRES}/v/${KOD}/m1/`, { waitUntil: 'load' });
+    await telefon.goto(`${ADRES}/v/${KOD}/el1/`, { waitUntil: 'load' });
     const olcu = await telefon.evaluate(() => ({ genislik: window.innerWidth,
       yatayKayma: document.documentElement.scrollWidth > window.innerWidth }));
     kontrol('sayfa ekran genişliğinde (390 px) çiziliyor', 390, olcu.genislik);
     kontrol('sayfa yana kaymıyor', false, olcu.yatayKayma);
+    await telefon.goto(`${ADRES}/v/${KOD_HEPSI}/el1/`, { waitUntil: 'load' });   // ilk velinin kayıtları değişmesin
+    await telefon.setViewport({ width: 360, height: 740, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await telefon.evaluate('i = 1; render();');
+    await new Promise(r => setTimeout(r, 300));
+    kontrol('360 px telefonda hikâye sürerken dört düğme tek satırda, yana kayma yok', '4|1|false', await telefon.evaluate(() => {
+      const d = [...document.querySelectorAll('.top .icon')].filter(b => !b.hidden);
+      return d.length + '|' + new Set(d.map(b => Math.round(b.getBoundingClientRect().top))).size + '|' + (document.documentElement.scrollWidth > window.innerWidth);
+    }));
+    if (process.env.EKRAN) await telefon.screenshot({ path: `${process.env.EKRAN}/ust360.png` });
     await telefon.close();
   }
 
-  console.log('i) Hikâye sonu: materyaller ve "Sonraki modüle geç"');
+  console.log('i) Hikâye sonu: materyaller ve "Sonraki hikâye"');
   {
     const durumGeldi = durumBekle();
-    await sayfa.goto(`${ADRES}/v/${KOD_MATERYAL}/m1/`, { waitUntil: 'load' });
+    await sayfa.goto(`${ADRES}/v/${KOD_MATERYAL}/el1/`, { waitUntil: 'load' });
     await durumGeldi;
     await sayfa.click('#basla');
     await sayfa.evaluate('i = STEPS.length - 1; render();');   // kapanış ekranına geç
@@ -159,30 +168,30 @@ try {
       const r = b.getBoundingClientRect(); const ust = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return ust === b || b.contains(ust) ? 'açık' : 'kapalı: ' + (ust ? (ust.id || ust.className || ust.tagName) : 'ekran dışında');
     });
-    kontrol('"Sonraki modüle geç" alt çubukta, "Baştan izle"nin solunda', 'va-sonraki,ileri',
+    kontrol('"Sonraki hikâye" alt çubukta, "Baştan izle"nin solunda', 'va-sonraki,ileri',
       await sayfa.$$eval('#nav > button', l => l.map(x => x.id).join(',')));
     for (const konum of ['start', 'end']) {   // sayfa başta da sonda da: düğmenin üstü hiçbir şeyle kapalı olmamalı
       await sayfa.evaluate(k => window.scrollTo(0, k === 'start' ? 0 : document.documentElement.scrollHeight), konum);
       kontrol(`sayfa ${konum === 'start' ? 'başındayken' : 'sonundayken'} düğmenin üstü açık`, 'açık', await ustuKapali());
     }
     await Promise.all([sayfa.waitForNavigation({ waitUntil: 'load', timeout: 15000 }), sayfa.click('#va-sonraki')]);
-    kontrol('"Sonraki modüle geç" → m2a açıldı', `/v/${KOD_MATERYAL}/m2a/`, new URL(sayfa.url()).pathname);
+    kontrol('"Sonraki hikâye" → el2 açıldı', `/v/${KOD_MATERYAL}/el2/`, new URL(sayfa.url()).pathname);
 
-    // Son hikâyede (m7) "Sonraki modüle geç" yok; gerçek materyaller: 2 kart görseli ve yazdırılabilir PDF düğmesi.
+    // Son hikâyede (el7) "Sonraki hikâye" yok; gerçek materyaller: 2 kart görseli ve yazdırılabilir PDF düğmesi.
     const durum7 = durumBekle();
-    await sayfa.goto(`${ADRES}/v/${KOD_HEPSI}/m7/`, { waitUntil: 'load' });
+    await sayfa.goto(`${ADRES}/v/${KOD_HEPSI}/el7/`, { waitUntil: 'load' });
     await durum7;
     await sayfa.evaluate('i = STEPS.length - 1; render();');
     await new Promise(r => setTimeout(r, 1000));
-    kontrol('m7 kapanışı: "Sonraki modüle geç" yok, materyal kartı var', 'false|true',
+    kontrol('el7 kapanışı: "Sonraki hikâye" yok, materyal kartı var', 'false|true',
       `${!!(await sayfa.$('#va-sonraki'))}|${!!(await sayfa.$('.va-materyaller'))}`);
-    kontrol('m7 materyalleri: 2 kart görseli, başlıklarıyla', 'Evdeki işler: görünenler ve görünmeyenler|Benim saatim',
+    kontrol('el7 materyalleri: 2 kart görseli, başlıklarıyla', 'Evdeki işler: görünenler ve görünmeyenler|Benim saatim',
       (await sayfa.$$eval('.va-materyaller .va-kucuk span', l => l.map(x => x.textContent))).join('|'));
-    kontrol('m7 PDF düğmesi: dosya ve indirme özelliği', 'materyal/m7-kartlar.pdf|m7-kartlar.pdf|Kartları yazdırmak için PDF olarak indir',
+    kontrol('el7 PDF düğmesi: dosya ve indirme özelliği', 'materyal/el7-kartlar.pdf|el7-kartlar.pdf|Kartları yazdırmak için PDF olarak indir',
       await sayfa.$eval('#va-pdf', a => [a.getAttribute('href'), a.getAttribute('download'), a.textContent].join('|')));
     await sayfa.waitForFunction(() => [...document.querySelectorAll('.va-kucuk img')].every(r => r.complete && r.naturalWidth > 0),
-      { timeout: 10000 }).then(() => kontrol('m7 kart görselleri yüklendi', true, true), () => kontrol('m7 kart görselleri yüklendi', true, false));
-    kontrol('m7 kapanışı: "Baştan izle" düğmesi yerinde', 'Baştan izle', await sayfa.$eval('#ileri', b => b.textContent.trim()));
+      { timeout: 10000 }).then(() => kontrol('el7 kart görselleri yüklendi', true, true), () => kontrol('el7 kart görselleri yüklendi', true, false));
+    kontrol('el7 kapanışı: "Baştan izle" düğmesi yerinde', 'Baştan izle', await sayfa.$eval('#ileri', b => b.textContent.trim()));
     await sayfa.click('#ileri');   // Baştan izle
     kontrol('"Baştan izle"den sonra alt çubukta yalnızca kendi düğmesi kalır', 'ileri',
       await sayfa.$$eval('#nav > button', l => l.map(x => x.id).join(',')));
@@ -196,7 +205,7 @@ try {
     await t.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
     await t.goto(`${ADRES}/v/${KOD_HEPSI}`, { waitUntil: 'load' });
     kontrol('ilk açılışta Başlarken ekranı', `/v/${KOD_HEPSI}/baslarken/`, new URL(t.url()).pathname);
-    kontrol('6 paragraf, yana kayma yok', '6|false', await t.evaluate(() => document.querySelectorAll('#metin p').length + '|'
+    kontrol('8 paragraf, yana kayma yok', '8|false', await t.evaluate(() => document.querySelectorAll('#metin p').length + '|'
       + (document.documentElement.scrollWidth > window.innerWidth)));
     await t.click('#dinle');
     await t.waitForFunction(() => document.getElementById('dinle').textContent.includes('Duraklat'), { timeout: 8000 })
@@ -206,40 +215,19 @@ try {
     await t.waitForFunction(() => document.getElementById('dinle').textContent.includes('Devam et'), { timeout: 8000 })
       .then(() => kontrol('yeniden dokununca duraklıyor', true, true), () => kontrol('yeniden dokununca duraklıyor', true, false));
     await Promise.all([t.waitForNavigation({ waitUntil: 'load' }), t.click('#basla')]);
-    kontrol('Hikâyelere başla → hikâye sayfası', true, /\/m\d[ab]?\/$/.test(new URL(t.url()).pathname));
+    kontrol('Hikâyelere başla → hikâye sayfası', true, /\/el\d\/$/.test(new URL(t.url()).pathname));
     await t.goto(`${ADRES}/v/${KOD_HEPSI}`, { waitUntil: 'load' });
     kontrol('ikinci açılışta doğrudan hikâye', false, t.url().includes('baslarken'));
     await t.click('#moduller');
     await t.waitForSelector('.va-satir', { timeout: 10000 });
     if (process.env.EKRAN) await t.screenshot({ path: `${process.env.EKRAN}/moduller.png` });
     await Promise.all([t.waitForNavigation({ waitUntil: 'load' }), t.click('#va-baslarken')]);
-    kontrol('Modüller → Başlarken yeniden açılıyor; düğme "Hikâyelere dön"', 'Hikâyelere dön', await t.$eval('#basla', b => b.textContent.trim()));
+    kontrol('Hikâyeler → Başlarken yeniden açılıyor; düğme "Hikâyelere dön"', 'Hikâyelere dön', await t.$eval('#basla', b => b.textContent.trim()));
     await baglam.close();
   }
 
-  console.log('i2) "atla" işaretli adımlar gösterilmez; diğer adımların numarası ve sesi değişmez');
-  for (const [h, adim, tur, ses, yazi] of [
-    ['m2a', 36, 'q', 'ses/m2a_s038.mp3', 'okul da aynı kartları'],
-    ['m6', 31, 'section', 'ses/m6_s033.mp3', 'Resimle istemeyi onunla']]) {
-    const p3 = await tarayici.newPage();
-    await p3.goto(`${ADRES}/v/${KOD_HEPSI}/${h}/`, { waitUntil: 'load' });
-    const oku = () => p3.evaluate('[i, STEPS[i].t, currentSrc(), stage.textContent].join("¦")');
-    const isaretli = await p3.evaluate('STEPS.map((s, k) => s.atla ? k : -1).filter(k => k >= 0).join(",")');
-    kontrol(`${h}: yalnızca adım ${adim} işaretli`, String(adim), isaretli);
-    await p3.evaluate(`i = ${adim - 1}; render();`);
-    kontrol(`${h}: önceki adım olduğu gibi`, adim - 1, (await oku()).split('¦')[0]);
-    await p3.evaluate('next();');
-    let g = await oku();
-    kontrol(`${h}: "devam" sonrası sıradaki adım ve kendi sesi`, `${adim + 1}|${tur}|${ses}`, g.split('¦').slice(0, 3).join('|'));
-    kontrol(`${h}: atlanan yazı ekranda yok`, false, g.includes(yazi));
-    await p3.evaluate(`i = ${adim}; render();`);   // tam o adımda kalmış veli
-    kontrol(`${h}: o adımda kalmış veli sıradakinden sürer`, adim + 1, (await oku()).split('¦')[0]);
-    await p3.close();
-  }
-
-  console.log('i3) Hikâye sonu: güvenlik uyarısı; kartı kalkan hikâyede materyal kutusu yok');
-  for (const [h, uyari, kart] of [['m2a', '', 0], ['m2b', 'Doktorunuza da danışın.', 0], ['m3', 'çocuğunuzun öğretmeniyle konuşun', 0], ['m5', 'Çocuğunuzun dengesi zayıfsa', 1],
-    ['m6', 'çocuğunuzun öğretmeniyle konuşun', 1]]) {
+  console.log('i3) Hikâye sonu: materyalsiz hikâyelerde uyarı ve materyal kutusu yok');
+  for (const [h, uyari, kart] of ['el2', 'el3', 'el4', 'el5', 'el6'].map(h => [h, '', 0])) {
     const p4 = await tarayici.newPage();
     await p4.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
     await p4.goto(`${ADRES}/v/${KOD_HEPSI}/${h}/`, { waitUntil: 'load' });
@@ -256,7 +244,7 @@ try {
   console.log('j) Ana ekrana eklenebilirlik (Chrome\'un kendi denetimi)');
   {
     const p2 = await tarayici.newPage();
-    await p2.goto(`${ADRES}/v/${KOD}/m1/`, { waitUntil: 'load' });
+    await p2.goto(`${ADRES}/v/${KOD}/el1/`, { waitUntil: 'load' });
     kontrol('sayfada velinin kendi uygulama tanımı', `/v/${KOD}/manifest.webmanifest`,
       await p2.$eval('link[rel=manifest]', l => l.getAttribute('href')));
     const oturum = await p2.createCDPSession();

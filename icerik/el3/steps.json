@@ -1,0 +1,635 @@
+[
+ {
+  "t": "section",
+  "n": 1,
+  "title": "Şu an",
+  "img": "img/3-01.webp",
+  "ses": "ses/el3_001.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-01.webp",
+  "text": "Zeynep on üç yaşındaydı. Otizmliydi. Orta-ağır düzeyde zihinsel yetersizliği vardı.",
+  "ses": "ses/el3_002.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-01.webp",
+  "text": "Özel eğitim okuluna gidiyordu. Kısa cümleleri anlıyordu.",
+  "ses": "ses/el3_003.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-01.webp",
+  "text": "Zeynep büyüyordu. Ama neyin nerede yapılacağını bilmiyordu.",
+  "ses": "ses/el3_004.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-01.webp",
+  "text": "Bazen salonda, herkesin yanında üstünü çıkarıyordu. Bazen de eli özel bölgesine gidiyordu.",
+  "ses": "ses/el3_005.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-01.webp",
+  "text": "Bir pazar günü evde misafir vardı. Zeynep salonun ortasında soyunmaya başladı.",
+  "ses": "ses/el3_006.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-02.webp",
+  "text": "Emine koştu, üstünü kapattı. “Ayıp!” diye bağırdı. Zeynep ağladı. Misafirler erken kalktı.",
+  "ses": "ses/el3_007.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-02.webp",
+  "text": "Biri kapıda, “Çok zor, Allah kolaylık versin,” dedi. Emine cevap veremedi.",
+  "ses": "ses/el3_008.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-03.webp",
+  "text": "O günden sonra Emine eve kimseyi çağırmadı. Kız kardeşi Nesrin gelmek isteyince hep bir bahane buldu.",
+  "ses": "ses/el3_009.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-03.webp",
+  "text": "“Ev dağınık,” dedi. “Başım ağrıyor,” dedi.",
+  "ses": "ses/el3_010.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-04.webp",
+  "text": "Eşi Hakan’la bile konuşamıyordu. İkisi de konuyu açmıyordu.",
+  "ses": "ses/el3_011.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-04.webp",
+  "text": "Zeynep salonda üstünü çekiştirmeye başlayınca Hakan kalkıp başka odaya gidiyordu. Emine onun arkasından bakıyordu.",
+  "ses": "ses/el3_012.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/3-04.webp",
+  "text": "Evde kimse kavga etmiyordu ama herkes susuyordu.",
+  "ses": "ses/el3_013.mp3",
+  "sec": 1
+ },
+ {
+  "t": "q",
+  "q": "Emine utanıyor, bunu kimseye söyleyemiyor. İçini kime dökebilir?",
+  "o": [
+   "Kimseye, bu evin içinde kalmalı.",
+   "Okulun rehber öğretmenine.",
+   "Hakan konuyu açana kadar bekler."
+  ],
+  "fb": [
+   "Böyle bir konuda susmak çok anlaşılır, pek çok aile bunu yaşıyor. Rehber öğretmenin odası, hazır olduğunuzda konuşabileceğiniz bir yer.",
+   "Söylemesi zor şeyler, dinleyen biri olunca hafifler.",
+   "Eşinden bir adım beklemek de çok doğal. Rehber öğretmen ikisini birlikte de dinleyebilir."
+  ],
+  "donus": "Haydi devam edelim. Bakalım Emine’ye ilk adımı kim attıracak?",
+  "ses": "ses/el3_014.mp3",
+  "sesFb": [
+   "ses/el3_014a.mp3",
+   "ses/el3_014b.mp3",
+   "ses/el3_014c.mp3"
+  ],
+  "sesDonus": "ses/el3_015.mp3",
+  "sec": 1
+ },
+ {
+  "t": "section",
+  "n": 2,
+  "title": "İlerleyen günlerde",
+  "img": "img/3-05.webp",
+  "ses": "ses/el3_016.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-05.webp",
+  "text": "Bir sabah servis beklerken Necla’yla konuştu. Necla’nın oğlu on beş yaşındaydı, o da otizmliydi.",
+  "ses": "ses/el3_017.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-05.webp",
+  "text": "“Büyüdükçe iş değişiyor. Bizim oğlan her yerde soyunuyordu.”",
+  "ses": "ses/el3_018.mp3",
+  "sec": 2,
+  "kim": "Necla"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-06.webp",
+  "text": "Emine ona baktı. Bunu başka birinden ilk kez duyuyordu. “Ne yaptınız?” diye sordu.",
+  "ses": "ses/el3_019.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-06.webp",
+  "text": "“Okulun rehber öğretmeniyle konuştum. İnsan rahat anlatıyor.”",
+  "ses": "ses/el3_020.mp3",
+  "sec": 2,
+  "kim": "Necla"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-06.webp",
+  "text": "“O bizi özel eğitim öğretmeniyle buluşturdu. Birlikte çalıştık.”",
+  "ses": "ses/el3_021.mp3",
+  "sec": 2,
+  "kim": "Necla"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-06.webp",
+  "text": "Emine o gün rehberlik servisinden randevu aldı.",
+  "ses": "ses/el3_022.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-07.webp",
+  "text": "Rehber öğretmen Sevda Hanım çay koydu, karşısına oturdu. Hemen soru sormadı. Emine bir süre bardağına baktı.",
+  "ses": "ses/el3_023.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-07.webp",
+  "text": "“Acele etmeyin. Nereden isterseniz oradan başlayın.”",
+  "ses": "ses/el3_024.mp3",
+  "sec": 2,
+  "kim": "Sevda Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-07.webp",
+  "text": "Emine anlatmaya başladı. Salonu, misafirleri, ayıp deyişini.",
+  "ses": "ses/el3_025.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-07.webp",
+  "text": "“Kızıma bağırdım,” dedi. “Sonra bütün gece uyuyamadım.”",
+  "ses": "ses/el3_026.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-07.webp",
+  "text": "“Hem onu korumak istemişsiniz hem de çok üzülmüşsünüz.”",
+  "ses": "ses/el3_027.mp3",
+  "sec": 2,
+  "kim": "Sevda Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-07.webp",
+  "text": "Emine’nin gözyaşları aktı. Sevda Hanım bekledi.",
+  "ses": "ses/el3_028.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-07.webp",
+  "text": "“Bu yaşta pek çok aile bunu yaşıyor.”",
+  "ses": "ses/el3_029.mp3",
+  "sec": 2,
+  "kim": "Sevda Hanım"
+ },
+ {
+  "t": "q",
+  "q": "Emine içini döktü. Peki Zeynep’le yapılacak çalışmayı kim yönlendirebilir?",
+  "o": [
+   "Zeynep’in özel eğitim öğretmeni.",
+   "Emine kendi başına bir yol bulur.",
+   "Benzer şeyi yaşayan bir komşu."
+  ],
+  "fb": [
+   "Mahremiyet, özel eğitim öğretmeniyle aile birlikte çalışınca öğrenilir.",
+   "Emine kızını herkesten iyi tanıyor. Özel eğitim öğretmeniyle, bu bildiklerinin üzerine birlikte bir yol kurabilirler.",
+   "Benzer şeyi yaşamış biri insanı iyi anlar. Zeynep’e uygun yolu da özel eğitim öğretmeniyle bulabilirler."
+  ],
+  "donus": "Bakalım Hakan da okula gelecek mi?",
+  "ses": "ses/el3_030.mp3",
+  "sesFb": [
+   "ses/el3_030a.mp3",
+   "ses/el3_030b.mp3",
+   "ses/el3_030c.mp3"
+  ],
+  "sesDonus": "ses/el3_031.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/3-07.webp",
+  "text": "“Biz de okulda benzer durumlarla karşılaşıyoruz. İsterseniz özel eğitim öğretmeni Gülşen Hanım’la birlikte bakalım.”",
+  "ses": "ses/el3_032.mp3",
+  "sec": 2,
+  "kim": "Sevda Hanım"
+ },
+ {
+  "t": "section",
+  "n": 3,
+  "title": "Birlikte çalışırken",
+  "img": "img/3-08.webp",
+  "ses": "ses/el3_033.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Birkaç gün sonra Emine ile Hakan okula birlikte geldi. Zeynep’in özel eğitim öğretmeni Gülşen Hanım onları bekliyordu.",
+  "ses": "ses/el3_034.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Hakan önce hiç konuşmadı.",
+  "ses": "ses/el3_035.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "“Ben bu konuyu nasıl açacağımı bilemedim.”",
+  "ses": "ses/el3_036.mp3",
+  "sec": 3,
+  "kim": "Hakan"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "“Ben de,” dedi Emine. Evde aylardır konuşamadıklarını o odada konuştular.",
+  "ses": "ses/el3_037.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "“Ben hep ‘ayıp’ diyorum,” dedi Emine. “O an duruyor, sonra yine yapıyor.”",
+  "ses": "ses/el3_038.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Gülşen Hanım açıkladı:",
+  "ses": "ses/el3_039.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "“Zeynep ayıbın ne demek olduğunu bilmiyor. Kötü bir şey yapmıyor, yalnızca yerini bilmiyor. Utandırırsak korkar ama yerini yine öğrenemez.”",
+  "ses": "ses/el3_040.mp3",
+  "sec": 3,
+  "kim": "Gülşen Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "“Büyüyor, kendini korumayı da öğrenmesi gerekiyor. Mesele üstünü değiştirmesi değil, nerede değiştireceği.”",
+  "ses": "ses/el3_041.mp3",
+  "sec": 3,
+  "kim": "Gülşen Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Emine kocasına baktı. Kızları onlara inat etmiyordu.",
+  "ses": "ses/el3_042.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Gülşen Hanım, Zeynep’in okulda da elini sık sık özel bölgesine götürdüğünü fark etmişti.",
+  "ses": "ses/el3_043.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "“Önce bir sağlık nedeni var mı, ona baktıralım.”",
+  "ses": "ses/el3_044.mp3",
+  "sec": 3,
+  "kim": "Gülşen Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-10.webp",
+  "text": "Okul hemşiresi Pınar Hanım da aileyi doktora yönlendirdi.",
+  "ses": "ses/el3_045.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-09.webp",
+  "text": "Doktor Zeynep’i muayene etti. Küçük bir rahatsızlık vardı, tedavisi yapıldı. Zeynep rahatladı.",
+  "ses": "ses/el3_046.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-10.webp",
+  "text": "“Ben bunu huy sanıyordum,” dedi Emine. “Meğer rahatsızmış.”",
+  "ses": "ses/el3_047.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-10.webp",
+  "text": "“Kendisi söyleyemiyor,” dedi okul hemşiresi Pınar Hanım. “Biz de birlikte fark etmeye çalışıyoruz.”",
+  "ses": "ses/el3_048.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Soyunma konusu ise zaman istiyordu. Özel eğitim öğretmeni Gülşen Hanım okulda, ailenin ve okul idaresinin bilgisiyle, Zeynep’in mahremiyetine özen göstererek çalışmaya başladı.",
+  "ses": "ses/el3_049.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Üstünü değiştirirken yanında başka kimse olmuyordu.",
+  "ses": "ses/el3_050.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Evde ne yapılacağını Emine ile Hakan’a anlattı. İki tarafta da aynı şekilde çalışıldı. On beş günde bir buluşup birlikte değerlendirdiler.",
+  "ses": "ses/el3_051.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-08.webp",
+  "text": "Emine okula geldi. Gülşen Hanım evde ne yapacağını ona tek tek anlattı. Emine evde denedi, takıldığı yeri ertesi gün sordu.",
+  "ses": "ses/el3_052.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-01.webp",
+  "text": "Hakan artık salondan kalkıp gitmiyordu.",
+  "ses": "ses/el3_053.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-01.webp",
+  "text": "“Ben ne yapabilirim?”",
+  "ses": "ses/el3_054.mp3",
+  "sec": 3,
+  "kim": "Hakan"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-01.webp",
+  "text": "Zeynep üstünü çekiştirince onu odasına yönlendiriyor, Emine’ye sesleniyordu. İçeri yalnız Emine giriyordu.",
+  "ses": "ses/el3_055.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-11.webp",
+  "text": "Bazı haftalar iyi gitti, bazı haftalar hiç gitmedi. Emine yoruldu.",
+  "ses": "ses/el3_056.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-11.webp",
+  "text": "Bir gün hastanede sıra beklerken Zeynep yine soyunmaya başladı. Emine’nin dilinin ucuna “Ayıp!” geldi. Söylemedi.",
+  "ses": "ses/el3_057.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-11.webp",
+  "text": "Gülşen Hanım’ın anlattığı gibi yaptı. Yine de eve dönünce Emine uzun uzun ağladı.",
+  "ses": "ses/el3_058.mp3",
+  "sec": 3
+ },
+ {
+  "t": "think",
+  "q": "Zor bir günün sonunda siz kime anlatırsınız?",
+  "donus": "Bakalım Emine ertesi gün nereye gidecek?",
+  "ses": "ses/el3_059.mp3",
+  "sesDonus": "ses/el3_060.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "Ertesi gün rehber öğretmen Sevda Hanım’a uğradı. “Başa döndük,” dedi.",
+  "ses": "ses/el3_061.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "Sevda Hanım dinledi.",
+  "ses": "ses/el3_062.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "“Çok zor bir an yaşamışsınız. Bağırmak istemişsiniz ama bağırmamışsınız.”",
+  "ses": "ses/el3_063.mp3",
+  "sec": 3,
+  "kim": "Sevda Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "Emine sustu. “Doğru,” dedi sonra. “Bağırmadım.”",
+  "ses": "ses/el3_064.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-03.webp",
+  "text": "Bir akşam kardeşi Nesrin yine aradı. Emine bu kez bahane bulmadı. “Zor bir dönemdeyiz,” dedi ve anlattı.",
+  "ses": "ses/el3_065.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-03.webp",
+  "text": "Telefonda kısa bir sessizlik oldu.",
+  "ses": "ses/el3_066.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-03.webp",
+  "text": "“Yarın geliyorum.”",
+  "ses": "ses/el3_067.mp3",
+  "sec": 3,
+  "kim": "Nesrin"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-13.webp",
+  "text": "Ertesi gün elinde bir tencere çorbayla geldi.",
+  "ses": "ses/el3_068.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-13.webp",
+  "text": "Zeynep salonda üstünü çekiştirmeye başladı. Nesrin şaşırmadı, Emine’ye seslendi.",
+  "ses": "ses/el3_069.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-13.webp",
+  "text": "Emine, Zeynep’i odasına götürdü, kapıyı kapattı. Nesrin salonda bekledi.",
+  "ses": "ses/el3_070.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-13.webp",
+  "text": "“Üstünü değiştirirken yanında yalnız ben oluyorum,” dedi Emine dönünce. “Herkes yardım ederse, herkesin yanında soyunabileceğini sanır.”",
+  "ses": "ses/el3_071.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-13.webp",
+  "text": "“Doğrusu bu. Ben de başka işlere yetişirim.”",
+  "ses": "ses/el3_072.mp3",
+  "sec": 3,
+  "kim": "Nesrin"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-13.webp",
+  "text": "Kollarını sıvadı, mutfağa girdi.",
+  "ses": "ses/el3_073.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-13.webp",
+  "text": "“Hadi sen biraz uzan. Zeynep’in sana ihtiyacı olursa uyandırırım.”",
+  "ses": "ses/el3_074.mp3",
+  "sec": 3,
+  "kim": "Nesrin"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-14.webp",
+  "text": "Emine o gün iki saat uyudu. Uyandığında mutfaktan kızının ve kardeşinin sesleri geliyordu. Nesrin artık her çarşamba geliyordu.",
+  "ses": "ses/el3_075.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "Aylar sonra Emine yine rehber öğretmen Sevda Hanım’ın odasındaydı.",
+  "ses": "ses/el3_076.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "“Bu hafta nasıl geçti?”",
+  "ses": "ses/el3_077.mp3",
+  "sec": 3,
+  "kim": "Sevda Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "“İyi,” dedi Emine. “Pazar günü misafir vardı.”",
+  "ses": "ses/el3_078.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "Sonra durdu. Söylediği şeyi kendisi de yeni duymuştu.",
+  "ses": "ses/el3_079.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "Sevda Hanım gülümsedi.",
+  "ses": "ses/el3_080.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-12.webp",
+  "text": "“Misafir çağırmışsınız.”",
+  "ses": "ses/el3_081.mp3",
+  "sec": 3,
+  "kim": "Sevda Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/3-15.webp",
+  "text": "“Çağırmışım,” dedi Emine. “Zeynep de odasında değişti üstünü. Ben sonradan fark ettim.”",
+  "ses": "ses/el3_082.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/3-15.webp",
+  "text": "Her şey bitmiş değildi. Zeynep yeni yerlerde yine zorlanıyordu. Ama Emine artık bunu tek başına taşımıyordu.",
+  "ses": "ses/el3_083.mp3",
+  "sec": 3
+ },
+ {
+  "t": "close",
+  "img": "img/3-15.webp",
+  "lines": [
+   "Emine aylarca sustu. Konuşunca kapısı yeniden açıldı. Siz de yalnız değilsiniz.",
+   "Mahremiyet konusunda çocuğunuzla nasıl çalışacağınızı özel eğitim öğretmeniyle konuşun.",
+   "Bu konuyu açmak size zor geliyorsa önce rehberlik servisine gelin.",
+   "Çocuğunuzun bir ağrısı ya da rahatsızlığı olabileceğini düşünüyorsanız okul hemşiresine veya doktora danışın.",
+   "Kime soracağınızı bilemezseniz hangimize ulaşırsanız ulaşın. Gerisini birlikte buluruz."
+  ],
+  "ses": [
+   "ses/el3_084.mp3",
+   "ses/el3_085.mp3",
+   "ses/el3_086.mp3",
+   "ses/el3_087.mp3",
+   "ses/el3_088.mp3"
+  ],
+  "sec": 3
+ }
+]

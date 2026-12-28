@@ -1,0 +1,688 @@
+[
+ {
+  "t": "section",
+  "n": 1,
+  "title": "Şu an",
+  "img": "img/m7_b1_kare1.webp",
+  "ses": "ses/el7_001.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare1.webp",
+  "text": "Arda on dört yaşındaydı. Down sendromu ve orta-ağır düzeyde zihinsel yetersizliği vardı.",
+  "ses": "ses/el7_002.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare1.webp",
+  "text": "Günlük işlerin çoğunda desteğe ihtiyaç duyuyordu.",
+  "ses": "ses/el7_003.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare1.webp",
+  "text": "Ne olacağını önceden bilmek onu rahatlatıyordu. Bazı rutinleri bozulduğunda huzursuz olabiliyordu.",
+  "ses": "ses/el7_004.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare2.webp",
+  "text": "Annesi Sibel günün büyük bölümünü Arda’nın ihtiyaçlarını düşünerek geçiriyordu.",
+  "ses": "ses/el7_005.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare2.webp",
+  "text": "Servisi takip ediyordu. Randevuları ayarlıyordu. Kıyafetlerini hazırlıyordu.",
+  "ses": "ses/el7_006.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare2.webp",
+  "text": "Günlük bakımına yardım ediyordu. Gece uyandığında yanına gidiyordu.",
+  "ses": "ses/el7_007.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare3.webp",
+  "text": "Eşi Cem de Arda ile ilgileniyordu. Ama evde görünmeyen birçok iş Sibel’in üzerindeydi.",
+  "ses": "ses/el7_008.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare3.webp",
+  "text": "Sibel uzun süre bundan söz etmedi. “Ben annesiyim. Tabii ki yapacağım,” diyordu.",
+  "ses": "ses/el7_009.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare3.webp",
+  "text": "Ama giderek daha az uyuyordu. Arkadaşlarıyla görüşmüyordu.",
+  "ses": "ses/el7_010.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare3.webp",
+  "text": "Kendisi için bir şey yaptığında suçluluk hissediyordu.",
+  "ses": "ses/el7_011.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare4.webp",
+  "text": "Bir sabah Arda kahvaltıda bardağı devirdi.",
+  "ses": "ses/el7_012.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare4.webp",
+  "text": "Sibel birden bağırdı.",
+  "ses": "ses/el7_013.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare4.webp",
+  "text": "Arda irkildi. Ellerini kulaklarına kapattı.",
+  "ses": "ses/el7_014.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare4.webp",
+  "text": "Sibel hemen sustu. Oğlunun yüzünü görünce çok kötü hissetti.",
+  "ses": "ses/el7_015.mp3",
+  "sec": 1
+ },
+ {
+  "t": "q",
+  "q": "Sibel “Ben kötü bir anne olmaya başladım” diyor. Sizce ona ne oluyor?",
+  "o": [
+   "Gerçekten kötü bir anne oldu.",
+   "Çok yoruldu; yükünü uzun süre kimseyle paylaşmadı.",
+   "Sorun Arda’nın bardağı devirmesiydi."
+  ],
+  "fb": [
+   "Bu cümleyi kuran pek çok anne baba aslında çok yorgundur. Sibel’in hemen susup üzülmesi, oğlunu ne kadar önemsediğini gösteriyor.",
+   "Yorgunluk birikince sabır azalır. Bakım verenin de dinlenmeye ve desteğe ihtiyacı var.",
+   "Bardak belki de son damlaydı. Sibel aylardır biriken bir yorgunluk taşıyordu."
+  ],
+  "donus": "Haydi hikâyemize dönelim. Bakalım Sibel bu duygusunu biriyle paylaşacak mı?",
+  "ses": "ses/el7_016.mp3",
+  "sesFb": [
+   "ses/el7_016a.mp3",
+   "ses/el7_016b.mp3",
+   "ses/el7_016c.mp3"
+  ],
+  "sesDonus": "ses/el7_017.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare4.webp",
+  "text": "O gün akşama kadar Sibel’in içi sıkıldı.",
+  "ses": "ses/el7_018.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare5.webp",
+  "text": "Akşam Cem’e: “Ben kötü bir anne olmaya başladım,” dedi.",
+  "ses": "ses/el7_019.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare5.webp",
+  "text": "Cem şaşırdı.",
+  "ses": "ses/el7_020.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare5.webp",
+  "text": "“Neden böyle söylüyorsun?”",
+  "ses": "ses/el7_021.mp3",
+  "sec": 1,
+  "kim": "Cem"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare5.webp",
+  "text": "“Hiçbir şeye tahammülüm kalmadı.”",
+  "ses": "ses/el7_022.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b1_kare5.webp",
+  "text": "Cem bir süre sustu. Sibel’in bu kadar yorulduğunu o da yeni yeni fark ediyordu.",
+  "ses": "ses/el7_023.mp3",
+  "sec": 1
+ },
+ {
+  "t": "think",
+  "q": "Sizin gününüzde yalnızca size ait bir an var mı? En son ne zaman kendiniz için bir şey yaptınız?",
+  "donus": "Haydi hikâyemize devam edelim. Belki de cevap, bir okul bahçesinde saklı.",
+  "ses": "ses/el7_024.mp3",
+  "sesDonus": "ses/el7_025.mp3",
+  "sec": 1
+ },
+ {
+  "t": "section",
+  "n": 2,
+  "title": "İlerleyen günlerde",
+  "img": "img/m7_b2_kare1.webp",
+  "ses": "ses/el7_026.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare1.webp",
+  "text": "Bir gün okulda veli buluşması vardı.",
+  "ses": "ses/el7_027.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare1.webp",
+  "text": "Toplantı bitince birkaç anne bahçede çay içmeye devam etti. Sibel de yanlarına oturdu.",
+  "ses": "ses/el7_028.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare1.webp",
+  "text": "Sohbet yorgunluğa geldi.",
+  "ses": "ses/el7_029.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare2.webp",
+  "text": "Hacer şöyle dedi:",
+  "ses": "ses/el7_030.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare2.webp",
+  "text": "“Geçen yıl iki gün kız kardeşime gittim.”",
+  "ses": "ses/el7_031.mp3",
+  "sec": 2,
+  "kim": "Hacer"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare2.webp",
+  "text": "Sibel şaşırdı. “Çocuğun olmadan mı?”",
+  "ses": "ses/el7_032.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare2.webp",
+  "text": "“Evet.”",
+  "ses": "ses/el7_033.mp3",
+  "sec": 2,
+  "kim": "Hacer"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare2.webp",
+  "text": "“Nasıl gittin? Ben bir saat çıksam aklım evde kalıyor.”",
+  "ses": "ses/el7_034.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare2.webp",
+  "text": "Hacer gülümsedi.",
+  "ses": "ses/el7_035.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare2.webp",
+  "text": "“Ben de öyleydim. Sonra çok yorulduğumu fark ettim.”",
+  "ses": "ses/el7_036.mp3",
+  "sec": 2,
+  "kim": "Hacer"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare3.webp",
+  "text": "Biraz durdu.",
+  "ses": "ses/el7_037.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare3.webp",
+  "text": "“Bir ara yorgunluğum çok arttı. Okulun rehber öğretmeniyle de konuştum. Birinin beni dinlemesi bile iyi geldi.”",
+  "ses": "ses/el7_038.mp3",
+  "sec": 2,
+  "kim": "Hacer"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare3.webp",
+  "text": "Sibel dikkatle dinledi.",
+  "ses": "ses/el7_039.mp3",
+  "sec": 2
+ },
+ {
+  "t": "q",
+  "q": "Okul bahçesindeki annelerin anlattıklarından hangisi size en yakın geldi?",
+  "o": [
+   "Bir iki günlüğüne birine gidip dinlenmek.",
+   "Rehber öğretmenle konuşmak; birinin dinlemesi.",
+   "Haftada bir saat yalnızca kendine ayırmak."
+  ],
+  "fb": [
+   "Kısa bir uzaklaşma bile insanın kendini toparlamasına yardım eder. Çocuk da güvendiği biriyle kalmayı öğrenir.",
+   "Yorgunluğu birine anlatmak yükü hafifletir. Okulumuzun rehberlik servisi bunun için burada.",
+   "Dinlenmek büyük bir tatil olmak zorunda değil. Küçük ve düzenli bir zaman da çok iyi gelir."
+  ],
+  "donus": "Haydi devam edelim. Bakalım başka bir anne neler anlatacak?",
+  "ses": "ses/el7_040.mp3",
+  "sesFb": [
+   "ses/el7_040a.mp3",
+   "ses/el7_040b.mp3",
+   "ses/el7_040c.mp3"
+  ],
+  "sesDonus": "ses/el7_041.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare3.webp",
+  "text": "Çaylar tazelendi, sohbet sürüyordu.",
+  "ses": "ses/el7_042.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare4.webp",
+  "text": "Filiz de söze girdi.",
+  "ses": "ses/el7_043.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare4.webp",
+  "text": "“Ben dinlenmeyi büyük bir şey sanıyordum. Tatil gibi.”",
+  "ses": "ses/el7_044.mp3",
+  "sec": 2,
+  "kim": "Filiz"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare4.webp",
+  "text": "“Şimdi haftada bir saat yürümeye çıkıyorum. O sırada oğlum babasıyla kalıyor.”",
+  "ses": "ses/el7_045.mp3",
+  "sec": 2,
+  "kim": "Filiz"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare5.webp",
+  "text": "Sibel hiçbir şey söylemedi.",
+  "ses": "ses/el7_046.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare5.webp",
+  "text": "Eve giderken aklında tek bir şey vardı: “Bir saat.”",
+  "ses": "ses/el7_047.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b2_kare5.webp",
+  "text": "Bir saat bile ona çok uzun geliyordu.",
+  "ses": "ses/el7_048.mp3",
+  "sec": 2
+ },
+ {
+  "t": "think",
+  "q": "Evde sizin üzerinizde olan ama paylaşılabilecek işler hangileri? Kimden yardım isteyebilirsiniz?",
+  "donus": "Haydi hikâyemize dönelim. Bakalım Sibel o bir saati kendine ayırabilecek mi?",
+  "ses": "ses/el7_049.mp3",
+  "sesDonus": "ses/el7_050.mp3",
+  "sec": 2
+ },
+ {
+  "t": "section",
+  "n": 3,
+  "title": "Sonraki haftalar",
+  "img": "img/m7_b3_kare1.webp",
+  "ses": "ses/el7_051.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare1.webp",
+  "text": "Ertesi hafta Cem’e: “Cumartesi bir saat dışarı çıkmak istiyorum,” dedi.",
+  "ses": "ses/el7_052.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare1.webp",
+  "text": "Cem kabul etti:",
+  "ses": "ses/el7_053.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare1.webp",
+  "text": "“Tamam.”",
+  "ses": "ses/el7_054.mp3",
+  "sec": 3,
+  "kim": "Cem"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare1.webp",
+  "text": "Sibel şaşırdı. “Nereye gideceğimi bile bilmiyorum.”",
+  "ses": "ses/el7_055.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare1.webp",
+  "text": "“Yürü. Kahve iç. Ne istersen yap.”",
+  "ses": "ses/el7_056.mp3",
+  "sec": 3,
+  "kim": "Cem"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare2.webp",
+  "text": "Cumartesi geldi. Sibel son anda vazgeçmek istedi.",
+  "ses": "ses/el7_057.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare2.webp",
+  "text": "Arda biraz huzursuz görünüyordu. Sibel “Ben kalayım,” dedi.",
+  "ses": "ses/el7_058.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare2.webp",
+  "text": "Cem montunu uzattı.",
+  "ses": "ses/el7_059.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare2.webp",
+  "text": "“Bir saat sonra dönersin. Bir şey olursa seni ararım.”",
+  "ses": "ses/el7_060.mp3",
+  "sec": 3,
+  "kim": "Cem"
+ },
+ {
+  "t": "q",
+  "q": "Sibel son anda “Ben kalayım” dedi. Siz onun yerinde ne yapardınız?",
+  "o": [
+   "Kalırdım; Arda huzursuzken çıkamam.",
+   "Cem’e güvenip bir saatliğine çıkardım.",
+   "Çıkardım ama her beş dakikada bir telefonla arardım."
+  ],
+  "fb": [
+   "Bu duygu çok anlaşılır. Arda babasıyla güvende. Sibel’in de biraz soluklanmaya hakkı var.",
+   "Bir saatlik ayrılık Sibel’e de Arda’ya da iyi gelir. Arda, babasıyla da güvende olduğunu öğrenir.",
+   "İlk seferde telefona sık bakmak çok doğal. Zamanla insanın aklı daha az evde kalır."
+  ],
+  "donus": "Haydi devam edelim. Sizce Sibel kapıdan çıkacak mı?",
+  "ses": "ses/el7_061.mp3",
+  "sesFb": [
+   "ses/el7_061a.mp3",
+   "ses/el7_061b.mp3",
+   "ses/el7_061c.mp3"
+  ],
+  "sesDonus": "ses/el7_062.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare2.webp",
+  "text": "Sibel montunu aldı, bir an kapıda durdu.",
+  "ses": "ses/el7_063.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare3.webp",
+  "text": "Sibel çıktı.",
+  "ses": "ses/el7_064.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare3.webp",
+  "text": "İlk yirmi dakika telefonuna baktı.",
+  "ses": "ses/el7_065.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare3.webp",
+  "text": "Sonra yürümeye başladı.",
+  "ses": "ses/el7_066.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare4.webp",
+  "text": "Eve döndüğünde hiçbir mucize olmamıştı.",
+  "ses": "ses/el7_067.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare4.webp",
+  "text": "Ev işleri hâlâ duruyordu. Arda yine desteğe ihtiyaç duyuyordu.",
+  "ses": "ses/el7_068.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare4.webp",
+  "text": "Ama Sibel biraz daha sakin hissediyordu.",
+  "ses": "ses/el7_069.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare5.webp",
+  "text": "Sonraki haftalarda bazı görevleri yeniden paylaştılar.",
+  "ses": "ses/el7_070.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare5.webp",
+  "text": "Cem haftada iki akşam Arda’nın akşam rutinini üstlendi. Randevuları artık ikisi de takip ediyordu.",
+  "ses": "ses/el7_071.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare5.webp",
+  "text": "Sibel’in ablası da bazı günler Arda ile vakit geçirmeye başladı.",
+  "ses": "ses/el7_072.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare6.webp",
+  "text": "Arda’nın babasıyla akşam rutinini tamamladığı bir gün Sibel onu fark etti.",
+  "ses": "ses/el7_073.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare6.webp",
+  "text": "Arda pijamasını giymiş ve kullandığı eşyayı yerine koymuştu.",
+  "ses": "ses/el7_074.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare6.webp",
+  "text": "Sibel gülümsedi. “Arda, hazırlığını tamamladın. Çok güzel.”",
+  "ses": "ses/el7_075.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare6.webp",
+  "text": "Arda annesinin küçük alkışını bekledi. Sibel iki kez hafifçe alkışladı. Arda gülümsedi.",
+  "ses": "ses/el7_076.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare7.webp",
+  "text": "Her şey düzenli gitmedi. Bir hafta Cem’in işi çok yoğunlaştı.",
+  "ses": "ses/el7_077.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare7.webp",
+  "text": "Sorumlulukların çoğu yeniden Sibel’in üzerine kaldı. Sibel eski yorgunluğunu hissetti. Daha çabuk sinirlenmeye başladı.",
+  "ses": "ses/el7_078.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare7.webp",
+  "text": "Bu kez sessiz kalmadı. “Ben yine çok yoruldum,” dedi.",
+  "ses": "ses/el7_079.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare7.webp",
+  "text": "Cem savunmaya geçmedi. Şöyle sordu:",
+  "ses": "ses/el7_080.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare7.webp",
+  "text": "“Bu hafta neyi ben alabilirim?”",
+  "ses": "ses/el7_081.mp3",
+  "sec": 3,
+  "kim": "Cem"
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare7.webp",
+  "text": "Sibel için en büyük değişikliklerden biri buydu. Yardım istemek artık başarısızlık gibi gelmiyordu.",
+  "ses": "ses/el7_082.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare8.webp",
+  "text": "Bir gün okul bahçesinde Leyla adında başka bir anneyle konuştu.",
+  "ses": "ses/el7_083.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare8.webp",
+  "text": "Leyla şöyle dedi: “Bazen çok bunaldığımı hissediyorum. Ama bunu söylemeye utanıyorum.”",
+  "ses": "ses/el7_084.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare8.webp",
+  "text": "Sibel birkaç saniye sustu. Sonra: “Ben uzun süre hiç söylemedim,” dedi.",
+  "ses": "ses/el7_085.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare8.webp",
+  "text": "“Söylemeyince kimse ne kadar yorulduğumu bilmiyordu.”",
+  "ses": "ses/el7_086.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare9.webp",
+  "text": "Biraz durdu.",
+  "ses": "ses/el7_087.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare9.webp",
+  "text": "“Her şey düzelmedi. Hâlâ çok zorlandığım günler var.”",
+  "ses": "ses/el7_088.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare9.webp",
+  "text": "“Ama artık bütün yükü tek başıma taşımam gerektiğini düşünmüyorum.”",
+  "ses": "ses/el7_089.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/m7_b3_kare9.webp",
+  "text": "Okul kapısı açıldı. Arda dışarı çıktı.",
+  "ses": "ses/el7_090.mp3",
+  "sec": 3
+ },
+ {
+  "t": "think",
+  "q": "Sizi en çok yoran ve değişmesini istediğiniz durum hangisi? Kendinize zaman ayırmak için hangi küçük adımla başlayabilirsiniz? Bu konuda okulumuzun rehberlik servisinden her zaman destek alabilirsiniz.",
+  "donus": "Hikâyemizin sonuna geldik. Son sözlerimizi birlikte dinleyelim.",
+  "ses": "ses/el7_091.mp3",
+  "sesDonus": "ses/el7_092.mp3",
+  "sec": 3
+ },
+ {
+  "t": "close",
+  "img": "img/m7_b3_kare9.webp",
+  "lines": [
+   "Sibel’in yorgunluğu tamamen bitmedi. Ama artık bütün yükü tek başına taşımıyor. Siz de yalnız değilsiniz.",
+   "Dinlenmek bencillik değil. Çocuğunuza iyi bakabilmeniz için sizin de iyi olmanız gerekir.",
+   "Siz yorulduysanız, içiniz daraldıysa, rehberlik servisinin kapısını çalın.",
+   "Çocuğunuzla ilgili bir konuda zorlanıyorsanız, özel eğitim öğretmeniyle konuşun.",
+   "Kime soracağınızı bilemezseniz hangimize ulaşırsanız ulaşın. Gerisini birlikte buluruz."
+  ],
+  "ses": [
+   "ses/el7_093.mp3",
+   "ses/el7_094.mp3",
+   "ses/el7_095.mp3",
+   "ses/el7_096.mp3",
+   "ses/el7_097.mp3"
+  ],
+  "sec": 3
+ }
+]

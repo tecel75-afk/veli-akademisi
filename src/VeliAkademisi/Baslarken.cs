@@ -5,7 +5,7 @@ namespace VeliAkademisi;
 //   /v/{kod}/baslarken/ses/baslarken.mp3  → okunuşu (sunucudaki ses klasörünün kökündeki baslarken.mp3)
 // Veli bağlantısını ilk açtığında çıkar. "Hikâyelere başla" denince telefona yalnızca "görüldü" bilgisini tutan bir
 // çerez yazılır ve bir daha kendiliğinden çıkmaz (yeni telefonda ya da tarayıcıda bir kez daha çıkar).
-// Sonradan Modüller listesinin en üstündeki "Başlarken" satırından açılır. Ses dosyası yoksa yalnızca yazı görünür.
+// Sonradan Hikâyeler listesinin en üstündeki "Başlarken" satırından açılır. Ses dosyası yoksa yalnızca yazı görünür.
 public static class Baslarken
 {
     public const string Cerez = "va-baslarken";
@@ -15,11 +15,13 @@ public static class Baslarken
     static readonly string[] Metin =
     {
         "Hoş geldiniz. Bu hikâyeler sizin için hazırlandı.",
-        "Amacımız çocuğunuza ders vermek değil. Sizin yükünüzü hafifletmek ve iyi oluşunuzu desteklemek.",
-        "Yorulduğunuzda, evde zorlandığınızda ya da çocuğunuza nasıl yaklaşacağınızı bilemediğinizde, rehberlik servisiyle görüşün. Hikâyelerle ilgili aklınıza takılan veya destek almak istediğiniz konularda da rehberlik servisine ulaşabilirsiniz.",
-        "Çocuğunuza evde bir şey öğretmek istediğinizde, önce öğretmeniyle konuşun.",
-        "Bağırma, vurma gibi davranışlarda ya da mahremiyet konusunda, rehber öğretmen ya da sınıf öğretmeni fark etmez, hangimize ulaşabilirseniz ulaşın. Kime soracağınızı bilemediğinizde de öyle.",
-        "Biz kendi aramızda görüşür, size birlikte yardımcı oluruz.",
+        "Amacımız yükünüzü hafifletmek ve iyi oluşunuzu desteklemek.",
+        "Hikâyelerde sizinkine benzer günler yaşayan aileler göreceksiniz. Hiçbiri bu yolu tek başına yürümüyor. Siz de yalnız değilsiniz, okulda size destek olacak kişiler var.",
+        "Yorulduğunuzda, kaygılandığınızda ya da kendinizi yalnız hissettiğinizde rehberlik servisiyle görüşün. Hikâyelerle ilgili aklınıza takılanları da rehberlik servisine sorabilirsiniz.",
+        "Çocuğunuza evde bir şey öğretmek istediğinizde, bağırma, vurma gibi davranışlarda ya da mahremiyet konusunda mutlaka özel eğitim öğretmeniyle konuşun.",
+        "Çocuğunuzun bir ağrısı olduğunu düşünüyorsanız, uykusu bozulduysa ya da birden değiştiyse okul hemşiresine veya doktora danışın.",
+        "Kime soracağınızı bilemediğinizde hangimize ulaşabilirseniz ulaşın. Biz kendi aramızda görüşür, size birlikte yardımcı oluruz.",
+        "Hikâyelerin arasında size küçük sorular soracağız. Yanlış anlamanızı istemeyiz, bu bir sınav değil, not da verilmiyor. Doğru cevabı bulmaya çalışmayın, içinizden geleni seçin. Sorular yalnızca biraz durup birlikte düşünmek için.",
     };
 
     public static bool GorulduMu(HttpRequest istek) => istek.Cookies.ContainsKey(Cerez);
@@ -50,7 +52,7 @@ public static class Baslarken
         <html lang="tr">
         <head>
         <meta charset="utf-8">
-        <title>Veli Akademisi · Başlarken</title>
+        <title>El Ele · Başlarken</title>
         {{{ekBaslik}}}{{{yaziTipi}}}
         <style>
         :root{--bg:#EEF2F1;--surface:#FFFFFF;--ink:#1E2B2E;--muted:#5B6B6E;--accent:#1E6B66;--accent-ink:#FFFFFF;--line:#D5DEDC}
@@ -71,7 +73,7 @@ public static class Baslarken
         </head>
         <body>
         <main>
-          <span class="marka">Veli Akademisi</span>
+          <span class="marka">El Ele</span>
           <h1>Başlarken</h1>
           {{{(sesVar ? "<button class=\"dugme\" id=\"dinle\" type=\"button\">▶ Dinle</button>" : "")}}}
           <div class="kutu" id="metin">

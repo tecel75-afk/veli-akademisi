@@ -1,0 +1,763 @@
+[
+ {
+  "t": "section",
+  "n": 1,
+  "title": "Şu an",
+  "img": "img/1-01.webp",
+  "ses": "ses/el1_001.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-01.webp",
+  "text": "Deniz dokuz yaşındaydı. Orta-ağır düzeyde zihinsel yetersizliği vardı.",
+  "ses": "ses/el1_002.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-01.webp",
+  "text": "Özel eğitim okuluna gidiyordu. Birkaç kelimeyle konuşuyordu.",
+  "ses": "ses/el1_003.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-01.webp",
+  "text": "Evde en zor anlar tablet yüzünden yaşanıyordu.",
+  "ses": "ses/el1_004.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-01.webp",
+  "text": "Abisi Emre tabletle oynarken Deniz görüyor, almak için ağlıyordu. Tableti alınca da bir daha bırakmıyordu.",
+  "ses": "ses/el1_005.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-01.webp",
+  "text": "O akşam da öyle oldu. Deniz ağlayınca Emre tableti ona verdi.",
+  "ses": "ses/el1_006.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-02.webp",
+  "text": "Yemek vakti gelince Ayşe, “Deniz, tablet bitti. Yemek yiyeceğiz,” dedi.",
+  "ses": "ses/el1_007.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-02.webp",
+  "text": "Deniz tableti göğsüne bastırdı, bağırmaya başladı.",
+  "ses": "ses/el1_008.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-03.webp",
+  "text": "Ayşe almak isteyince tableti koltuğa fırlattı.",
+  "ses": "ses/el1_009.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-03.webp",
+  "text": "Kendini halıya attı, ayaklarını yere vurdu. Annesi yaklaşınca onu itti.",
+  "ses": "ses/el1_010.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-03.webp",
+  "text": "Yarım saat sürdü. Alt komşu kalorifer borusuna vurdu. Yemek yine soğudu.",
+  "ses": "ses/el1_011.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-04.webp",
+  "text": "Ayşe bu kez Emre’ye döndü. “Neden tableti ona gösteriyorsun? Görünce istediğini bilmiyor musun?” diye bağırdı.",
+  "ses": "ses/el1_012.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-04.webp",
+  "text": "“Ben ne yaptım ki?” dedi Emre.",
+  "ses": "ses/el1_013.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-04.webp",
+  "text": "Odasına gidip kapıyı çarptı.",
+  "ses": "ses/el1_014.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-04.webp",
+  "text": "Bir yanda Deniz ağlıyordu, öbür yanda Emre küsmüştü. Ayşe hangisine yetişeceğini bilemedi.",
+  "ses": "ses/el1_015.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-05.webp",
+  "text": "Deniz uyuyunca Ayşe koltuğa çöktü. Biraz sonra Emre odasından çıktı, kedi gibi annesine sokuldu.",
+  "ses": "ses/el1_016.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-05.webp",
+  "text": "“Çok yoruluyorsun anne,” dedi.",
+  "ses": "ses/el1_017.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-05.webp",
+  "text": "Ayşe onun saçını okşadı. “Sana boşuna kızdım,” dedi.",
+  "ses": "ses/el1_018.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-05.webp",
+  "text": "“Olsun,” dedi Emre. “Ben de daha dikkatli olurum. Söz.”",
+  "ses": "ses/el1_019.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-05.webp",
+  "text": "Ayşe güldü, oğluna sarıldı.",
+  "ses": "ses/el1_020.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-06.webp",
+  "text": "O gece eşi Serkan’a, “Ben bunu beceremiyorum,” dedi. “Ne yapacağımı bilmiyorum.”",
+  "ses": "ses/el1_021.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/1-06.webp",
+  "text": "Serkan da bilmiyordu.",
+  "ses": "ses/el1_022.mp3",
+  "sec": 1
+ },
+ {
+  "t": "think",
+  "q": "Sizin evinizde günün en zor zamanı hangisi? O anda yanınızda kim oluyor?",
+  "donus": "Haydi devam edelim. Bakalım Ayşe’nin kapısını kim çalacak?",
+  "ses": "ses/el1_023.mp3",
+  "sesDonus": "ses/el1_024.mp3",
+  "sec": 1
+ },
+ {
+  "t": "section",
+  "n": 2,
+  "title": "İlerleyen günlerde",
+  "img": "img/1-07.webp",
+  "ses": "ses/el1_025.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "Bir hafta sonra okuldan aradılar. Ev ziyaretine gelmek istiyorlardı.",
+  "ses": "ses/el1_026.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "Ayşe hemen kabul etti. Öğretmenleri Deniz’i iyi tanıyordu. Zor anlarını okulda onlar da görüyordu.",
+  "ses": "ses/el1_027.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "Ziyarete üç kişi geldi: Okulun müdür yardımcısı Kenan Bey, Deniz’in özel eğitim öğretmeni Selma Hanım ve okulun rehber öğretmeni Nevin Hanım.",
+  "ses": "ses/el1_028.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "Serkan da evdeydi. Çay içtiler, Deniz’den konuştular. Önce Selma Hanım söz aldı.",
+  "ses": "ses/el1_029.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "“Müzik saatini çok seviyor.”",
+  "ses": "ses/el1_030.mp3",
+  "sec": 2,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "Ayşe gülümsedi. Sonra Nevin Hanım sordu:",
+  "ses": "ses/el1_031.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "“Peki siz nasılsınız? Evde günler nasıl geçiyor?”",
+  "ses": "ses/el1_032.mp3",
+  "sec": 2,
+  "kim": "Nevin Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "Ayşe “İyiyiz,” diyecekti. Gözü koltuktaki tablete takıldı.",
+  "ses": "ses/el1_033.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "“Akşamlar çok zor,” dedi. Tableti, bağırmaları, komşuyu, hepsini anlattı. Anlatırken sesi titredi.",
+  "ses": "ses/el1_034.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "“Bunu uzun zamandır tek başınıza taşımışsınız.”",
+  "ses": "ses/el1_035.mp3",
+  "sec": 2,
+  "kim": "Nevin Hanım"
+ },
+ {
+  "t": "q",
+  "q": "Ayşe, tablet kapanınca yaşananları kiminle çalışabilir?",
+  "o": [
+   "Tek başına denemeyi sürdürür.",
+   "Deniz’in özel eğitim öğretmeniyle.",
+   "Bir tanıdığının önerisini dener."
+  ],
+  "fb": [
+   "Tek başına denemenin emeği büyük. Özel eğitim öğretmeni bu emeğe ortak olabilir.",
+   "Özel eğitim öğretmeni Deniz’i okulda her gün görüyor. Birlikte çalışınca evle okul aynı yolda yürür.",
+   "İnsan önce yakınındakine sormak ister. Özel eğitim öğretmeni de Ayşe’ye yol gösterebilir."
+  ],
+  "donus": "Bakalım Selma Hanım ne diyecek?",
+  "ses": "ses/el1_036.mp3",
+  "sesFb": [
+   "ses/el1_036a.mp3",
+   "ses/el1_036b.mp3",
+   "ses/el1_036c.mp3"
+  ],
+  "sesDonus": "ses/el1_037.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "Selma Hanım başını salladı.",
+  "ses": "ses/el1_038.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "“Biliyorsunuz, Deniz okulda da sevdiği bir iş bitince zorlanıyor. Bunu birlikte çalışalım. Siz evde, biz okulda.”",
+  "ses": "ses/el1_039.mp3",
+  "sec": 2,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "“Ben tableti tamamen yasaklamayı düşünüyorum,” dedi Ayşe. “Evde olmazsa sorun da olmaz.”",
+  "ses": "ses/el1_040.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "“Sizi anlıyorum. Ama tablet, telefon artık hayatın içinde. Deniz bunları her yerde görecek.”",
+  "ses": "ses/el1_041.mp3",
+  "sec": 2,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "“Hiç kullanmasa ne olur ki?”",
+  "ses": "ses/el1_042.mp3",
+  "sec": 2,
+  "kim": "Serkan"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "“İleride siz yanında yokken zor bir anı olabilir. O zaman telefonu yapabildiği kadar kullanabilmesi işine yarar.”",
+  "ses": "ses/el1_043.mp3",
+  "sec": 2,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "“Yasaklarsak bunu öğrenemez. Mesele kullanıp kullanmaması değil, nasıl kullanacağı.”",
+  "ses": "ses/el1_044.mp3",
+  "sec": 2,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "Ayşe bir süre düşündü. İşin bu yanını hiç hesaba katmamıştı.",
+  "ses": "ses/el1_045.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-08.webp",
+  "text": "“Doğru,” dedi. “O zaman yasaklamayalım. Doğru kullanmayı öğrensin.”",
+  "ses": "ses/el1_046.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "Kenan Bey de söze katıldı.",
+  "ses": "ses/el1_047.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "“Okul olarak yanınızdayız. Selma Hanım’la görüşmeleriniz için uygun saatleri ben ayarlarım.”",
+  "ses": "ses/el1_048.mp3",
+  "sec": 2,
+  "kim": "Kenan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "“Düzelir mi?”",
+  "ses": "ses/el1_049.mp3",
+  "sec": 2,
+  "kim": "Serkan"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "“Zaman alır. Ama bu işte yalnız olmayacaksınız.”",
+  "ses": "ses/el1_050.mp3",
+  "sec": 2,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-07.webp",
+  "text": "Misafirler gidince Ayşe bardakları topladı. Uzun zamandır ilk kez içi biraz hafiflemişti.",
+  "ses": "ses/el1_051.mp3",
+  "sec": 2
+ },
+ {
+  "t": "section",
+  "n": 3,
+  "title": "Birlikte çalışırken",
+  "img": "img/1-10.webp",
+  "ses": "ses/el1_052.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "İlk hafta Selma Hanım Deniz’i okulda izledi.",
+  "ses": "ses/el1_053.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "Ayşe de evde akşamların nasıl geçtiğini, Deniz’in tabletle ne kadar zaman geçirdiğini bir deftere yazdı.",
+  "ses": "ses/el1_054.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-09.webp",
+  "text": "O haftanın sonunda, cuma günü, Ayşe ile Serkan okula birlikte gittiler. Selma Hanım deftere baktı, sorular sordu.",
+  "ses": "ses/el1_055.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-09.webp",
+  "text": "Sonra evde ne yapacaklarını onlara gösterdi. Ayşe anlamadığı yeri yeniden sordu. Okulda da aynısı yapılacaktı.",
+  "ses": "ses/el1_056.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-09.webp",
+  "text": "Önce Selma Hanım yaptı, onlar izledi. Sonra Ayşe denedi. Selma Hanım yanında durdu, şaşırdığı yerde yardım etti.",
+  "ses": "ses/el1_057.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-09.webp",
+  "text": "Eve dönünce ne yapacaklarını Emre’ye de anlattılar.",
+  "ses": "ses/el1_058.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-02.webp",
+  "text": "O akşam başladılar. Deniz yine bağırdı. Ayşe’nin elleri titriyordu ama Selma Hanım’ın gösterdiği gibi yaptı.",
+  "ses": "ses/el1_059.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-02.webp",
+  "text": "“Bıraksak mı?”",
+  "ses": "ses/el1_060.mp3",
+  "sec": 3,
+  "kim": "Serkan"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-02.webp",
+  "text": "“Selma Hanım ilk günlerin zor geçeceğini söylemişti,” dedi Ayşe. “Biraz daha deneyelim.”",
+  "ses": "ses/el1_061.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "Defter her gün Deniz’in çantasında gidip geldi. Selma Hanım okulda olanı yazdı, Ayşe evde olanı.",
+  "ses": "ses/el1_062.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "Haftada bir de telefonda konuştular. Bir keresinde Selma Hanım şöyle dedi:",
+  "ses": "ses/el1_063.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "“Bu hafta okulda biz de zorlandık.”",
+  "ses": "ses/el1_064.mp3",
+  "sec": 3,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "Ayşe rahatladı. Demek zorlanan yalnız kendisi değildi.",
+  "ses": "ses/el1_065.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "Bir akşam Ayşe çok yorgundu, çalışmayı yapamadı. Ertesi gün bunu utanarak söyledi.",
+  "ses": "ses/el1_066.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "“Olur. Kaldığımız yerden devam ederiz.”",
+  "ses": "ses/el1_067.mp3",
+  "sec": 3,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "İki hafta geçti. Deniz hâlâ bağırıyordu. Ayşe’nin umudu azaldı.",
+  "ses": "ses/el1_068.mp3",
+  "sec": 3
+ },
+ {
+  "t": "q",
+  "q": "Ayşe çok yoruldu. Bunu kiminle konuşabilir?",
+  "o": [
+   "Okulun rehber öğretmeniyle.",
+   "Kimseyle, güçlü durmalı.",
+   "Çalışmayı bırakır."
+  ],
+  "fb": [
+   "Yorulan anne babanın da dinlenilmeye hakkı var. Rehber öğretmen bunun için orada.",
+   "Güçlü durmak istemek çok anlaşılır. Rehber öğretmen de böyle zamanlarda yanınızda olmak için var.",
+   "İnsan bazen bırakmak ister. Böyle bir günde rehber öğretmenle konuşmak yükü biraz hafifletebilir."
+  ],
+  "donus": "Bakalım Ayşe kimin kapısını çalacak?",
+  "ses": "ses/el1_069.mp3",
+  "sesFb": [
+   "ses/el1_069a.mp3",
+   "ses/el1_069b.mp3",
+   "ses/el1_069c.mp3"
+  ],
+  "sesDonus": "ses/el1_070.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "Bir sabah okulun rehber öğretmeni Nevin Hanım’ın kapısını çaldı. “Hiçbir şey değişmiyor,” dedi.",
+  "ses": "ses/el1_071.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "Nevin Hanım önce onu dinledi.",
+  "ses": "ses/el1_072.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "“Çok emek veriyorsunuz ve çok yorulmuşsunuz.”",
+  "ses": "ses/el1_073.mp3",
+  "sec": 3,
+  "kim": "Nevin Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "“Bu iki haftada, biraz olsun kolay geçen bir akşam oldu mu?”",
+  "ses": "ses/el1_074.mp3",
+  "sec": 3,
+  "kim": "Nevin Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "Ayşe “Olmadı,” diyecekti. Durdu. “Salı günü,” dedi. “Deniz yine bağırdı ama kısa sürdü.”",
+  "ses": "ses/el1_075.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "“O akşam farklı olan neydi?”",
+  "ses": "ses/el1_076.mp3",
+  "sec": 3,
+  "kim": "Nevin Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "“Serkan erken gelmişti,” dedi Ayşe. “Yemeğe o baktı. Ben de acele etmedim, Selma Hanım’ın gösterdiği gibi yaptım.”",
+  "ses": "ses/el1_077.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "“Demek ki bunu yapabiliyorsunuz. Bir kez yapmışsınız bile.”",
+  "ses": "ses/el1_078.mp3",
+  "sec": 3,
+  "kim": "Nevin Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "Ayşe bunu hiç böyle düşünmemişti.",
+  "ses": "ses/el1_079.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "“Akşamlarınıza sıfırla on arasında bir puan verseniz, bugün kaç?”",
+  "ses": "ses/el1_080.mp3",
+  "sec": 3,
+  "kim": "Nevin Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "“Üç,” dedi Ayşe.",
+  "ses": "ses/el1_081.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "“Dört olması için ne gerekir?”",
+  "ses": "ses/el1_082.mp3",
+  "sec": 3,
+  "kim": "Nevin Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-11.webp",
+  "text": "Ayşe düşündü. “Akşamları yalnız olmamam gerekir.”",
+  "ses": "ses/el1_083.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-12.webp",
+  "text": "O gece Serkan’la konuştu. Serkan işini ayarladı. Haftada üç akşam erken gelmeye başladı. O akşamlar yemek onun işiydi.",
+  "ses": "ses/el1_084.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-13.webp",
+  "text": "Çalışmayı sürdürdüler. İki hafta sonra Selma Hanım’la yeniden buluştular ve defteri birlikte açtılar.",
+  "ses": "ses/el1_085.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-13.webp",
+  "text": "İlk sayfada “Tabletle geçen zaman: iki saat” yazıyordu. Son sayfada “Tabletle geçen zaman: bir saat”.",
+  "ses": "ses/el1_086.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-13.webp",
+  "text": "Ayşe iki sayfaya uzun uzun baktı. Her akşam o kadar yorulmuştu ki değişimi görememişti.",
+  "ses": "ses/el1_087.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-13.webp",
+  "text": "Selma Hanım çalışmada küçük bir değişiklik yaptı. Okulda ve evde yine birlikte devam ettiler. Ayşe ara sıra Nevin Hanım’a da uğradı.",
+  "ses": "ses/el1_088.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-13.webp",
+  "text": "Bir gün Serkan okula tek başına gitti. Selma Hanım’ın Deniz’le nasıl çalıştığını bir kez daha izledi. O akşam evde aynısını kendisi yaptı.",
+  "ses": "ses/el1_089.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-12.webp",
+  "text": "Haftalar geçti. Bağırmalar birkaç dakikaya indi. Deniz artık tableti fırlatmıyordu.",
+  "ses": "ses/el1_090.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-12.webp",
+  "text": "Tablet evden gitmemişti. Deniz onu kullanmayı öğreniyordu.",
+  "ses": "ses/el1_091.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-12.webp",
+  "text": "Bir akşam Deniz yine tabletle oynuyordu. Yemek vakti geldi, tablet kapandı.",
+  "ses": "ses/el1_092.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-14.webp",
+  "text": "Deniz biraz söylendi, sonra masaya geldi. Dördü birlikte oturdu. Yemek sıcaktı.",
+  "ses": "ses/el1_093.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-14.webp",
+  "text": "Serkan gülümsedi.",
+  "ses": "ses/el1_094.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-14.webp",
+  "text": "“Bu akşam kaç puan?”",
+  "ses": "ses/el1_095.mp3",
+  "sec": 3,
+  "kim": "Serkan"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-14.webp",
+  "text": "“Yedi,” dedi Ayşe. “Belki sekiz.”",
+  "ses": "ses/el1_096.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "O gece Ayşe deftere şunu yazdı: “Bu akşam yemeğimiz sıcaktı.”",
+  "ses": "ses/el1_097.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "Ertesi gün defter geri geldi. Selma Hanım altına bir cümle eklemişti:",
+  "ses": "ses/el1_098.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "“Bunu birlikte başardık.”",
+  "ses": "ses/el1_099.mp3",
+  "sec": 3,
+  "kim": "Selma Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/1-10.webp",
+  "text": "Zor akşamlar arada yine oluyordu. Ama Ayşe artık ne yapacağını ve kime soracağını biliyordu.",
+  "ses": "ses/el1_100.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/1-15.webp",
+  "text": "O hafta sonu, aylar sonra ilk kez kız kardeşini yemeğe çağırdı.",
+  "ses": "ses/el1_101.mp3",
+  "sec": 3
+ },
+ {
+  "t": "close",
+  "img": "img/1-15.webp",
+  "lines": [
+   "Ayşe bu yolu tek başına yürümedi. Siz de yalnız değilsiniz.",
+   "Çocuğunuzun bir davranışı sizi zorluyorsa ya da evde onunla çalışmak istiyorsanız, özel eğitim öğretmeniyle konuşun.",
+   "Siz yorulduysanız, içiniz daraldıysa, rehberlik servisinin kapısını çalın.",
+   "Kime soracağınızı bilemezseniz hangimize ulaşırsanız ulaşın. Gerisini birlikte buluruz."
+  ],
+  "ses": [
+   "ses/el1_102.mp3",
+   "ses/el1_103.mp3",
+   "ses/el1_104.mp3",
+   "ses/el1_105.mp3"
+  ],
+  "sec": 3
+ }
+]

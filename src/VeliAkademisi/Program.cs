@@ -39,7 +39,7 @@ Hikayeler.KapalilariAyarla(builder.Configuration["Uygulama:KapaliHikayeler"]);  
 
 builder.Services.AddScoped<OkulKapsami>();                     // isteğin görebileceği okul (bkz. VeriTabani)
 builder.Services.AddDbContext<VeriTabani>(o => o.UseSqlite($"Data Source={dbYolu}"));
-builder.Services.AddSingleton(new HikayeVerisi(icerikYolu));   // 8 hikâyenin steps.json bilgileri
+builder.Services.AddSingleton(new HikayeVerisi(icerikYolu));   // hikâyelerin steps.json bilgileri
 builder.Services.AddSingleton(new HizSiniri(120));             // kayıt uçları: dakikada 120 istek/kod
 builder.Services.AddSingleton<GirisKilidi>();                  // yönetici girişi: aynı adla 5 hatada 15 dk kilit
 builder.Services.AddSingleton(new VeriYolu(dbYolu));           // yedek indirme için

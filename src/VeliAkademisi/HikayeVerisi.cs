@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace VeliAkademisi;
 
 // Bir hikâyedeki çoktan seçmeli soru.
-public record Soru(int Adim, int No, string Metin, IReadOnlyList<string> Siklar, int? IdealSik);
+public record Soru(int Adim, int No, string Metin, IReadOnlyList<string> Siklar);
 
 // Hikâyenin sonunda velinin görüp indirebileceği bir görsel (icerik/{kod}/materyal/{Dosya}).
 public record MateryalGorseli(string Dosya, string Baslik);
@@ -20,8 +20,8 @@ public record Materyaller(IReadOnlyList<MateryalGorseli> Gorseller, DisBaglanti?
 // Bir hikâyenin sunucunun bilmesi gereken bilgileri.
 public record HikayeBilgisi(string Kod, int Toplam, IReadOnlyDictionary<int, Soru> Sorular, Materyaller Materyaller);
 
-// Site açılırken 8 hikâyenin steps.json dosyalarını okur ve bellekte tutar.
-// Toplam adım sayısı, sorular ve ideal şıklar buradan bilinir; tarayıcının söylediğine güvenilmez.
+// Site açılırken hikâyelerin steps.json dosyalarını okur ve bellekte tutar.
+// Toplam adım sayısı ve sorular buradan bilinir; tarayıcının söylediğine güvenilmez.
 public class HikayeVerisi
 {
     readonly Dictionary<string, HikayeBilgisi> _bilgiler = new();
@@ -40,9 +40,7 @@ public class HikayeVerisi
                 if (s.GetProperty("t").GetString() != "q") continue;   // yalnızca çoktan seçmeli sorular
                 no++;
                 var siklar = s.GetProperty("o").EnumerateArray().Select(x => x.GetString() ?? "").ToList();
-                // İdeal şık "ov.i" alanındadır; "all: true" sorularda yoktur (bütün şıklar eşit).
-                int? ideal = s.TryGetProperty("ov", out var ov) ? ov.GetProperty("i").GetInt32() : null;
-                sorular[adim] = new Soru(adim, no, s.GetProperty("q").GetString() ?? "", siklar, ideal);
+                sorular[adim] = new Soru(adim, no, s.GetProperty("q").GetString() ?? "", siklar);
             }
             _bilgiler[kod] = new HikayeBilgisi(kod, adimlar.Count, sorular, MateryalleriOku(icerikYolu, kod));
         }
@@ -52,7 +50,7 @@ public class HikayeVerisi
 
     // icerik/{kod}/materyaller.json (isteğe bağlı). Biçim:
     //   { "gorseller": [ { "dosya": "kart1.webp", "baslik": "Önce-sonra kartı" } ],
-    //     "pdf":       { "dosya": "m1-kartlar.pdf", "yazi": "Kartları yazdırmak için PDF olarak indir" },
+    //     "pdf":       { "dosya": "el7-kartlar.pdf", "yazi": "Kartları yazdırmak için PDF olarak indir" },
     //     "baglanti":  { "adres": "https://...", "yazi": "Tohum Otizm Vakfı: ..." },
     //     "uyari":     "Hikâyenin sonunda ayrı bir kutuda gösterilen kısa güvenlik uyarısı" }   (her biri isteğe bağlı)
     // Dosya yoksa ya da boşsa materyal gösterilmez. Hatalıysa site açılmaz ve hatanın nerede olduğu yazılır

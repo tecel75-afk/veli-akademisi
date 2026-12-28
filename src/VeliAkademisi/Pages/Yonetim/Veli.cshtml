@@ -5,7 +5,7 @@
     ViewData["Baslik"] = Model.Veli.Ad;
 }
 <div class="ust">
-  <span class="marka">Veli Akademisi · Yönetim</span>
+  <span class="marka">El Ele · Yönetim</span>
   <a class="sag" href="/yonetim">← Takip tablosu</a>
 </div>
 
@@ -44,7 +44,7 @@
     {
       <div class="tablo-kap" style="margin-top:10px">
         <table class="tablo">
-          <thead><tr><th>No</th><th>Soru</th><th>İlk seçim</th><th>Son seçim</th><th>İdeal mi?</th></tr></thead>
+          <thead><tr><th>No</th><th>Soru</th><th>İlk seçim</th><th>Son seçim</th></tr></thead>
           <tbody>
             @foreach (var s in b.Sorular)
             {
@@ -60,7 +60,6 @@
                   <td><b>@Takip.Harf(s.Ilk.Secim)</b> · @s.Soru.Siklar[s.Ilk.Secim]<br><span class="not">@Takip.Zaman(s.Ilk.Zaman)</span></td>
                   <td><b>@Takip.Harf(s.Son!.Secim)</b> · @s.Soru.Siklar[s.Son.Secim]<br><span class="not">@Takip.Zaman(s.Son.Zaman)</span></td>
                 }
-                <td>@(s.IdealMi switch { true => "Evet", false => "Hayır", _ => "—" })</td>
               </tr>
             }
           </tbody>

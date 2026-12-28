@@ -18,14 +18,11 @@ public static partial class VeliSayfalari
 
     static readonly FileExtensionContentTypeProvider Turler = new();
 
-    // Hikâye sayfasının sonuna eklenen satırlar: kayıt kancası ve Modüller düğmesi (wwwroot klasöründen).
+    // Hikâye sayfasının sonuna eklenen satırlar: kayıt kancası ve Hikâyeler düğmesi (wwwroot klasöründen).
     const string KancaEtiketi = "\n<script src=\"/kanca.js\"></script>\n<script src=\"/moduller.js\"></script>\n";
 
-    // Yazı tipleri (4a): onaylı sayfadaki iki Google satırı, sitenin kendi yazı tipi dosyasıyla değiştirilir.
-    // Aynı yazı tipleri (Baloo 2, Nunito) kullanılır; görünüm değişmez, veliden Google'a istek gitmez (KVKK).
-    // 8 sayfada da bu iki satır birebir aynıdır (26-27 Ekim incelemesi).
-    const string GoogleOnBaglanti = "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n";
-    const string GoogleYaziTipi = "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;700;800&display=swap\">";
+    // Yazı tipleri sitenin kendi sunucusundan verilir; veliden Google'a istek gitmez (KVKK).
+    // Hikâye sayfalarında bu satır zaten vardır; Başlarken ekranına buradan eklenir.
     const string KendiYaziTipi = "<link rel=\"stylesheet\" href=\"/yazitipleri/yazitipleri.css\">";
 
     // Telefon ekranı (27 Ekim kararı, tanım 7.8): onaylı sayfalarda bu satır yok; olmayınca telefon sayfayı
@@ -49,7 +46,7 @@ public static partial class VeliSayfalari
     {
         int b = sayfa.IndexOf(Baslik, StringComparison.Ordinal);
         if (b >= 0) sayfa = sayfa.Insert(b + Baslik.Length, EkranSatiri + AnaEkranSatirlari(kod, uygulamaAdi));
-        return sayfa.Replace(GoogleOnBaglanti, "").Replace(GoogleYaziTipi, KendiYaziTipi) + KancaEtiketi;
+        return sayfa + KancaEtiketi;
     }
 
     // Velinin kendi uygulama tanımı: /v/{kod}/manifest.webmanifest
@@ -75,7 +72,7 @@ public static partial class VeliSayfalari
     public static void Ekle(WebApplication app, string icerikYolu, string sesYolu)
     {
         var v = app.MapGroup("/v/{kod}");
-        var uygulamaAdi = app.Configuration["Uygulama:Ad"] is { Length: > 0 } a ? a : "Veli Akademisi";
+        var uygulamaAdi = app.Configuration["Uygulama:Ad"] is { Length: > 0 } a ? a : "El Ele";
 
         // Velinin kendi uygulama tanımı (ana ekrana ekleme).
         v.MapGet("/manifest.webmanifest", async (string kod, VeriTabani db) =>
@@ -184,7 +181,7 @@ public static partial class VeliSayfalari
     static IResult Gecersiz() => Results.Content($$"""
         <!doctype html><html lang="tr"><head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noindex"><title>Veli Akademisi</title>
+        <meta name="robots" content="noindex"><title>El Ele</title>
         <style>body{font-family:system-ui,sans-serif;margin:0;padding:32px 16px;background:#F6F8F7;color:#1F2D2B}
         p{max-width:480px;margin:0 auto;font-size:20px;line-height:1.5}</style></head>
         <body><p>{{GecersizMesaj}}</p></body></html>

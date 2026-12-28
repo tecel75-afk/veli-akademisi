@@ -1,4 +1,4 @@
-// Veli Akademisi · kayıt kancası
+// El Ele · kayıt kancası
 //
 // Site bu dosyayı hikâye sayfasının en sonuna ekler. Sayfanın kendi kodu (index.html) değiştirilmez;
 // bu dosya yalnızca sayfadaki iki işlevi "sarar": aynı işi yaparlar, ardından sunucuya kısa bir kayıt gönderilir.
@@ -24,7 +24,7 @@
       }).catch(function () {});
     } catch (e) { return Promise.resolve(); }
   }
-  var sonIlerleme = Promise.resolve();   // son gönderilen ilerleme kaydı (Sonraki modüle geçmeden beklenir)
+  var sonIlerleme = Promise.resolve();   // son gönderilen ilerleme kaydı (Sonraki hikâyeye geçmeden beklenir)
 
   // Tek dokunuşla devam (2b): sayfa açılınca sunucuya bu hikâyede nerede kalındığı sorulur.
   // Yarım kalmışsa başlat düğmesinin yazısı değişir ve dokununca doğrudan kaldığı adım açılır.
@@ -62,7 +62,7 @@
   // Adım değişince: önce sayfanın kendi render'ı, sonra kayıt. Kapanış ekranındaysa hikâye sonu eklenir (4c).
   var asilRender = render;
   render = function () {
-    // Önceki kapanıştan kalan "Sonraki modüle geç" düğmesi (alt çubukta) kaldırılır.
+    // Önceki kapanıştan kalan "Sonraki hikâye" düğmesi (alt çubukta) kaldırılır.
     var eskiSonraki = document.getElementById('va-sonraki');
     if (eskiSonraki) eskiSonraki.remove();
     // "atla" işaretli adım gösterilmez ve okunmaz; sıradakine geçilir. Adım numaraları değişmediği için
@@ -73,7 +73,7 @@
     try { if (STEPS[i] && STEPS[i].t === 'close') durumSozu.then(hikayeSonu); } catch (e) {}
   };
 
-  // --- Hikâye sonu (4c): kapanış yazısının altında Materyaller kartı ve "Sonraki modüle geç" düğmesi ---
+  // --- Hikâye sonu (4c): kapanış yazısının altında Materyaller kartı ve "Sonraki hikâye" düğmesi ---
   var stil = document.createElement('style');
   stil.textContent =
     '.va-son{display:flex;flex-direction:column;gap:12px}' +
@@ -146,10 +146,10 @@
       son.appendChild(kart);
     }
 
-    // "Sonraki modüle geç", alttaki sabit çubukta "Baştan izle"nin solunda durur.
+    // "Sonraki hikâye", alttaki sabit çubukta "Baştan izle"nin solunda durur.
     // (Sayfanın içine konduğunda, kaydırırken bu çubuğun altında kalıyor ve dokunuş "Baştan izle"ye gidiyordu.)
     if (d.sonraki) {
-      var sonraki = oge('button', 'btn', 'Sonraki modüle geç');
+      var sonraki = oge('button', 'btn', 'Sonraki hikâye');
       sonraki.id = 'va-sonraki';
       sonraki.onclick = function () {
         sonraki.disabled = true;

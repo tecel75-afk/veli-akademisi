@@ -41,11 +41,7 @@ public static class Takip
         i is null ? "Başlanmadı" : i.Tamamlandi ? "Tamamlandı" : $"%{Yuzde(i, toplam)}";
 
     // Bir sorudaki ilk ve son seçim (aynı soruda birden çok seçim olabilir: şık değiştirme, tekrar izleme).
-    public record SoruCevabi(Soru Soru, Cevap? Ilk, Cevap? Son)
-    {
-        // Son seçim ideal şık mı? İdeal şıkkı olmayan (bütün şıkları eşit) sorularda ya da cevapsızsa null.
-        public bool? IdealMi => Son is null || Soru.IdealSik is null ? null : Son.Secim == Soru.IdealSik;
-    }
+    public record SoruCevabi(Soru Soru, Cevap? Ilk, Cevap? Son);
 
     // Bir velinin bir hikâyedeki bütün soruları ve cevapları, soru sırasıyla.
     public static List<SoruCevabi> Cevaplar(HikayeBilgisi bilgi, IEnumerable<Cevap> veliCevaplari)

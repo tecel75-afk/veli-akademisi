@@ -6,8 +6,8 @@ namespace VeliAkademisi;
 // Bir hikâyenin veli açısından durumu.
 public enum HikayeDurumu { Kilitli, Baslanmadi, DevamEdiyor, Tamamlandi }
 
-// Bir velinin 8 hikâyedeki durumunu hesaplar. Kurallar (tanım belgesi, bölüm 6):
-//  - Sıralı açılma: m1 her zaman açıktır; diğerleri, sıradaki bir önceki hikâye tamamlanınca açılır.
+// Bir velinin bütün hikâyelerdeki durumunu hesaplar. Kurallar (tanım belgesi, bölüm 6):
+//  - Sıralı açılma: ilk hikâye her zaman açıktır; diğerleri, sıradaki bir önceki hikâye tamamlanınca açılır.
 //  - Bağlantı açılınca gidilecek hikâye: tamamlanmamış en ileri açık hikâye;
 //    hepsi tamamlanmışsa en son bakılan hikâye.
 //  - Kapatılmış hikâye (Hikayeler.KapaliMi) herkese kilitlidir ve sırada atlanır.

@@ -8,7 +8,7 @@ namespace VeliAkademisi.Pages.Yonetim;
 
 // Okul yöneticisinin ana sayfası: /yonetim (yalnızca okul yöneticisi; bkz. Oturum.RolKapisi)
 // Bütün veli sorguları okul süzgecinden geçer: yalnızca kendi okulunun velileri görünür (bkz. VeriTabani).
-// Takip tablosu: satır = veli, sütun = 8 hikâye. Sınıfa göre süzme (?sinif=), ada göre arama (?ara=).
+// Takip tablosu: satır = veli, sütun = hikâyeler. Sınıfa göre süzme (?sinif=), ada göre arama (?ara=).
 public class IndexModel : PageModel
 {
     readonly VeriTabani _db;
@@ -29,7 +29,7 @@ public class IndexModel : PageModel
         var parca = Takip.DosyaAdiParcasi(okul);
         return File(await ExcelRaporu.Olustur(_db, _hv),
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            $"veli-akademisi-{(parca.Length > 0 ? parca + "-" : "")}{Damga()}.xlsx");
+            $"el-ele-{(parca.Length > 0 ? parca + "-" : "")}{Damga()}.xlsx");
     }
 
     [BindProperty(SupportsGet = true)] public string? Sinif { get; set; }

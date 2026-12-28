@@ -1,0 +1,658 @@
+[
+ {
+  "t": "section",
+  "n": 1,
+  "title": "Şu an",
+  "img": "img/4-01.webp",
+  "ses": "ses/el4_001.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-01.webp",
+  "text": "Ali on beş yaşındaydı. Orta-ağır düzeyde zihinsel yetersizliği vardı. Yakındaki bir okulun özel eğitim sınıfına gidiyordu.",
+  "ses": "ses/el4_002.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-01.webp",
+  "text": "Sabahları Ali’yi annesi Fatma hazırlıyordu. Yüzünü yıkıyor, üstünü giydiriyor, çorabını, ayakkabısını o giydiriyordu.",
+  "ses": "ses/el4_003.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-01.webp",
+  "text": "Bir yandan da küçük kızı Zehra’yı okula yetiştiriyordu.",
+  "ses": "ses/el4_004.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-02.webp",
+  "text": "Fatma, “Hadi oğlum, sen giy,” deyince Ali yere oturuyordu.",
+  "ses": "ses/el4_005.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-02.webp",
+  "text": "Servis kapıda korna çalıyordu. Fatma da eğilip çorabı kendisi giydiriyordu.",
+  "ses": "ses/el4_006.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-02.webp",
+  "text": "Ali artık annesinden uzundu. Fatma’nın beli ağrıyordu.",
+  "ses": "ses/el4_007.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-03.webp",
+  "text": "Bir sabah Fatma ateşle uyandı, yataktan kalkamadı. Eşi Kemal, Ali’yi hazırlamaya çalıştı.",
+  "ses": "ses/el4_008.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-03.webp",
+  "text": "Ali onu itti, çorabıyla annesinin yatağının başına geldi.",
+  "ses": "ses/el4_009.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-03.webp",
+  "text": "Servis o gün gitti, Ali okula gidemedi. Kemal işe geç kaldı.",
+  "ses": "ses/el4_010.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/4-04.webp",
+  "text": "Gece Fatma’nın gözüne uyku girmedi. “Ben olmadığımda ne olacak?” diye düşünüyordu.",
+  "ses": "ses/el4_011.mp3",
+  "sec": 1
+ },
+ {
+  "t": "section",
+  "n": 2,
+  "title": "İlerleyen günlerde",
+  "img": "img/4-05.webp",
+  "ses": "ses/el4_012.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "Bir akşamüstü telefon çaldı. Arayan, Ali’nin özel eğitim öğretmeni Orhan Bey’di.",
+  "ses": "ses/el4_013.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "“Perşembe günü Ali’nin Bireyselleştirilmiş Eğitim Programı toplantısı var. Kemal Bey’le sizi de bekliyoruz.”",
+  "ses": "ses/el4_014.mp3",
+  "sec": 2,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "Fatma duraksadı. “Ben ne anlarım hocam?” dedi. “Siz en iyisini bilirsiniz.”",
+  "ses": "ses/el4_015.mp3",
+  "sec": 2
+ },
+ {
+  "t": "q",
+  "q": "Fatma toplantıda söyleyecek bir şeyi olmadığını düşünüyor. Sizce ne anlatabilir?",
+  "o": [
+   "Bir şey anlatmasına gerek yok, özel eğitim öğretmeni bilir.",
+   "Kemal gitsin, o anlatsın.",
+   "Evdeki Ali’yi ve kendisini zorlayan sabahları."
+  ],
+  "fb": [
+   "Özel eğitim öğretmenine güvenmek güzel. Evdeki Ali’yi de ona en iyi Fatma anlatabilir.",
+   "Kemal’in anlatacakları da değerli. İkisi birlikte gidince evdeki Ali daha iyi anlaşılır.",
+   "Evdeki Ali’yi en iyi Fatma tanıyor. Anlattıkları plana yol gösterir."
+  ],
+  "donus": "Haydi devam edelim. Bakalım Fatma o masada neler anlatacak?",
+  "ses": "ses/el4_016.mp3",
+  "sesFb": [
+   "ses/el4_016a.mp3",
+   "ses/el4_016b.mp3",
+   "ses/el4_016c.mp3"
+  ],
+  "sesDonus": "ses/el4_017.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "“Ali’nin bu yıl ne öğreneceğine orada birlikte karar vereceğiz. Ben Ali’yi okulda görüyorum.”",
+  "ses": "ses/el4_018.mp3",
+  "sec": 2,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "“Evdeki Ali’yi en iyi siz tanıyorsunuz. Siz olmadan plan eksik kalır.”",
+  "ses": "ses/el4_019.mp3",
+  "sec": 2,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "Fatma telefonu kapatınca Kemal’e döndü. “Perşembe okula gidiyoruz,” dedi.",
+  "ses": "ses/el4_020.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "Masada müdür yardımcısı Nurhan Hanım, okulun rehber öğretmeni Erdem Bey ve Ali’nin özel eğitim öğretmeni Orhan Bey vardı.",
+  "ses": "ses/el4_021.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "Orhan Bey derslerden söz etti. Sonra Fatma’ya döndü.",
+  "ses": "ses/el4_022.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Evde sizi en çok ne zorluyor?”",
+  "ses": "ses/el4_023.mp3",
+  "sec": 2,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Sabahlar,” dedi Fatma. Çorabı, servisi, belini, hasta olduğu günü anlattı. Sesi sonunda kısıldı.",
+  "ses": "ses/el4_024.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Hepsini ben yapıyorum. Ben olmasam kim yapacak?”",
+  "ses": "ses/el4_025.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "Orhan Bey başını salladı.",
+  "ses": "ses/el4_026.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Ali beden dersinden sonra ayakkabısını bana da uzatıyor. Peki evde kendi yaptığı bir şey var mı?”",
+  "ses": "ses/el4_027.mp3",
+  "sec": 2,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Yok,” dedi Fatma hemen. Sonra durdu.",
+  "ses": "ses/el4_028.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-07.webp",
+  "text": "“Aslında akşamları ekmeği sofraya o getirir. Kimse söylemeden.”",
+  "ses": "ses/el4_029.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-07.webp",
+  "text": "Kemal de katıldı.",
+  "ses": "ses/el4_030.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-07.webp",
+  "text": "“Televizyonun kumandasını nereye saklasam bulur.”",
+  "ses": "ses/el4_031.mp3",
+  "sec": 2,
+  "kim": "Kemal"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "Masadakiler güldü. Orhan Bey bunları tek tek yazdı.",
+  "ses": "ses/el4_032.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Demek ki yerini biliyor, sırasını biliyor, bir işi baştan sona götürebiliyor. Buradan başlayabiliriz.”",
+  "ses": "ses/el4_033.mp3",
+  "sec": 2,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "Fatma şaşırdı. Oğlunun yapamadıklarını saymaya o kadar alışmıştı ki yaptıklarını unutmuştu.",
+  "ses": "ses/el4_034.mp3",
+  "sec": 2
+ },
+ {
+  "t": "think",
+  "q": "Çocuğunuzun kimse söylemeden yaptığı bir şey var mı? Küçücük de olsa.",
+  "donus": "Bunu aklınızda tutun, özel eğitim öğretmenine de anlatın. Bakalım Orhan Bey, Fatma’ya ne diyecek?",
+  "ses": "ses/el4_035.mp3",
+  "sesDonus": "ses/el4_036.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Her şeyi kendisi mi yapacak artık?” diye sordu Fatma.",
+  "ses": "ses/el4_037.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Hayır. Bazı işlerde hep desteğe ihtiyacı olabilir. Ama evde herkesin bir payı var, Ali de kendi payını yapsın.”",
+  "ses": "ses/el4_038.mp3",
+  "sec": 2,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "“Bu onu da büyütür, sizi de rahatlatır.”",
+  "ses": "ses/el4_039.mp3",
+  "sec": 2,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-06.webp",
+  "text": "Sabah hazırlığı o gün çalışılacak konu olarak Ali’nin planına yazıldı.",
+  "ses": "ses/el4_040.mp3",
+  "sec": 2
+ },
+ {
+  "t": "section",
+  "n": 3,
+  "title": "Birlikte çalışırken",
+  "img": "img/4-08.webp",
+  "ses": "ses/el4_041.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-08.webp",
+  "text": "Orhan Bey okulda Ali’yle çalışmaya başladı. Fatma ile Kemal’i de sınıfa çağırdı. Önce kendisi gösterdi, sonra onlar denedi.",
+  "ses": "ses/el4_042.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-08.webp",
+  "text": "Fatma’nın eli sürekli çoraba gidiyordu. Orhan Bey gülümsedi.",
+  "ses": "ses/el4_043.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-08.webp",
+  "text": "“Biraz bekleyelim.”",
+  "ses": "ses/el4_044.mp3",
+  "sec": 3,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-08.webp",
+  "text": "“En zoru da bu,” dedi Fatma. Beklemek, giydirmekten daha zordu.",
+  "ses": "ses/el4_045.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-02.webp",
+  "text": "Evde küçük bir işle başladılar. Sabahlar yine telaşlıydı. İlk hafta Ali iki kez yere oturdu.",
+  "ses": "ses/el4_046.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-01.webp",
+  "text": "Fatma dayanamadı, çorabı giydirdi.",
+  "ses": "ses/el4_047.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "Sonra Orhan Bey’i aradı. “Bugün yine ben yaptım,” dedi.",
+  "ses": "ses/el4_048.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "“Olur. Sabahınız çok sıkışık. Bu işe biraz zaman bulabilir miyiz?”",
+  "ses": "ses/el4_049.mp3",
+  "sec": 3,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-05.webp",
+  "text": "Fatma düşündü. Sabahları hem kahvaltı hazırlıyor, hem çanta topluyor, hem Zehra’yı okula götürüyordu.",
+  "ses": "ses/el4_050.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-09.webp",
+  "text": "O gün merdivende karşı komşusu Şükran Teyze’yle karşılaştı.",
+  "ses": "ses/el4_051.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-09.webp",
+  "text": "“Yüzün solmuş.”",
+  "ses": "ses/el4_052.mp3",
+  "sec": 3,
+  "kim": "Şükran Teyze"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-09.webp",
+  "text": "Fatma eskiden “İyiyim,” derdi. Bu kez anlattı.",
+  "ses": "ses/el4_053.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-09.webp",
+  "text": "“Zehra’yı ben götürürüm. Zaten sabah yürüyüşüne çıkıyorum.”",
+  "ses": "ses/el4_054.mp3",
+  "sec": 3,
+  "kim": "Şükran Teyze"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-09.webp",
+  "text": "Fatma itiraz edecek oldu. Şükran Teyze elini salladı.",
+  "ses": "ses/el4_055.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-09.webp",
+  "text": "“Benim çocuklar küçükken bana da annen yardım etmişti. Hem birbirimize yardım etmeyeceksek ne güne komşuluk yapıyoruz?”",
+  "ses": "ses/el4_056.mp3",
+  "sec": 3,
+  "kim": "Şükran Teyze"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-11.webp",
+  "text": "Kemal de çantayı akşamdan hazırlamaya başladı.",
+  "ses": "ses/el4_057.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-10.webp",
+  "text": "Sabahlar biraz genişledi.",
+  "ses": "ses/el4_058.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-04.webp",
+  "text": "Ama Fatma’nın gece gelen sorusu gitmemişti.",
+  "ses": "ses/el4_059.mp3",
+  "sec": 3
+ },
+ {
+  "t": "q",
+  "q": "Sabahlar biraz genişledi ama Fatma geceleri hâlâ kaygılı. Bunu kiminle konuşabilir?",
+  "o": [
+   "Kimseyle, her anne kaygılanır.",
+   "Okulun rehber öğretmeniyle.",
+   "Kemal’e de söylemez, onu üzmek istemez."
+  ],
+  "fb": [
+   "Her anne baba kaygılanır. Kaygı uykuyu kaçırıyorsa rehber öğretmen dinlemek için orada.",
+   "Gelecek kaygısı da konuşulunca hafifler.",
+   "Eşini üzmek istememesi sevgisinden. Rehber öğretmenle konuşmak, bunu Kemal’e nasıl anlatacağını bulmasına da yardım edebilir."
+  ],
+  "donus": "Bakalım Fatma o gece sorusuna nasıl bir cevap bulacak?",
+  "ses": "ses/el4_060.mp3",
+  "sesFb": [
+   "ses/el4_060a.mp3",
+   "ses/el4_060b.mp3",
+   "ses/el4_060c.mp3"
+  ],
+  "sesDonus": "ses/el4_061.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "Bir gün rehber öğretmen Erdem Bey’e uğradı.",
+  "ses": "ses/el4_062.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“Geceleri aklıma hep aynı şey geliyor,” dedi. “Ben olmazsam Ali hiçbir şey yapamaz.”",
+  "ses": "ses/el4_063.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“Bu düşünce gelince ne oluyor?”",
+  "ses": "ses/el4_064.mp3",
+  "sec": 3,
+  "kim": "Erdem Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“İçim daralıyor, uyuyamıyorum,” dedi Fatma. “Sabah da hemen çoraba uzanıyorum.”",
+  "ses": "ses/el4_065.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“Siz uzanınca Ali yapmıyor. O yapmayınca düşünce size daha da doğru geliyor.”",
+  "ses": "ses/el4_066.mp3",
+  "sec": 3,
+  "kim": "Erdem Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "Fatma başını kaldırdı. Sabahlar gözünün önüne geldi.",
+  "ses": "ses/el4_067.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“Gelin şu cümleye birlikte bakalım. Gerçekten hiçbir şey mi yapamıyor?”",
+  "ses": "ses/el4_068.mp3",
+  "sec": 3,
+  "kim": "Erdem Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“Ekmeği getiriyor,” dedi Fatma. “Geçen hafta çorabın tekini de giydi.”",
+  "ses": "ses/el4_069.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“O zaman cümleyi yeniden kursak nasıl olur?”",
+  "ses": "ses/el4_070.mp3",
+  "sec": 3,
+  "kim": "Erdem Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "Fatma düşündü. “Ali bazı şeyleri yapıyor,” dedi ağır ağır. “Bazılarında desteğe ihtiyacı var. Destek olan da yalnız ben değilim.”",
+  "ses": "ses/el4_071.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“Ben olmasam Ali hiçbir şey yapamaz” düşüncesi aklına gelince artık kendine verecek bir cevabı vardı:",
+  "ses": "ses/el4_072.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-12.webp",
+  "text": "“Ali bazı şeyleri yapıyor, destek olursak daha çok şey yapabilir.”",
+  "ses": "ses/el4_073.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-13.webp",
+  "text": "Orhan Bey’le her ay kısa bir görüşme yaptılar. Neyin yürüdüğüne, neyin yürümediğine baktılar.",
+  "ses": "ses/el4_074.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-13.webp",
+  "text": "Bir keresinde Orhan Bey şöyle dedi:",
+  "ses": "ses/el4_075.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-13.webp",
+  "text": "“Bu iş ona ağır geldi, biraz küçültelim.”",
+  "ses": "ses/el4_076.mp3",
+  "sec": 3,
+  "kim": "Orhan Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-13.webp",
+  "text": "Birlikte değiştirdiler. Bir hafta iyi gitti. Tatil dönüşü her şey yine karıştı. Sonra yeniden toparlandı.",
+  "ses": "ses/el4_077.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-14.webp",
+  "text": "Aylar sonra soğuk bir sabahtı. Fatma çayını koydu, sandalyeye oturdu. Kemal çantayı kapının yanına bıraktı.",
+  "ses": "ses/el4_078.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-14.webp",
+  "text": "Fatma çayından bir yudum daha aldı. Sonra birden elindeki bardağa baktı.",
+  "ses": "ses/el4_079.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-14.webp",
+  "text": "“Kemal,” dedi. “Ben oturuyorum.”",
+  "ses": "ses/el4_080.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-14.webp",
+  "text": "“E, otur.”",
+  "ses": "ses/el4_081.mp3",
+  "sec": 3,
+  "kim": "Kemal"
+ },
+ {
+  "t": "frame",
+  "img": "img/4-14.webp",
+  "text": "“Hayır, anlamadın,” dedi Fatma. “Sabah sabah oturmuş çay içiyorum.”",
+  "ses": "ses/el4_082.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-15.webp",
+  "text": "İçeriden Ali çıktı. Çorabının biri tersti, ama ikisi de ayağındaydı. Annesine baktı, ayağını gösterdi.",
+  "ses": "ses/el4_083.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-15.webp",
+  "text": "Fatma güldü. Çorabı düzeltmek için eğilmedi. “Aferin oğluma,” dedi.",
+  "ses": "ses/el4_084.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-15.webp",
+  "text": "Ayakkabıyı hâlâ birlikte giyiyorlardı. Bazı sabahlar Ali yine yere oturuyordu.",
+  "ses": "ses/el4_085.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/4-15.webp",
+  "text": "Fatma’nın gelecek kaygısı da bütünüyle bitmemişti. Ama artık bu yükü taşıyan yalnız o değildi, Ali de kendi payını alıyordu.",
+  "ses": "ses/el4_086.mp3",
+  "sec": 3
+ },
+ {
+  "t": "close",
+  "img": "img/4-15.webp",
+  "lines": [
+   "Fatma artık sabah çayını oturarak içiyor. Çünkü yükü tek başına taşımıyor. Siz de yalnız değilsiniz.",
+   "Çocuğunuzun günlük işlerde kendi payını alması için özel eğitim öğretmeniyle konuşun.",
+   "Bireyselleştirilmiş Eğitim Programı toplantısına katılın, evde sizi zorlayan şeyleri orada anlatın.",
+   "Gelecek kaygısı uykunuzu kaçırıyorsa rehberlik servisinin kapısını çalın.",
+   "Kime soracağınızı bilemezseniz hangimize ulaşırsanız ulaşın. Gerisini birlikte buluruz."
+  ],
+  "ses": [
+   "ses/el4_087.mp3",
+   "ses/el4_088.mp3",
+   "ses/el4_089.mp3",
+   "ses/el4_090.mp3",
+   "ses/el4_091.mp3"
+  ],
+  "sec": 3
+ }
+]

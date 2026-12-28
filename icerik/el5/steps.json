@@ -1,0 +1,610 @@
+[
+ {
+  "t": "section",
+  "n": 1,
+  "title": "Şu an",
+  "img": "img/5-01.webp",
+  "ses": "ses/el5_001.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-01.webp",
+  "text": "Efe on iki yaşındaydı. Serebral palsisi vardı, yürürken dengesini korumakta zorlanıyordu.",
+  "ses": "ses/el5_002.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-01.webp",
+  "text": "Orta-ağır düzeyde zihinsel yetersizliği de vardı. Özel eğitim okuluna gidiyordu.",
+  "ses": "ses/el5_003.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-01.webp",
+  "text": "Efe geceleri uyumuyordu. Saat ikide, üçte kalkıyor, duvarlara tutunarak evin içinde dolaşıyordu.",
+  "ses": "ses/el5_004.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-01.webp",
+  "text": "Işıkları açıyor, mutfak dolaplarını karıştırıyordu. Bir şey arıyor gibiydi ama ne aradığını kimse bilmiyordu.",
+  "ses": "ses/el5_005.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-02.webp",
+  "text": "Bir gece mutfaktan büyük bir gürültü geldi. Sevgi koştu. Tencereler yerdeydi. Efe bağırıyordu.",
+  "ses": "ses/el5_006.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-02.webp",
+  "text": "Küçük kardeşi Defne de uyanmış, kapıda ağlıyordu.",
+  "ses": "ses/el5_007.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-02.webp",
+  "text": "Sevgi, Efe’yi yatağına götürdü. Yarım saat sonra Efe yine kalktı.",
+  "ses": "ses/el5_008.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-03.webp",
+  "text": "Okan yorganı başına çekti.",
+  "ses": "ses/el5_009.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-03.webp",
+  "text": "“Sabah altıda işe gideceğim.”",
+  "ses": "ses/el5_010.mp3",
+  "sec": 1,
+  "kim": "Okan"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-03.webp",
+  "text": "“Ben sanki uyuyorum,” dedi Sevgi.",
+  "ses": "ses/el5_011.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-03.webp",
+  "text": "O haftadan sonra Okan salonda yatmaya başladı. Artık yalnızca servis, ilaç ve faturalar için konuşuyorlardı.",
+  "ses": "ses/el5_012.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/5-03.webp",
+  "text": "O konuşmalar da çoğu zaman tartışmayla bitiyordu.",
+  "ses": "ses/el5_013.mp3",
+  "sec": 1
+ },
+ {
+  "t": "section",
+  "n": 2,
+  "title": "İlerleyen günlerde",
+  "img": "img/5-04.webp",
+  "ses": "ses/el5_014.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/5-04.webp",
+  "text": "Bir gün okulda veli toplantısı vardı. Toplantıdan sonra Efe’nin özel eğitim öğretmeni Levent Bey yanlarına geldi.",
+  "ses": "ses/el5_015.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/5-04.webp",
+  "text": "“Efe derslerde uyukluyor. Öğleden sonra başını masaya koyuyor. Evde geceler nasıl geçiyor?”",
+  "ses": "ses/el5_016.mp3",
+  "sec": 2,
+  "kim": "Levent Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-04.webp",
+  "text": "Sevgi ile Okan aynı anda konuşmaya başladı. Sonra ikisi de sustu.",
+  "ses": "ses/el5_017.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/5-04.webp",
+  "text": "“Uyumuyor,” dedi Sevgi. “Biz de uyumuyoruz.”",
+  "ses": "ses/el5_018.mp3",
+  "sec": 2
+ },
+ {
+  "t": "q",
+  "q": "Efe geceleri uyumuyor, nedenini söyleyemiyor. Önce kime danışılabilir?",
+  "o": [
+   "Okul hemşiresine ve doktora.",
+   "Kimseye, büyüyünce geçer.",
+   "Benzer şeyi yaşamış bir tanıdığa."
+  ],
+  "fb": [
+   "Önce bir ağrısı ya da rahatsızlığı var mı, ona bakılır.",
+   "Geçmesini ummak çok anlaşılır. Efe ağrısı olsa da söyleyemeyebilir, bu yüzden beklemeden okul hemşiresine ve doktora danışmak önemli. Doktora sormadan ilaç ya da bitkisel ürün vermeyin.",
+   "Benzer şeyi yaşamış biriyle konuşmak iyi gelir. Efe ağrısı olsa da söyleyemeyebilir, bu yüzden okul hemşiresine ve doktora da danışmak önemli. Doktora sormadan ilaç ya da bitkisel ürün vermeyin."
+  ],
+  "donus": "Haydi devam edelim. Bakalım Levent Bey onlara ne önerecek?",
+  "ses": "ses/el5_019.mp3",
+  "sesFb": [
+   "ses/el5_019a.mp3",
+   "ses/el5_019b.mp3",
+   "ses/el5_019c.mp3"
+  ],
+  "sesDonus": "ses/el5_020.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/5-04.webp",
+  "text": "Levent Bey dolapları, düşen tencereleri, saatleri dinledi.",
+  "ses": "ses/el5_021.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/5-04.webp",
+  "text": "“Çok yorulmuşsunuz. Bunu yalnız okulda çözemeyiz. Önce okul hemşiremizle, sonra bir doktorla konuşalım. Ben de okulda gününe bakayım.”",
+  "ses": "ses/el5_022.mp3",
+  "sec": 2,
+  "kim": "Levent Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-05.webp",
+  "text": "Okul hemşiresi Aysel Hanım ile özel eğitim öğretmeni Levent Bey önce evin güvenliğini birlikte sordular. Ocak, pencere, dış kapı, ilaçlar.",
+  "ses": "ses/el5_023.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/5-05.webp",
+  "text": "Neye dikkat edeceklerini onlarla konuştular. Sonra Aysel Hanım aileyi doktora yönlendirdi.",
+  "ses": "ses/el5_024.mp3",
+  "sec": 2
+ },
+ {
+  "t": "q",
+  "q": "Uykusuzluk Sevgi ile Okan’ı birbirinden uzaklaştırdı. Bunu kiminle konuşabilirler?",
+  "o": [
+   "Kimseyle, Efe uyuyunca düzelir.",
+   "Hangisinin haklı olduğunu akrabalara sorarlar.",
+   "Okulun rehber öğretmeniyle."
+  ],
+  "fb": [
+   "Efe uyudukça ev de rahatlar. Beklerken rehber öğretmenle konuşmak ikisine de iyi gelebilir.",
+   "İnsan yakınlarının desteğini ister. Rehber öğretmen de kimseyi haklı ya da haksız bulmadan ikisini dinler.",
+   "Yorgun iki insanı dinleyen biri olunca konuşmak kolaylaşır."
+  ],
+  "donus": "Bakalım Okan sandalyesini yaklaştıracak mı?",
+  "ses": "ses/el5_025.mp3",
+  "sesFb": [
+   "ses/el5_025a.mp3",
+   "ses/el5_025b.mp3",
+   "ses/el5_025c.mp3"
+  ],
+  "sesDonus": "ses/el5_026.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/5-05.webp",
+  "text": "“Bir de rehber öğretmenimiz Canan Hanım’la görüşün. Bu kadar uykusuzluk herkesi yıpratır.”",
+  "ses": "ses/el5_027.mp3",
+  "sec": 2,
+  "kim": "Levent Bey"
+ },
+ {
+  "t": "section",
+  "n": 3,
+  "title": "Birlikte çalışırken",
+  "img": "img/5-06.webp",
+  "ses": "ses/el5_028.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-06.webp",
+  "text": "Doktor Efe’yi muayene etti. Gecelerini, gündüzlerini, kullandığı ilaçları sordu.",
+  "ses": "ses/el5_029.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-06.webp",
+  "text": "“Önce bir ağrısı, bir rahatsızlığı var mı, onu anlayalım. Efe bunu size söyleyemeyebilir.”",
+  "ses": "ses/el5_030.mp3",
+  "sec": 3,
+  "kim": "Doktor"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-06.webp",
+  "text": "Sonra ne yapacaklarını tek tek anlattı, kontrole çağırdı.",
+  "ses": "ses/el5_031.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-06.webp",
+  "text": "“Öğretmeninin gördükleri de benim için önemli. Gelirken onun yazdıklarını da getirin.”",
+  "ses": "ses/el5_032.mp3",
+  "sec": 3,
+  "kim": "Doktor"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-07.webp",
+  "text": "Özel eğitim öğretmeni Levent Bey de okulda Efe’yi birkaç gün dikkatle izledi. Ne zaman uykusu geliyor, ne zaman canlanıyor, not aldı.",
+  "ses": "ses/el5_033.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-07.webp",
+  "text": "Doktorun söylediklerini de göz önüne alarak Efe’nin gününü yeniden düzenledi.",
+  "ses": "ses/el5_034.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-08.webp",
+  "text": "Sonra Sevgi ile Okan’ı okula çağırdı. Okuldan sonra ne yapacaklarını onlara gösterdi, takıldıkları yeri yeniden anlattı.",
+  "ses": "ses/el5_035.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-08.webp",
+  "text": "Okul ve ev arasında uyumlu bir düzen kurmaya çalıştılar.",
+  "ses": "ses/el5_036.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-09.webp",
+  "text": "O hafta Canan Hanım’la da görüştüler. Odada yan yana iki sandalye vardı. Okan birini biraz uzağa çekti.",
+  "ses": "ses/el5_037.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-09.webp",
+  "text": "“Efe gece kalkınca evde neler oluyor? Sırayla anlatır mısınız?”",
+  "ses": "ses/el5_038.mp3",
+  "sec": 3,
+  "kim": "Canan Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-09.webp",
+  "text": "“Ben kalkıyorum,” dedi Sevgi. “Okan kalkmıyor. Kızıyorum.”",
+  "ses": "ses/el5_039.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-09.webp",
+  "text": "“O kızınca ben salona gidiyorum. Kavga büyümesin diye.”",
+  "ses": "ses/el5_040.mp3",
+  "sec": 3,
+  "kim": "Okan"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-09.webp",
+  "text": "“Okan Bey salona gidince siz ne hissediyorsunuz?”",
+  "ses": "ses/el5_041.mp3",
+  "sec": 3,
+  "kim": "Canan Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-09.webp",
+  "text": "“Yalnız kaldığımı,” dedi Sevgi. “Ertesi gün daha çok kızıyorum.”",
+  "ses": "ses/el5_042.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-09.webp",
+  "text": "“O zaman ben daha çok uzaklaşıyorum.”",
+  "ses": "ses/el5_043.mp3",
+  "sec": 3,
+  "kim": "Okan"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-09.webp",
+  "text": "Okan sustu. Kendi söylediğini düşünüyordu.",
+  "ses": "ses/el5_044.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-10.webp",
+  "text": "Canan Hanım önündeki kâğıda bir daire çizdi.",
+  "ses": "ses/el5_045.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-10.webp",
+  "text": "“Biri kızıyor, öbürü uzaklaşıyor. Uzaklaşınca kızgınlık artıyor.”",
+  "ses": "ses/el5_046.mp3",
+  "sec": 3,
+  "kim": "Canan Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-10.webp",
+  "text": "“Burada kötü biri yok. İki yorgun insan var. Mesele kimin haklı olduğu değil, uykusuzluğa birlikte nasıl karşı duracağınız.”",
+  "ses": "ses/el5_047.mp3",
+  "sec": 3,
+  "kim": "Canan Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-10.webp",
+  "text": "Sevgi kâğıda baktı. “Ben beni umursamıyorsun sanıyordum,” dedi.",
+  "ses": "ses/el5_048.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-10.webp",
+  "text": "“Ben de ne yapsam yanlış yaparım sanıyordum.”",
+  "ses": "ses/el5_049.mp3",
+  "sec": 3,
+  "kim": "Okan"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-10.webp",
+  "text": "Okan sandalyesini biraz yaklaştırdı.",
+  "ses": "ses/el5_050.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-10.webp",
+  "text": "Eve dönünce bir plan yaptılar. Efe uykuya dalana kadar bir akşam Sevgi, bir akşam Okan ayakta kalacaktı. Öbürü erkenden yatacaktı.",
+  "ses": "ses/el5_051.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-11.webp",
+  "text": "Kâğıtta kolaydı. İlk akşam sıra Okan’daydı, koltukta Efe’den önce uyuyakaldı. Yine Sevgi kalktı.",
+  "ses": "ses/el5_052.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-11.webp",
+  "text": "Sabah ikisi de gergindi.",
+  "ses": "ses/el5_053.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-11.webp",
+  "text": "“Bu akşam da ben kalayım.”",
+  "ses": "ses/el5_054.mp3",
+  "sec": 3,
+  "kim": "Okan"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-11.webp",
+  "text": "O akşam Efe uyuyana kadar ayakta kaldı, Sevgi erkenden yattı.",
+  "ses": "ses/el5_055.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-12.webp",
+  "text": "Okan’ın annesi Hayriye Hanım bir gün telefonda oğlunun sesini beğenmedi. Cuma akşamı elinde küçük bir çantayla geldi.",
+  "ses": "ses/el5_056.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-12.webp",
+  "text": "“Bu akşam Efe’nin yanında ben kalırım. Siz ikiniz de erkenden yatın.”",
+  "ses": "ses/el5_057.mp3",
+  "sec": 3,
+  "kim": "Hayriye Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-12.webp",
+  "text": "“Anne, yorulursun.”",
+  "ses": "ses/el5_058.mp3",
+  "sec": 3,
+  "kim": "Okan"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-12.webp",
+  "text": "“Yarın öğlene kadar uyurum.”",
+  "ses": "ses/el5_059.mp3",
+  "sec": 3,
+  "kim": "Hayriye Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-13.webp",
+  "text": "Sevgi o gece yedi saat uyudu. Sabah aynaya baktı, kendini tanıdı.",
+  "ses": "ses/el5_060.mp3",
+  "sec": 3
+ },
+ {
+  "t": "think",
+  "q": "Size “Sen biraz dinlen” diyebilecek kim var? Ondan ne isteyebilirsiniz?",
+  "donus": "Bakalım bu evde geceler değişecek mi?",
+  "ses": "ses/el5_061.mp3",
+  "sesDonus": "ses/el5_062.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-08.webp",
+  "text": "Levent Bey’le iki haftada bir konuştular. Efe’nin gündüz ne kadar uyanık kaldığını, gece kaç kez kalktığını birlikte takip ettiler.",
+  "ses": "ses/el5_063.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-06.webp",
+  "text": "Doktor kontrolüne bu bilgilerle gittiler. Doktor, Levent Bey’in notlarını dikkatle okudu.",
+  "ses": "ses/el5_064.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-06.webp",
+  "text": "“Bunlar çok işime yaradı.”",
+  "ses": "ses/el5_065.mp3",
+  "sec": 3,
+  "kim": "Doktor"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-06.webp",
+  "text": "Efe’yi yeniden muayene etti, bundan sonra ne yapacaklarını anlattı.",
+  "ses": "ses/el5_066.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-14.webp",
+  "text": "Bir hafta iyi geçti. Sonra Efe grip oldu, düzen bozuldu. Üç gece yine kimse uyumadı.",
+  "ses": "ses/el5_067.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-14.webp",
+  "text": "Okan o sabah kahvaltıyı hazırladı.",
+  "ses": "ses/el5_068.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-14.webp",
+  "text": "“Başa dönmedik. Hasta oldu, geçecek.”",
+  "ses": "ses/el5_069.mp3",
+  "sec": 3,
+  "kim": "Okan"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-08.webp",
+  "text": "Aylar sonra Efe geceleri çoğunlukla uyuyordu. Bazen kalkıyor, ama daha çabuk yatağına dönüyordu.",
+  "ses": "ses/el5_070.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-08.webp",
+  "text": "Levent Bey şöyle diyordu:",
+  "ses": "ses/el5_071.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-08.webp",
+  "text": "“Artık öğleden sonra da bizimle.”",
+  "ses": "ses/el5_072.mp3",
+  "sec": 3,
+  "kim": "Levent Bey"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-15.webp",
+  "text": "Bir akşam çocuklar uyumuştu. Sevgi ile Okan mutfakta çay içiyordu. Okan işte olan komik bir şeyi anlattı.",
+  "ses": "ses/el5_073.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-15.webp",
+  "text": "Sevgi kahkahasını tutamadı, eliyle ağzını kapattı.",
+  "ses": "ses/el5_074.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-15.webp",
+  "text": "Okan ona baktı.",
+  "ses": "ses/el5_075.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-15.webp",
+  "text": "“Ne zamandır böyle gülmüyordun.”",
+  "ses": "ses/el5_076.mp3",
+  "sec": 3,
+  "kim": "Okan"
+ },
+ {
+  "t": "frame",
+  "img": "img/5-15.webp",
+  "text": "“Sen de ne zamandır bana bir şey anlatmıyordun,” dedi Sevgi.",
+  "ses": "ses/el5_077.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-15.webp",
+  "text": "Salondaki yastık yatak odasına çoktan dönmüştü. Zor geceler arada yine geliyordu.",
+  "ses": "ses/el5_078.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/5-15.webp",
+  "text": "Ama artık biri kalkınca öbürü soruyordu: “Yardım lazım mı?”",
+  "ses": "ses/el5_079.mp3",
+  "sec": 3
+ },
+ {
+  "t": "close",
+  "img": "img/5-15.webp",
+  "lines": [
+   "Sevgi ile Okan zor gecelerde artık birbirine “Yardım lazım mı?” diye soruyor. Siz de yalnız değilsiniz.",
+   "Çocuğunuz geceleri uyumuyorsa önce okul hemşiresine ve doktora danışın.",
+   "Okuldaki ve evdeki günlük düzeni için özel eğitim öğretmeniyle konuşun.",
+   "Uykusuzluk sizi yıprattıysa rehberlik servisinin kapısını çalın.",
+   "Kime soracağınızı bilemezseniz hangimize ulaşırsanız ulaşın. Gerisini birlikte buluruz."
+  ],
+  "ses": [
+   "ses/el5_080.mp3",
+   "ses/el5_081.mp3",
+   "ses/el5_082.mp3",
+   "ses/el5_083.mp3",
+   "ses/el5_084.mp3"
+  ],
+  "sec": 3
+ }
+]

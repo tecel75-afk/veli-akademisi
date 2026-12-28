@@ -8,19 +8,18 @@ public static class Hikayeler
 {
     public static readonly IReadOnlyList<HikayeTanimi> Tanimlar = new[]
     {
-        new HikayeTanimi("m1",  "Modül 1 · Davranış Sorunları",               "Tablet Kapanınca"),
-        new HikayeTanimi("m2a", "Modül 2 · Mahremiyet (Senaryo A)",           "Elif'in Kalpleri"),
-        new HikayeTanimi("m2b", "Modül 2 · Mahremiyet (Senaryo B)",           "Kapı Kapalıysa"),
-        new HikayeTanimi("m3",  "Modül 3 · Günlük Yaşam ve Öz Bakım",         "Ben Yapayım, Çabuk Olsun"),
-        new HikayeTanimi("m4",  "Modül 4 · Güvenli ve Bağımsız Yaşam",        "Markete Kadar"),
-        new HikayeTanimi("m5",  "Modül 5 · Evde Rutinler ve Tutarlı Tutum",   "Annem Evet Dedi"),
-        new HikayeTanimi("m6",  "Modül 6 · İletişim ve Sosyal Etkileşim",     "Ne İstediğini Nasıl Anlayacağız?"),
-        new HikayeTanimi("m7",  "Modül 7 · Aileyi Güçlendirme",               "Ben Yorulmam Sanıyordum"),
+        new HikayeTanimi("el1", "1. hikâye", "Yemek Sıcaktı"),
+        new HikayeTanimi("el2", "2. hikâye", "Pazara Yeniden Gittik"),
+        new HikayeTanimi("el3", "3. hikâye", "Kapımız Yeniden Açıldı"),
+        new HikayeTanimi("el4", "4. hikâye", "Oturarak İçilen Çay"),
+        new HikayeTanimi("el5", "5. hikâye", "Uykusuz Ev"),
+        new HikayeTanimi("el6", "6. hikâye", "Bu Kez Kurabiyeler Benden"),
+        new HikayeTanimi("el7", "7. hikâye", "Ben Yorulmam Sanıyordum"),
     };
 
     public static readonly IReadOnlyList<string> Sira = Tanimlar.Select(t => t.Kod).ToList();
 
-    // Hikâyenin sıradaki yeri (m1 = 0). Listede yoksa -1.
+    // Hikâyenin sıradaki yeri (el1 = 0). Listede yoksa -1.
     public static int SiraNo(string hikaye)
     {
         for (int k = 0; k < Sira.Count; k++) if (Sira[k] == hikaye) return k;
@@ -30,7 +29,7 @@ public static class Hikayeler
     // Adresteki hikâye kodu bu listede yoksa geçersizdir.
     public static bool GecerliMi(string hikaye) => Sira.Contains(hikaye);
 
-    // Geçici olarak kapatılan hikâyeler (ayar: "Uygulama:KapaliHikayeler", ör. "m4" ya da "m3,m4").
+    // Geçici olarak kapatılan hikâyeler (ayar: "Uygulama:KapaliHikayeler", ör. "el4" ya da "el3,el4").
     // Kapalı hikâye hiçbir veliye açılmaz, sırada atlanır; velilerin kayıtları silinmez.
     static IReadOnlySet<string> _kapali = new HashSet<string>();
 

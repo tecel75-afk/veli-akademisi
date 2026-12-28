@@ -4,7 +4,7 @@
     ViewData["Baslik"] = "İlçe izleme";
 }
 <div class="ust">
-  <span class="marka">Veli Akademisi · İlçe izleme</span>
+  <span class="marka">El Ele · İlçe izleme</span>
   <span class="sag">@User.Identity?.Name</span>
   <a href="/yonetim/sifre">Şifremi değiştir</a>
   <form method="post" action="/yonetim/cikis" asp-antiforgery="true"><button class="btn ikincil" type="submit">Çıkış</button></form>
@@ -21,7 +21,7 @@
         <th>Okul</th><th>Veli</th><th>Başlayan</th>
         @foreach (var t in Hikayeler.Tanimlar)
         {
-          <th title="@t.Ad">@t.Kod.ToUpper(VeliAkademisi.Yonetim.Takip.Turkce)</th>
+          <th title="@t.Ad">@t.Modul</th>
         }
       </tr>
     </thead>

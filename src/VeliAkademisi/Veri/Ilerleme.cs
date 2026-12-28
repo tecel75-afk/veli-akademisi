@@ -8,7 +8,7 @@ public class Ilerleme
     public int VeliId { get; set; }
     public Veli? Veli { get; set; }
 
-    // Hikâye kodu: m1, m2a, m2b, m3, m4, m5, m6, m7.
+    // Hikâye kodu: el1 … el7.
     public string Hikaye { get; set; } = "";
 
     // Ulaşılan en ileri adım (0'dan başlar). Geri dönülse de küçülmez.

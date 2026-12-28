@@ -17,7 +17,7 @@ public static class KayitApi
 {
     public static void Ekle(WebApplication app)
     {
-        // Sayfa açılırken: bu hikâyede nereden başlanacağı ve 8 hikâyenin durumu (Modüller listesi için).
+        // Sayfa açılırken: bu hikâyede nereden başlanacağı ve bütün hikâyelerin durumu (Hikâyeler listesi için).
         app.MapGet("/api/durum", async (string? kod, string? hikaye, VeriTabani db, HikayeVerisi hv, HizSiniri hiz) =>
         {
             var (veli, hata) = await Denetle(db, hiz, kod, hikaye);

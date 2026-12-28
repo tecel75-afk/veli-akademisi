@@ -5,9 +5,9 @@ using VeliAkademisi.Veri;
 namespace VeliAkademisi.Yonetim;
 
 // "Excel'e aktar": iki sayfalık .xlsx dosyası.
-//   1) Takip    : her veli bir satır; 8 hikâyenin durumu (Başlanmadı / %ilerleme / Tamamlandı).
-//   2) Cevaplar : cevaplanmış her soru bir satır; ilk ve son seçim (harf, metin, zaman),
-//                 "İdeal şık seçildi mi?" (son seçime göre; bütün şıkları eşit sorularda boş).
+//   1) Takip    : her veli bir satır; bütün hikâyelerin durumu (Başlanmadı / %ilerleme / Tamamlandı).
+//   2) Cevaplar : cevaplanmış her soru bir satır; ilk ve son seçim (harf, metin, zaman).
+//                 Şıkların doğrusu yanlışı yoktur; seçim değerlendirilmez.
 public static class ExcelRaporu
 {
     static readonly TimeSpan TurkiyeFarki = TimeSpan.FromHours(3);   // bkz. Takip.Zaman
@@ -25,7 +25,7 @@ public static class ExcelRaporu
         // --- 1) Takip ---
         var takip = kitap.Worksheets.Add("Takip");
         var basliklar = new List<string> { "Veli", "Sınıf" };
-        basliklar.AddRange(Hikayeler.Tanimlar.Select(t => $"{t.Kod.ToUpper(Takip.Turkce)} · {t.Ad}"));
+        basliklar.AddRange(Hikayeler.Tanimlar.Select(t => $"{t.Modul} · {t.Ad}"));
         basliklar.Add("Son giriş");
         BaslikYaz(takip, basliklar);
         int r = 2;
@@ -48,7 +48,7 @@ public static class ExcelRaporu
         var sayfa = kitap.Worksheets.Add("Cevaplar");
         BaslikYaz(sayfa, new[] { "Veli", "Sınıf", "Hikâye", "Soru no", "Soru",
             "İlk seçim", "İlk seçim metni", "İlk seçim zamanı",
-            "Son seçim", "Son seçim metni", "Son seçim zamanı", "İdeal şık seçildi mi?" });
+            "Son seçim", "Son seçim metni", "Son seçim zamanı" });
         r = 2;
         foreach (var v in veliler)
         foreach (var t in Hikayeler.Tanimlar)
@@ -56,7 +56,7 @@ public static class ExcelRaporu
         {
             sayfa.Cell(r, 1).Value = v.Ad;
             sayfa.Cell(r, 2).Value = v.Sinif;
-            sayfa.Cell(r, 3).Value = $"{t.Kod.ToUpper(Takip.Turkce)} · {t.Ad}";
+            sayfa.Cell(r, 3).Value = $"{t.Modul} · {t.Ad}";
             sayfa.Cell(r, 4).Value = s.Soru.No;
             sayfa.Cell(r, 5).Value = s.Soru.Metin;
             sayfa.Cell(r, 6).Value = Takip.Harf(s.Ilk!.Secim);
@@ -65,17 +65,16 @@ public static class ExcelRaporu
             sayfa.Cell(r, 9).Value = Takip.Harf(s.Son!.Secim);
             sayfa.Cell(r, 10).Value = s.Soru.Siklar[s.Son.Secim];
             TarihYaz(sayfa.Cell(r, 11), s.Son.Zaman);
-            sayfa.Cell(r, 12).Value = s.IdealMi switch { true => "Evet", false => "Hayır", _ => "" };
             r++;
         }
-        Genislikler(sayfa, new[] { 24, 10, 30, 8, 60, 9, 40, 17, 9, 40, 17, 12 });
+        Genislikler(sayfa, new[] { 24, 10, 30, 8, 60, 9, 40, 17, 9, 40, 17 });
         sayfa.Column(5).Style.Alignment.WrapText = true;
         sayfa.Column(7).Style.Alignment.WrapText = true;
         sayfa.Column(10).Style.Alignment.WrapText = true;
         // Okunabilirlik: bütün hücreler üste hizalı (uzun soru birkaç satıra bölünse de satırın bilgileri aynı hizada başlar);
         // soru numarası ve harf sütunları ortalı (numara, yanındaki soru metnine yapışık görünmez).
         sayfa.Cells().Style.Alignment.Vertical = XLAlignmentVerticalValues.Top;
-        foreach (var sutun in new[] { 4, 6, 9, 12 })
+        foreach (var sutun in new[] { 4, 6, 9 })
             sayfa.Column(sutun).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
 
         using var akis = new MemoryStream();

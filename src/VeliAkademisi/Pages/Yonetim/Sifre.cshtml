@@ -4,7 +4,7 @@
     ViewData["Baslik"] = "Şifre";
 }
 <div class="ust">
-  <span class="marka">Veli Akademisi · Yönetim</span>
+  <span class="marka">El Ele · Yönetim</span>
   @if (!Model.Gecici) { <a class="sag" href="@Model.AnaSayfa">← Ana sayfa</a> }
   <form class="@(Model.Gecici ? "sag" : "")" method="post" action="/yonetim/cikis" asp-antiforgery="true">
     <button class="btn ikincil" type="submit">Çıkış</button>

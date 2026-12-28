@@ -1,7 +1,7 @@
-// Veli Akademisi · Modüller düğmesi ve listesi
+// El Ele · Hikâyeler düğmesi ve listesi
 //
 // Site bu dosyayı hikâye sayfasının sonuna (kanca.js'ten sonra) ekler. Sayfanın kendi kodu değiştirilmez.
-// Üst çubuğa küçük bir "Modüller" düğmesi koyar. Dokununca 8 hikâyenin listesi açılır:
+// Üst çubuğa küçük bir "Hikâyeler" düğmesi koyar. Dokununca bütün hikâyelerin listesi açılır:
 //   Tamamlandı / Devam ediyor / Yeni (açıldı, henüz başlanmadı) / Kilitli.
 // Kilitli hikâyeler tıklanamaz; diğerlerine dokununca o hikâyenin sayfası açılır.
 // Liste açılınca hikâye duraklar; kapanınca kendiliğinden sürmez (veli sayfanın "Devam et" düğmesine basar).
@@ -18,6 +18,8 @@
   // Listeye özgü görünüm (sayfanın renk değişkenleriyle; açık ve koyu temada çalışır).
   var stil = document.createElement('style');
   stil.textContent =
+    // Telefonda dört düğme tek satıra sığsın: hikâye sürerken marka yazısı gizlenir, düğmeler biraz daralır.
+    '@media (max-width:520px){.top{flex-wrap:nowrap;gap:6px}.top.va-surer .brand{display:none}.top.va-surer .icon{flex:1 1 auto;padding:6px 4px;font-size:14px;white-space:nowrap}}' +
     '.va-perde{position:fixed;inset:0;background:rgba(10,20,22,.55);display:flex;justify-content:center;align-items:flex-start;' +
     'padding:16px;overflow-y:auto;z-index:50}' +
     '.va-panel{background:var(--bg);border-radius:20px;width:100%;max-width:560px;padding:16px;display:flex;flex-direction:column;gap:10px}' +
@@ -41,9 +43,15 @@
   var dugme = document.createElement('button');
   dugme.className = 'icon';
   dugme.id = 'moduller';
-  dugme.textContent = 'Modüller';
+  dugme.textContent = 'Hikâyeler';
   dugme.setAttribute('aria-haspopup', 'dialog');
   ust.appendChild(dugme);
+
+  // Hikâye başlayınca (Bölüm başı düğmesi görününce) üst çubuk dar düzene geçer.
+  var bas = document.getElementById('basa');
+  function duzen() { ust.classList.toggle('va-surer', !!bas && !bas.hidden); }
+  if (bas) new MutationObserver(duzen).observe(bas, { attributes: true, attributeFilter: ['hidden'] });
+  duzen();
 
   var perde = null;
 
@@ -59,7 +67,7 @@
     perde.className = 'va-perde';
     perde.innerHTML =
       '<div class="va-panel" role="dialog" aria-modal="true" aria-labelledby="va-baslik">' +
-      '<div class="va-baslik"><h2 class="h2" id="va-baslik">Modüller</h2>' +
+      '<div class="va-baslik"><h2 class="h2" id="va-baslik">Hikâyeler</h2>' +
       '<button class="icon" id="va-kapat">Kapat</button></div>' +
       '<p class="note" id="va-liste-durum" style="margin:0">Yükleniyor…</p>' +
       '<a class="va-giris" id="va-baslarken">Başlarken</a>' +

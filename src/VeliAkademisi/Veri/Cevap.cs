@@ -9,7 +9,7 @@ public class Cevap
     public int VeliId { get; set; }
     public Veli? Veli { get; set; }
 
-    // Hikâye kodu: m1, m2a, ...
+    // Hikâye kodu: el1, el2, ...
     public string Hikaye { get; set; } = "";
 
     // Sorunun hikâyedeki adım numarası (0'dan başlar, steps.json'daki sırası).

@@ -1,0 +1,613 @@
+[
+ {
+  "t": "section",
+  "n": 1,
+  "title": "Şu an",
+  "img": "img/2-01.webp",
+  "ses": "ses/el2_001.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-01.webp",
+  "text": "Elif on bir yaşındaydı. Down sendromluydu. Orta-ağır düzeyde zihinsel yetersizliği vardı.",
+  "ses": "ses/el2_002.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-01.webp",
+  "text": "Mahallelerindeki okulun özel eğitim sınıfına gidiyordu.",
+  "ses": "ses/el2_003.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-01.webp",
+  "text": "Elif insanları çok seviyordu. Sokakta tanımadığı birini görünce koşup sarılıyordu. Sarıldığı kişiyi bırakmak istemiyordu.",
+  "ses": "ses/el2_004.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-01.webp",
+  "text": "Okuldan eve on dakikalık yol bazen yarım saat sürüyordu. Kimi gülümsüyor, kimi geri çekiliyordu.",
+  "ses": "ses/el2_005.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-01.webp",
+  "text": "Bir cumartesi annesi Gülay ve babası Ahmet’le pazardaydı.",
+  "ses": "ses/el2_006.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-02.webp",
+  "text": "Elif birden koştu, meyve seçen bir kadına sarıldı.",
+  "ses": "ses/el2_007.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-02.webp",
+  "text": "Kadın irkildi. Gülay, Elif’i çekmeye çalıştı. Elif bırakmadı, bağırmaya başladı. Herkes dönüp baktı.",
+  "ses": "ses/el2_008.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-03.webp",
+  "text": "Biri, “Çocuğunuza sahip çıkın,” dedi. Gülay alışverişi yarım bıraktı.",
+  "ses": "ses/el2_009.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-03.webp",
+  "text": "Yolda Ahmet sordu:",
+  "ses": "ses/el2_010.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-03.webp",
+  "text": "“Elini niye bıraktın?”",
+  "ses": "ses/el2_011.mp3",
+  "sec": 1,
+  "kim": "Ahmet"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-03.webp",
+  "text": "“Sen neredeydin?” dedi Gülay. Eve kadar bir daha konuşmadılar.",
+  "ses": "ses/el2_012.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-04.webp",
+  "text": "Eve dönünce Gülay, “Ben artık Elif’le pazara gitmem,” dedi.",
+  "ses": "ses/el2_013.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-04.webp",
+  "text": "Akşam Ahmet iki bardak çay getirdi.",
+  "ses": "ses/el2_014.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-04.webp",
+  "text": "“Sana yüklendim, kusura bakma. Ben de korktum.”",
+  "ses": "ses/el2_015.mp3",
+  "sec": 1,
+  "kim": "Ahmet"
+ },
+ {
+  "t": "think",
+  "q": "Sizin de çocuğunuzla gitmekten vazgeçtiğiniz bir yer var mı? En çok neyi özlediniz?",
+  "donus": "Haydi devam edelim. Bakalım Gülay pazardan sonra ne yapacak?",
+  "ses": "ses/el2_016.mp3",
+  "sesDonus": "ses/el2_017.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-05.webp",
+  "text": "Sonra Gülay kızı Elif’le parka da gitmez oldu. Otobüse de binmedi.",
+  "ses": "ses/el2_018.mp3",
+  "sec": 1
+ },
+ {
+  "t": "frame",
+  "img": "img/2-05.webp",
+  "text": "Geceleri aklına hep aynı şey geliyordu: “Ya kötü niyetli birine sarılırsa?”",
+  "ses": "ses/el2_019.mp3",
+  "sec": 1
+ },
+ {
+  "t": "q",
+  "q": "Gülay bu konuyu kiminle konuşabilir?",
+  "o": [
+   "Elif’in özel eğitim öğretmeniyle.",
+   "Kimseyle, evde kalırlarsa sorun çıkmaz.",
+   "Pazardaki tanıdıklarıyla."
+  ],
+  "fb": [
+   "Özel eğitim öğretmeni Elif’i tanıyor. Birlikte çalışabilirler.",
+   "Evde kalmak insana güvenli gelir. Yeniden dışarı çıkmak istediklerinde ilk adımı özel eğitim öğretmeniyle birlikte planlayabilirler.",
+   "Tanıdıkların anlayışı insana iyi gelir. Özel eğitim öğretmeni de birlikte bir yol bulmalarına yardım eder."
+  ],
+  "donus": "Bakalım telefon çaldığında arayan kim olacak?",
+  "ses": "ses/el2_020.mp3",
+  "sesFb": [
+   "ses/el2_020a.mp3",
+   "ses/el2_020b.mp3",
+   "ses/el2_020c.mp3"
+  ],
+  "sesDonus": "ses/el2_021.mp3",
+  "sec": 1
+ },
+ {
+  "t": "section",
+  "n": 2,
+  "title": "İlerleyen günlerde",
+  "img": "img/2-06.webp",
+  "ses": "ses/el2_022.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/2-06.webp",
+  "text": "Bir gün telefon çaldı. Arayan, Elif’in özel eğitim öğretmeni Filiz Hanım’dı.",
+  "ses": "ses/el2_023.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/2-06.webp",
+  "text": "“Merak etmeyin, Elif iyi. Bugün sınıfa bir misafir geldi. Elif ona sarıldı, uzun süre bırakmadı. Dışarıda nasıl gidiyor, onu sormak istedim.”",
+  "ses": "ses/el2_024.mp3",
+  "sec": 2,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-06.webp",
+  "text": "Gülay bir an sustu. Sonra pazarı, parkı, geceleri aklına geleni anlattı. “Artık Elif’le pek dışarı çıkmıyorum,” dedi.",
+  "ses": "ses/el2_025.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/2-06.webp",
+  "text": "“Ne kadar zorlandığınızı tahmin edebiliyorum. Gelin, birlikte çalışalım.”",
+  "ses": "ses/el2_026.mp3",
+  "sec": 2,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-06.webp",
+  "text": "“Sarılmayı tamamen yasaklasak mı?” diye sordu Gülay.",
+  "ses": "ses/el2_027.mp3",
+  "sec": 2
+ },
+ {
+  "t": "frame",
+  "img": "img/2-06.webp",
+  "text": "“Elif’in sevgisi güzel bir şey. Size de dedesine de sarılsın. Yasaklarsak üzülür, nedenini de anlamaz.”",
+  "ses": "ses/el2_028.mp3",
+  "sec": 2,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-06.webp",
+  "text": "“Ama kendini koruması da gerekiyor. Sarılmaktan vazgeçmesin, kime sarılacağını öğrensin.”",
+  "ses": "ses/el2_029.mp3",
+  "sec": 2,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-06.webp",
+  "text": "Gülay telefonu kapatınca bir süre düşündü. Kızının sevgisini elinden almak zorunda değildi.",
+  "ses": "ses/el2_030.mp3",
+  "sec": 2
+ },
+ {
+  "t": "section",
+  "n": 3,
+  "title": "Birlikte çalışırken",
+  "img": "img/2-07.webp",
+  "ses": "ses/el2_031.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-07.webp",
+  "text": "Gülay ile Ahmet o hafta okula gittiler. Özel eğitim öğretmeni Filiz Hanım önce onlara sordu:",
+  "ses": "ses/el2_032.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-07.webp",
+  "text": "“Elif’i en iyi siz tanıyorsunuz. Kimleri sever? En çok nerede zorlanıyorsunuz?”",
+  "ses": "ses/el2_033.mp3",
+  "sec": 3,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-07.webp",
+  "text": "Gülay anlattı, Filiz Hanım yazdı. Elif’in dedesine düşkünlüğünü, müziği, kalabalığı. Gülay anlattıkça ne çok şey bildiğini fark etti.",
+  "ses": "ses/el2_034.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-07.webp",
+  "text": "“Nereden başlayalım?”",
+  "ses": "ses/el2_035.mp3",
+  "sec": 3,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-07.webp",
+  "text": "Gülay hiç düşünmeden cevap verdi. “Pazardan. Ben pazarı çok severdim.”",
+  "ses": "ses/el2_036.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-08.webp",
+  "text": "Filiz Hanım okulda Elif’le çalışmaya başladı. Gülay ile Ahmet de sınıfa gelip izledi. Sonra evde aynı şekilde çalıştılar.",
+  "ses": "ses/el2_037.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-10.webp",
+  "text": "Her cuma okul çıkışında on dakika konuştular. Haftanın nasıl geçtiğine birlikte baktılar.",
+  "ses": "ses/el2_038.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-08.webp",
+  "text": "Sınıftaki ilk gün Filiz Hanım yaptı, Gülay izledi. Sonra yerini Gülay’a bıraktı.",
+  "ses": "ses/el2_039.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-08.webp",
+  "text": "Gülay şaşırdı, Elif güldü, hepsi birden güldü. İkinci denemede daha rahattı.",
+  "ses": "ses/el2_040.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-09.webp",
+  "text": "Kolay olmadı. İkinci hafta Elif apartmanda kargocuya sarıldı. Gülay’ın morali bozuldu.",
+  "ses": "ses/el2_041.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-10.webp",
+  "text": "Cuma günü bunu anlattı.",
+  "ses": "ses/el2_042.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-10.webp",
+  "text": "“Okulda bu hafta iki kez kendiliğinden durdu. Dışarısı daha zor. Orada biraz daha çalışacağız.”",
+  "ses": "ses/el2_043.mp3",
+  "sec": 3,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-07.webp",
+  "text": "Bir hafta Gülay hastalandı. Çalışmayı Ahmet üstlendi. Takıldığı yeri Filiz Hanım’a telefonla sordu. O cuma okul çıkışına da kendisi gitti.",
+  "ses": "ses/el2_044.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-11.webp",
+  "text": "Dede de işe karıştı.",
+  "ses": "ses/el2_045.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-11.webp",
+  "text": "“Çocuğun sevgisine karışmayın.”",
+  "ses": "ses/el2_046.mp3",
+  "sec": 3,
+  "kim": "Dede"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-11.webp",
+  "text": "Bu kez onunla Gülay konuştu. Neden çalıştıklarını sakin sakin anlattı. Dede biraz söylendi, sonra o da yardım etmeye başladı.",
+  "ses": "ses/el2_047.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-11.webp",
+  "text": "Bir öğleden sonra dede kapıyı çaldı.",
+  "ses": "ses/el2_048.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-11.webp",
+  "text": "“Elif bugün benimle. Sen biraz dinlen.”",
+  "ses": "ses/el2_049.mp3",
+  "sec": 3,
+  "kim": "Dede"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-11.webp",
+  "text": "Gülay önce ne yapacağını bilemedi. Sonra pencerenin önüne oturdu, sevdiği bir şarkıyı açtı. Ne zamandır evde tek başına kalmamıştı.",
+  "ses": "ses/el2_050.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-11.webp",
+  "text": "Akşam dede gururla anlattı.",
+  "ses": "ses/el2_051.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-11.webp",
+  "text": "“Bakkala gittik. Bir tek bana sarıldı.”",
+  "ses": "ses/el2_052.mp3",
+  "sec": 3,
+  "kim": "Dede"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-05.webp",
+  "text": "Elif ilerliyordu ama Gülay pazara hâlâ gitmemişti. Cumartesileri hazırlanıyor, kapıdan dönüyordu.",
+  "ses": "ses/el2_053.mp3",
+  "sec": 3
+ },
+ {
+  "t": "q",
+  "q": "Elif ilerliyor ama Gülay hâlâ çekiniyor. Bu duygusunu kiminle konuşabilir?",
+  "o": [
+   "Kimseyle, zamanla geçer.",
+   "Pazara gitmekten vazgeçer.",
+   "Okulun rehber öğretmeniyle."
+  ],
+  "fb": [
+   "Bazı duygular zamanla hafifler. Beklerken rehber öğretmenle konuşmak da iyi gelebilir.",
+   "Çekindiği yerden uzak durmak çok insanca. Hazır olduğunda atacağı ilk adımı rehber öğretmenle birlikte düşünebilir.",
+   "Bu kez desteğe ihtiyacı olan Gülay’ın kendisi. Rehber öğretmen onu dinlemek için orada."
+  ],
+  "donus": "Bakalım Gülay o kapıdan çıkabilecek mi?",
+  "ses": "ses/el2_054.mp3",
+  "sesFb": [
+   "ses/el2_054a.mp3",
+   "ses/el2_054b.mp3",
+   "ses/el2_054c.mp3"
+  ],
+  "sesDonus": "ses/el2_055.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "Filiz Hanım’ın önerisiyle okulun rehber öğretmeni Meral Hanım’la görüştü. “Pazara gitmek istiyorum ama gidemiyorum,” dedi.",
+  "ses": "ses/el2_056.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "“Bir yanınız istiyor, bir yanınız çekiniyor. İsteyen yanınız ne diyor?”",
+  "ses": "ses/el2_057.mp3",
+  "sec": 3,
+  "kim": "Meral Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "Gülay gülümsedi. “Elif’in elinden tutup domates seçmeyi özledim,” dedi. “Kızım da hayatın içinde olsun istiyorum.”",
+  "ses": "ses/el2_058.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "“Peki çekinen yanınız?”",
+  "ses": "ses/el2_059.mp3",
+  "sec": 3,
+  "kim": "Meral Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "“Ya yine bırakmazsa, ya yine herkes bakarsa diyor,” dedi Gülay.",
+  "ses": "ses/el2_060.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "“Gidebileceğinize ne kadar güveniyorsunuz?”",
+  "ses": "ses/el2_061.mp3",
+  "sec": 3,
+  "kim": "Meral Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "“Yarı yarıya,” dedi Gülay. “Eskiden hiç güvenmezdim. Ama Elif’le çalışıyoruz, ne yapacağımı biliyorum artık.”",
+  "ses": "ses/el2_062.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "“Sizce ilk adım ne olabilir? Acelesi yok, karar sizin.”",
+  "ses": "ses/el2_063.mp3",
+  "sec": 3,
+  "kim": "Meral Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "Gülay düşündü. “İlk seferinde Filiz Hanım da olsun,” dedi. “Sonrasını biz yaparız.”",
+  "ses": "ses/el2_064.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-12.webp",
+  "text": "Kimse ona “Git” dememişti. Kararı kendisi verdi.",
+  "ses": "ses/el2_065.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-13.webp",
+  "text": "Özel eğitim öğretmeni Filiz Hanım bunu duyunca okul müdüründen izin aldı, sınıfını pazara götürdü. Gülay’ı da çağırdı.",
+  "ses": "ses/el2_066.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-13.webp",
+  "text": "Gülay’ın elleri terliyordu. Ama bu kez yanında öğretmeni vardı.",
+  "ses": "ses/el2_067.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-13.webp",
+  "text": "Elif bir kadına doğru koştu. Filiz Hanım’la Gülay göz göze geldi. Gülay ne yapacağını biliyordu, kendisi yaptı.",
+  "ses": "ses/el2_068.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-13.webp",
+  "text": "Elif durdu. Kadın gülümsedi, yoluna devam etti.",
+  "ses": "ses/el2_069.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-13.webp",
+  "text": "“Bana gerek kalmadı.”",
+  "ses": "ses/el2_070.mp3",
+  "sec": 3,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-13.webp",
+  "text": "Dönüşte yan yana yürüdüler.",
+  "ses": "ses/el2_071.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-13.webp",
+  "text": "“İlk konuştuğumuzda pazar derken sesiniz titriyordu. Bugün benden önce davrandınız.”",
+  "ses": "ses/el2_072.mp3",
+  "sec": 3,
+  "kim": "Filiz Hanım"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-13.webp",
+  "text": "Gülay cevap vermedi ama yol boyunca gülümsedi.",
+  "ses": "ses/el2_073.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-14.webp",
+  "text": "Haftalar geçti. Bir cumartesi Gülay, Ahmet ve Elif pazara üçü birlikte gitti. Domates seçtiler. Gülay tezgâhtaki adamla şakalaştı.",
+  "ses": "ses/el2_074.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-14.webp",
+  "text": "Elif bir ara birine yöneldi, sonra annesinin yanına döndü.",
+  "ses": "ses/el2_075.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-14.webp",
+  "text": "Eve dönerken Gülay birden durdu.",
+  "ses": "ses/el2_076.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-14.webp",
+  "text": "“Ne oldu?”",
+  "ses": "ses/el2_077.mp3",
+  "sec": 3,
+  "kim": "Ahmet"
+ },
+ {
+  "t": "frame",
+  "img": "img/2-14.webp",
+  "text": "“Bugün kim bize baktı, hiç bilmiyorum,” dedi Gülay. “Bakmayı unutmuşum.”",
+  "ses": "ses/el2_078.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-15.webp",
+  "text": "Çalışma sürüyordu ve Elif artık tanımadığı insanlara çok az sarılıyordu.",
+  "ses": "ses/el2_079.mp3",
+  "sec": 3
+ },
+ {
+  "t": "frame",
+  "img": "img/2-15.webp",
+  "text": "Gülay, Elif’in ilerlemesini görüp çayını pencere kenarında huzurla içiyordu.",
+  "ses": "ses/el2_080.mp3",
+  "sec": 3
+ },
+ {
+  "t": "close",
+  "img": "img/2-15.webp",
+  "lines": [
+   "Gülay pazara yeniden gitti. Ama tek başına değil. Siz de yalnız değilsiniz.",
+   "Çocuğunuzun bir davranışı dışarı çıkmanızı zorlaştırıyorsa, özel eğitim öğretmeniyle konuşun.",
+   "Çekinen, eve kapanan sizseniz, rehberlik servisinin kapısını çalın.",
+   "Kime soracağınızı bilemezseniz hangimize ulaşırsanız ulaşın. Gerisini birlikte buluruz."
+  ],
+  "ses": [
+   "ses/el2_081.mp3",
+   "ses/el2_082.mp3",
+   "ses/el2_083.mp3",
+   "ses/el2_084.mp3"
+  ],
+  "sec": 3
+ }
+]

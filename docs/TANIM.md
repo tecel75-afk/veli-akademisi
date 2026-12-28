@@ -1,4 +1,4 @@
-# Veli Akademisi · Site tanımı
+# El Ele · Site tanımı
 
 Sürüm: 26 Ekim 2026. Bu belge, 21 Ekim 2026 tarihli site tanımının ve 26 Ekim 2026 tarihli devir notunun
 yerine geçer. Kod bu belgeye göre yazılır, kabul testleri bu belgeye göre yapılır.
@@ -6,6 +6,21 @@ Belirsiz bir nokta çıkarsa varsayımda bulunulmaz; soru yöneticiye sorulur.
 
 Belgenin tamamı, bölüm 16'daki teknik maddeler ve bölüm 13'teki gün planı dahil, 26 Ekim 2026'da
 yönetici tarafından onaylanmıştır.
+
+## 0. El Ele (28 Aralık 2026): bu bölüm aşağıdakilerle çelişirse bu bölüm geçerlidir
+- Sitenin adı **El Ele: Özel çocukların aileleri için hikâyeler**. Alan adı, depo, servis ve klasör adları ile `/saglik`
+  yazısı ("Veli Akademisi çalışıyor.") eski adıyla kalır; sunucudaki güncelleme betiği bu yazıyı arar.
+- Eski hikâyelerden yalnızca "Ben Yorulmam Sanıyordum" kaldı. Sıra: `el1` Yemek Sıcaktı, `el2` Pazara Yeniden Gittik,
+  `el3` Kapımız Yeniden Açıldı, `el4` Oturarak İçilen Çay, `el5` Uykusuz Ev, `el6` Bu Kez Kurabiyeler Benden,
+  `el7` Ben Yorulmam Sanıyordum. Kapalı hikâye yok.
+- Şıkların doğrusu yanlışı yoktur. "İdeal şık" bilgisi ve Excel'deki sütunu kaldırıldı.
+- Sayfa: hikâye kendiliğinden ilerler; şıklı soruda seçim beklenir; düşünme sorusundan sonra 5 saniye beklenir ve hikâye
+  sürer. Fon sesi (`ortam.wav`) yoktur.
+- Ses adları: `el1_001.mp3`; geri bildirimler `el1_034a/b/c.mp3`. Başlarken sesi `ses/baslarken.mp3`. Hepsi tek pakette
+  (`ElEle_sesler.zip`, içinde `sesler.sha256`) gelir; kilitli Başlarken paketi kaldırıldı.
+- "Modüller" düğmesi "Hikâyeler" oldu; hikâye sonundaki düğme "Sonraki hikâye".
+- Materyal yalnızca `el7`'dedir (velinin kendisi için iki sayfa).
+- Eski veliler, ilerlemeler, cevaplar ve bağlantılar silinir (`kurulum.sh kayitlari-sil`); okul ve yönetici hesapları kalır.
 
 ## 1. Amaç
 Velilere yönelik 8 etkileşimli, sesli hikâye sayfası hazırdır ve seslendirilmiştir. Bu sayfalar şu an

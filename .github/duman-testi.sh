@@ -14,7 +14,7 @@ cd "$GECICI"
 export VeriTabani__Yol="$GECICI/veri/veliakademisi.db"
 export Ses__Yol="$GECICI/ses"
 export ASPNETCORE_URLS="http://127.0.0.1:5080"
-export Uygulama__KapaliHikayeler=""   # 1-9: sekiz hikâye de açıkken denenir; kapalı hikâye ayrıca 8k'da denenir
+export Uygulama__KapaliHikayeler=""   # 1-9: bütün hikâyeler açıkken denenir; kapalı hikâye ayrıca 8k'da denenir
 ADRES="http://127.0.0.1:5080"
 
 hata=0
@@ -54,10 +54,10 @@ KOD="$(echo "$CIKTI" | sed -n 's/^Kod: //p')"
 kontrol "kod 22 karakter" 22 "${#KOD}"
 
 echo "2) Sahte bir ses dosyası konuyor (ses klasöründen sunulduğunu görmek için)"
-mkdir -p "$Ses__Yol/m1" && printf 'ID3deneme' > "$Ses__Yol/m1/m1_s001.mp3"
+mkdir -p "$Ses__Yol/el1" && printf 'ID3deneme' > "$Ses__Yol/el1/el1_001.mp3"
 # Sunucuda her hikâyede bulunan ortam sesinin yerine geçerli, 1 saniyelik sessiz bir WAV.
 # (Bu dosya yoksa onaylı sayfa açılışta "ses verisi çözülemedi" hatası verir; gerçekte dosya var.)
-for h in m1 m2a m2b m3 m4 m5 m6 m7; do
+for h in el1 el2 el3 el4 el5 el6 el7; do
   mkdir -p "$Ses__Yol/$h"
   python3 -c "import wave,sys; w=wave.open(sys.argv[1],'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(b'\0\0'*8000); w.close()" "$Ses__Yol/$h/ortam.wav"
 done
@@ -66,18 +66,18 @@ export Site__Adres="http://127.0.0.1:5080/"   # sondaki "/" bilerek: site bunu a
 
 echo "2c) Deneme materyali (içeriğin geçici kopyasına; yayın paketi değişmez)"
 cp -r "$YAYIN/icerik" "$GECICI/icerik"
-mkdir -p "$GECICI/icerik/m1/materyal"
-cp "$YAYIN/icerik/m1/img/m1_b2_kare3.webp" "$GECICI/icerik/m1/materyal/kart-deneme.webp"
-cat > "$GECICI/icerik/m1/materyaller.json" <<'JSON'
+mkdir -p "$GECICI/icerik/el1/materyal"
+cp "$YAYIN/icerik/el1/img/1-03.webp" "$GECICI/icerik/el1/materyal/kart-deneme.webp"
+cat > "$GECICI/icerik/el1/materyaller.json" <<'JSON'
 { "gorseller": [ { "dosya": "kart-deneme.webp", "baslik": "Önce–sonra kartı (deneme)" } ],
   "baglanti": { "adres": "https://www.tohumotizm.org.tr/", "yazi": "Tohum Otizm Vakfı" } }
 JSON
 export Icerik__Yol="$GECICI/icerik"
 # Hatalı bir materyaller.json sessizce atlanmamalı: site açılmamalı ve hatanın yeri yazılmalı.
 cp -r "$GECICI/icerik" "$GECICI/icerik-hatali"
-sed -i 's|https://www.tohumotizm.org.tr/|http://www.tohumotizm.org.tr/|' "$GECICI/icerik-hatali/m1/materyaller.json"
+sed -i 's|https://www.tohumotizm.org.tr/|http://www.tohumotizm.org.tr/|' "$GECICI/icerik-hatali/el1/materyaller.json"
 HATA_CIKTI="$(Icerik__Yol="$GECICI/icerik-hatali" VeriTabani__Yol="$GECICI/hatali.db" dotnet "$YAYIN/VeliAkademisi.dll" veli-ekle X 1 1 2>&1 || true)"
-kontrol "hatalı materyaller.json: site açılmaz, hatanın yeri yazılır" evet "$(echo "$HATA_CIKTI" | gq 'm1/materyaller.json: bağlantı adresi https:// ile başlamalı' && echo evet || echo hayır)"
+kontrol "hatalı materyaller.json: site açılmaz, hatanın yeri yazılır" evet "$(echo "$HATA_CIKTI" | gq 'el1/materyaller.json: bağlantı adresi https:// ile başlamalı' && echo evet || echo hayır)"
 
 echo "2d) Eski yöntemle (şema güncelleme kaydı olmadan) kurulmuş veritabanı"
 # 27 Ekim sürümünün kurduğu yapının aynısı. Site açılmamalı ve dosyaya dokunmamalı.
@@ -110,7 +110,7 @@ kontrol "sağlık adresi yazısı" "Veli Akademisi çalışıyor." "$(curl -s "$
 ANA="$(curl -s "$ADRES/")"
 kontrol "ana sayfa (tanıtım) açılıyor" 200 "$(durum "$ADRES/")"
 if printf '%s' "$ANA" | gq "Okul yöneticisi girişi"; then kontrol "ana sayfada yönetici girişi bağlantısı" var var; else kontrol "ana sayfada yönetici girişi bağlantısı" var yok; fi
-if printf '%s' "$ANA" | gq "<title>Veli Akademisi</title>"; then kontrol "ana sayfada uygulama adı" var var; else kontrol "ana sayfada uygulama adı" var yok; fi
+if printf '%s' "$ANA" | gq "<title>El Ele</title>"; then kontrol "ana sayfada uygulama adı" var var; else kontrol "ana sayfada uygulama adı" var yok; fi
 TABLOLAR="$(python3 -c "import sqlite3,sys; print(','.join(sorted(r[0] for r in sqlite3.connect(sys.argv[1]).execute(\"select name from sqlite_master where type='table' and name not like 'sqlite_%'\"))))" "$VeriTabani__Yol")"
 kontrol "veritabanı tabloları (şema güncelleme kaydıyla)" "Cevaplar,Ilerlemeler,Kullanicilar,Okullar,Veliler,__EFMigrationsHistory,__EFMigrationsLock" "$TABLOLAR"
 kontrol "şema güncellemeleri kaydedildi" "20261028103255_IlkSema,20261028104055_CokOkul" "$(python3 -c "import sqlite3,sys; print(','.join(r[0] for r in sqlite3.connect(sys.argv[1]).execute('select MigrationId from __EFMigrationsHistory order by MigrationId')))" "$VeriTabani__Yol")"
@@ -119,46 +119,46 @@ kontrol "şema güncellemeleri kaydedildi" "20261028103255_IlkSema,2026102810405
 BAS="$GECICI/bas.cerez"
 kontrol "ilk açılış → Başlarken ekranı" "302 $ADRES/v/$KOD/baslarken/" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD")"
 kontrol "  ekran açılıyor, metin yerinde, ses yokken Dinle düğmesi yok" "200|1|0" "$(curl -s -o "$GECICI/bas.html" -w '%{http_code}' "$ADRES/v/$KOD/baslarken/")|$(grep -c 'hangimize ulaşabilirseniz ulaşın' "$GECICI/bas.html")|$(grep -c 'id="dinle"' "$GECICI/bas.html" || true)"
-kontrol "  Hikâyelere başla → bağlantı, sonra Modül 1" "302 $ADRES/v/$KOD|302 $ADRES/v/$KOD/m1/" "$(curl -s -c "$BAS" -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD/baslarken/tamam")|$(curl -s -b "$BAS" -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD")"
+kontrol "  Hikâyelere başla → bağlantı, sonra 1. hikâye" "302 $ADRES/v/$KOD|302 $ADRES/v/$KOD/el1/" "$(curl -s -c "$BAS" -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD/baslarken/tamam")|$(curl -s -b "$BAS" -o /dev/null -w '%{http_code} %{redirect_url}' "$ADRES/v/$KOD")"
 kontrol "  geçersiz kodla açılmaz" 404 "$(durum "$ADRES/v/AAAAAAAAAAAAAAAAAAAAAA/baslarken/")"
 kontrol "  ses yokken ses adresi → 404" 404 "$(durum "$ADRES/v/$KOD/baslarken/ses/baslarken.mp3")"
 if [ -n "${BASLARKEN_SES:-}" ]; then cp "$BASLARKEN_SES" "$Ses__Yol/baslarken.mp3"
 else python3 -c "import wave,sys; w=wave.open(sys.argv[1],'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(b'\0\0'*160000); w.close()" "$Ses__Yol/baslarken.mp3"; fi
 kontrol "  ses konunca: Dinle düğmesi ve ses (yeniden başlatmadan)" "1|200 audio/mpeg" "$(curl -s "$ADRES/v/$KOD/baslarken/" | grep -c 'id="dinle"')|$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD/baslarken/ses/baslarken.mp3")"
-kontrol "/v/{kod} → Modül 1'e yönlendirme" "302 $ADRES/v/$KOD/m1/" "$(yonlendirme "$ADRES/v/$KOD")"
-kontrol "/v/{kod}/m1 → sonuna / eklenerek yönlendirme" "302 $ADRES/v/$KOD/m1/" "$(yonlendirme "$ADRES/v/$KOD/m1")"
-kontrol "yeni velide m1 sayfası açılıyor" 200 "$(durum "$ADRES/v/$KOD/m1/")"
-for h in m2a m2b m3 m4 m5 m6 m7; do
+kontrol "/v/{kod} → 1. hikâye'e yönlendirme" "302 $ADRES/v/$KOD/el1/" "$(yonlendirme "$ADRES/v/$KOD")"
+kontrol "/v/{kod}/el1 → sonuna / eklenerek yönlendirme" "302 $ADRES/v/$KOD/el1/" "$(yonlendirme "$ADRES/v/$KOD/el1")"
+kontrol "yeni velide el1 sayfası açılıyor" 200 "$(durum "$ADRES/v/$KOD/el1/")"
+for h in el2 el3 el4 el5 el6 el7; do
   kontrol "yeni velide kilitli hikâye açılmaz, bağlantıya döner: $h" "302 $ADRES/v/$KOD" "$(yonlendirme "$ADRES/v/$KOD/$h/")"
 done
-grep -q "Tablet Kapanınca" <(curl -s "$ADRES/v/$KOD/m1/") && kontrol "m1 sayfasının içeriği doğru" evet evet || kontrol "m1 sayfasının içeriği doğru" evet hayır
+grep -q "Yemek Sıcaktı" <(curl -s "$ADRES/v/$KOD/el1/") && kontrol "el1 sayfasının içeriği doğru" evet evet || kontrol "el1 sayfasının içeriği doğru" evet hayır
 
-BASLIKLAR="$(curl -s -D - -o /dev/null "$ADRES/v/$KOD/m1/" | tr -d '\r')"
+BASLIKLAR="$(curl -s -D - -o /dev/null "$ADRES/v/$KOD/el1/" | tr -d '\r')"
 kontrol "X-Robots-Tag başlığı" "x-robots-tag: noindex, nofollow" "$(echo "$BASLIKLAR" | grep -i '^x-robots-tag:' | tr 'A-Z' 'a-z')"
 kontrol "Referrer-Policy başlığı" "referrer-policy: no-referrer" "$(echo "$BASLIKLAR" | grep -i '^referrer-policy:' | tr 'A-Z' 'a-z')"
 
-kontrol "görsel veriliyor" "200 image/webp" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD/m1/img/m1_b1_kare1.webp")"
-kontrol "ses ayrı klasörden veriliyor" "200 audio/mpeg" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD/m1/ses/m1_s001.mp3")"
-kontrol "olmayan ses dosyası → 404" 404 "$(durum "$ADRES/v/$KOD/m1/ses/m1_s999.mp3")"
-kontrol "olmayan hikâye → 404" 404 "$(durum "$ADRES/v/$KOD/m9/")"
-kontrol "klasör atlama denemesi → 404" 404 "$(durum "$ADRES/v/$KOD/m1/img/..%2F..%2Fsteps.json")"
+kontrol "görsel veriliyor" "200 image/webp" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD/el1/img/1-01.webp")"
+kontrol "ses ayrı klasörden veriliyor" "200 audio/mpeg" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD/el1/ses/el1_001.mp3")"
+kontrol "olmayan ses dosyası → 404" 404 "$(durum "$ADRES/v/$KOD/el1/ses/el1_999.mp3")"
+kontrol "olmayan hikâye → 404" 404 "$(durum "$ADRES/v/$KOD/el9/")"
+kontrol "klasör atlama denemesi → 404" 404 "$(durum "$ADRES/v/$KOD/el1/img/..%2F..%2Fsteps.json")"
 
 GECERSIZ="AAAAAAAAAAAAAAAAAAAAAA"
 kontrol "geçersiz kod → 404" 404 "$(durum "$ADRES/v/$GECERSIZ")"
 grep -q "Bu bağlantı artık geçerli değil" <(curl -s "$ADRES/v/$GECERSIZ") && kontrol "geçersiz kod mesajı" evet evet || kontrol "geçersiz kod mesajı" evet hayır
-kontrol "biçimi bozuk kod → 404" 404 "$(durum "$ADRES/v/kisa/m1/")"
-kontrol "geçersiz kodla görsel → 404" 404 "$(durum "$ADRES/v/$GECERSIZ/m1/img/m1_b1_kare1.webp")"
+kontrol "biçimi bozuk kod → 404" 404 "$(durum "$ADRES/v/kisa/el1/")"
+kontrol "geçersiz kodla görsel → 404" 404 "$(durum "$ADRES/v/$GECERSIZ/el1/img/1-01.webp")"
 
 SONGIRIS="$(python3 -c "import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute('select SonGiris is not null from Veliler where Kod=?', (sys.argv[2],)).fetchone()[0])" "$VeriTabani__Yol" "$KOD")"
 kontrol "bağlantı açılınca SonGiris dolduruldu" 1 "$SONGIRIS"
 
 echo "5) Kayıt kancası ve kayıt uçları"
 kontrol "kanca.js veriliyor" "200 javascript" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/kanca.js" | sed -E 's/ .*javascript.*/ javascript/')"
-SAYFA="$GECICI/m1_sunulan.html"; curl -s "$ADRES/v/$KOD/m1/" > "$SAYFA"
-kontrol "sayfanın sonunda kanca ve Modüller etiketleri var" '<script src="/kanca.js"></script>|<script src="/moduller.js"></script>' "$(tail -n 2 "$SAYFA" | paste -sd'|')"
+SAYFA="$GECICI/el1_sunulan.html"; curl -s "$ADRES/v/$KOD/el1/" > "$SAYFA"
+kontrol "sayfanın sonunda kanca ve Hikâyeler etiketleri var" '<script src="/kanca.js"></script>|<script src="/moduller.js"></script>' "$(tail -n 2 "$SAYFA" | paste -sd'|')"
 kontrol "moduller.js veriliyor" "200 javascript" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/moduller.js" | sed -E 's/ .*javascript.*/ javascript/')"
-# Sunulan 8 sayfa, onaylı dosyadan yalnızca belgelenmiş eklerle (tanım bölüm 7) farklı olmalı:
-# Google yazı tipi satırları → sitenin kendi yazı tipi dosyası; sonda iki betik etiketi.
+# Sunulan 7 sayfa, onaylı dosyadan yalnızca belgelenmiş eklerle (tanım bölüm 7) farklı olmalı:
+# başlıkta ekran ve uygulama satırları, sonda iki betik etiketi.
 cat > "$GECICI/sayfa_denetle.py" <<'PY'
 import sys, urllib.request
 kok, adres, kod = sys.argv[1:4]
@@ -168,29 +168,26 @@ for h in sys.argv[4:]:
     asil = asil.replace("</title>\n", '</title>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         f'<link rel="manifest" href="/v/{kod}/manifest.webmanifest">\n<meta name="theme-color" content="#1E6B66">\n'
         '<link rel="apple-touch-icon" href="/simge/simge-180.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
-        '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Veli Akademisi">\n', 1)
-    beklenen = (asil.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n', "")
-                    .replace('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;700;800&display=swap">',
-                             '<link rel="stylesheet" href="/yazitipleri/yazitipleri.css">')
-                + '\n<script src="/kanca.js"></script>\n<script src="/moduller.js"></script>\n')
+        '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="El Ele">\n', 1)
+    beklenen = (asil + '\n<script src="/kanca.js"></script>\n<script src="/moduller.js"></script>\n')
     gelen = urllib.request.urlopen(f"{adres}/v/{kod}/{h}/").read().decode("utf-8")
     if gelen != beklenen: sorun.append(h)
     if "fonts.googleapis.com" in gelen or "gstatic" in gelen: sorun.append(h + ":google")
 print(",".join(sorun) or "yok")
 PY
-kontrol "m1: sunulan sayfa = onaylı sayfa + yalnızca belgelenmiş ekler; Google bağlantısı yok" "yok" \
-  "$(python3 "$GECICI/sayfa_denetle.py" "$YAYIN/icerik" "$ADRES" "$KOD" m1)"
-kontrol "materyal görseli veriliyor" "200 image/webp" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD/m1/materyal/kart-deneme.webp")"
-kontrol "olmayan materyal → 404" 404 "$(durum "$ADRES/v/$KOD/m1/materyal/yok.webp")"
-kontrol "materyalde klasör atlama → 404" 404 "$(durum "$ADRES/v/$KOD/m1/materyal/..%2Fsteps.json")"
-kontrol "durum: m1 materyalleri ve sıradaki hikâye" "1|Önce–sonra kartı (deneme)|https://www.tohumotizm.org.tr/|m2a" \
-  "$(curl -s "$ADRES/api/durum?kod=$KOD&hikaye=m1" | python3 -c "
+kontrol "el1: sunulan sayfa = onaylı sayfa + yalnızca belgelenmiş ekler; Google bağlantısı yok" "yok" \
+  "$(python3 "$GECICI/sayfa_denetle.py" "$YAYIN/icerik" "$ADRES" "$KOD" el1)"
+kontrol "materyal görseli veriliyor" "200 image/webp" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD/el1/materyal/kart-deneme.webp")"
+kontrol "olmayan materyal → 404" 404 "$(durum "$ADRES/v/$KOD/el1/materyal/yok.webp")"
+kontrol "materyalde klasör atlama → 404" 404 "$(durum "$ADRES/v/$KOD/el1/materyal/..%2Fsteps.json")"
+kontrol "durum: el1 materyalleri ve sıradaki hikâye" "1|Önce–sonra kartı (deneme)|https://www.tohumotizm.org.tr/|el2" \
+  "$(curl -s "$ADRES/api/durum?kod=$KOD&hikaye=el1" | python3 -c "
 import json,sys; d=json.load(sys.stdin); m=d['materyaller']
 print(f\"{len(m['gorseller'])}|{m['gorseller'][0]['baslik']}|{m['baglanti']['adres']}|{d['sonraki']}\")")"
 echo "5b) Ana ekrana ekleme (uygulama tanımı ve simgeler)"
 MANIFEST="$(curl -s -D "$GECICI/manifest.baslik" "$ADRES/v/$KOD/manifest.webmanifest")"
 kontrol "uygulama tanımı veriliyor (türü doğru)" "application/manifest+json" "$(tr -d '\r' < "$GECICI/manifest.baslik" | grep -i '^content-type:' | sed 's/^[^:]*: //; s/;.*//')"
-kontrol "uygulama tanımı velinin kendi bağlantısını açar" "/v/$KOD/|/v/$KOD/|/v/$KOD/|standalone|Veli Akademisi|tr" \
+kontrol "uygulama tanımı velinin kendi bağlantısını açar" "/v/$KOD/|/v/$KOD/|/v/$KOD/|standalone|El Ele|tr" \
   "$(echo "$MANIFEST" | python3 -c "import json,sys; m=json.load(sys.stdin); print(m['start_url'],m['scope'],m['id'],m['display'],m['name'],m['lang'],sep='|')")"
 SIMGELER="$(echo "$MANIFEST" | python3 -c "
 import json,sys,struct,urllib.request
@@ -207,40 +204,40 @@ for f in baloo-2-latin-700-normal nunito-latin-ext-800-normal; do
   kontrol "  $f.woff2" "200 font/woff2" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/yazitipleri/$f.woff2")"
 done
 
-# steps.json'dan m1'in toplam adımı, ilk sorusu ve ilk düşünme sorusu
+# steps.json'dan el1'in toplam adımı, ilk sorusu ve ilk düşünme sorusu
 read -r TOPLAM SORU DUSUNME < <(python3 -c "
 import json,sys; s=json.load(open(sys.argv[1],encoding='utf-8'))
-print(len(s), next(k for k,x in enumerate(s) if x['t']=='q'), next(k for k,x in enumerate(s) if x['t']=='think'))" "$YAYIN/icerik/m1/steps.json")
-echo "     m1: toplam $TOPLAM adım, ilk soru adım $SORU, ilk düşünme sorusu adım $DUSUNME"
+print(len(s), next(k for k,x in enumerate(s) if x['t']=='q'), next(k for k,x in enumerate(s) if x['t']=='think'))" "$YAYIN/icerik/el1/steps.json")
+echo "     el1: toplam $TOPLAM adım, ilk soru adım $SORU, ilk düşünme sorusu adım $DUSUNME"
 
 post() { curl -s -o /dev/null -w "%{http_code}" -X POST -H 'Content-Type: application/json' -d "$2" "$ADRES$1"; }
 satir() { python3 -c "import sqlite3,sys; r=sqlite3.connect(sys.argv[1]).execute(sys.argv[2]).fetchone(); print('|'.join(str(x) for x in r) if r else 'yok')" "$VeriTabani__Yol" "$1"; }
-ILR="select EnIleriAdim,SonAdim,Tamamlandi from Ilerlemeler where Hikaye='m1'"
+ILR="select EnIleriAdim,SonAdim,Tamamlandi from Ilerlemeler where Hikaye='el1'"
 
-kontrol "ilerleme: adım 5 kaydedildi (204)" 204 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":5}")"
+kontrol "ilerleme: adım 5 kaydedildi (204)" 204 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":5}")"
 kontrol "  veritabanında: en ileri 5, son 5, tamamlanmadı" "5|5|0" "$(satir "$ILR")"
-kontrol "ilerleme: geri dönüş, adım 2 (204)" 204 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":2}")"
+kontrol "ilerleme: geri dönüş, adım 2 (204)" 204 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":2}")"
 kontrol "  veritabanında: en ileri 5 kaldı, son 2" "5|2|0" "$(satir "$ILR")"
-kontrol "ilerleme: var olmayan adım → 400" 400 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":$TOPLAM}")"
-kontrol "ilerleme: eksi adım → 400" 400 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":-1}")"
-kontrol "ilerleme: kapanış adımı (204)" 204 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":$((TOPLAM-1))}")"
+kontrol "ilerleme: var olmayan adım → 400" 400 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":$TOPLAM}")"
+kontrol "ilerleme: eksi adım → 400" 400 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":-1}")"
+kontrol "ilerleme: kapanış adımı (204)" 204 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":$((TOPLAM-1))}")"
 kontrol "  veritabanında: tamamlandı" "$((TOPLAM-1))|$((TOPLAM-1))|1" "$(satir "$ILR")"
-kontrol "ilerleme: kapanıştan sonra baştan izleme (204)" 204 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":0}")"
+kontrol "ilerleme: kapanıştan sonra baştan izleme (204)" 204 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":0}")"
 kontrol "  veritabanında: tamamlandı olarak kaldı" "$((TOPLAM-1))|0|1" "$(satir "$ILR")"
-kontrol "ilerleme: geçersiz kod → 404" 404 "$(post /api/ilerleme "{\"kod\":\"$GECERSIZ\",\"hikaye\":\"m1\",\"adim\":1}")"
-kontrol "ilerleme: geçersiz hikâye → 400" 400 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"m9\",\"adim\":1}")"
+kontrol "ilerleme: geçersiz kod → 404" 404 "$(post /api/ilerleme "{\"kod\":\"$GECERSIZ\",\"hikaye\":\"el1\",\"adim\":1}")"
+kontrol "ilerleme: geçersiz hikâye → 400" 400 "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"el9\",\"adim\":1}")"
 
-kontrol "cevap: soruda B seçildi (204)" 204 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":$SORU,\"secim\":1}")"
-kontrol "cevap: aynı soruda C seçildi (204)" 204 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":$SORU,\"secim\":2}")"
+kontrol "cevap: soruda B seçildi (204)" 204 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":$SORU,\"secim\":1}")"
+kontrol "cevap: aynı soruda C seçildi (204)" 204 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":$SORU,\"secim\":2}")"
 kontrol "  veritabanında: iki seçim, sırayla B sonra C" "1,2" "$(satir "select group_concat(Secim) from (select Secim from Cevaplar where Adim=$SORU order by Id)")"
-kontrol "cevap: olmayan şık → 400" 400 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":$SORU,\"secim\":3}")"
-kontrol "cevap: soru olmayan adım → 400" 400 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":1,\"secim\":0}")"
-kontrol "cevap: düşünme sorusu kaydedilmez → 400" 400 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":$DUSUNME,\"secim\":0}")"
-kontrol "cevap: geçersiz kod → 404" 404 "$(post /api/cevap "{\"kod\":\"$GECERSIZ\",\"hikaye\":\"m1\",\"adim\":$SORU,\"secim\":0}")"
+kontrol "cevap: olmayan şık → 400" 400 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":$SORU,\"secim\":3}")"
+kontrol "cevap: soru olmayan adım → 400" 400 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":1,\"secim\":0}")"
+kontrol "cevap: düşünme sorusu kaydedilmez → 400" 400 "$(post /api/cevap "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":$DUSUNME,\"secim\":0}")"
+kontrol "cevap: geçersiz kod → 404" 404 "$(post /api/cevap "{\"kod\":\"$GECERSIZ\",\"hikaye\":\"el1\",\"adim\":$SORU,\"secim\":0}")"
 
 # Hız sınırı: aynı koddan kısa sürede çok istek → bir noktadan sonra 429.
 # (Dakika dönümüne denk gelebileceği için yalnızca son cevaba değil, 429 gelip gelmediğine bakılır.)
-RED=0; for n in $(seq 1 130); do [ "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"m1\",\"adim\":1}")" == 429 ] && RED=$((RED+1)) || true; done
+RED=0; for n in $(seq 1 130); do [ "$(post /api/ilerleme "{\"kod\":\"$KOD\",\"hikaye\":\"el1\",\"adim\":1}")" == 429 ] && RED=$((RED+1)) || true; done
 kontrol "hız sınırı: dakikada 120'den sonrası reddedilir (429)" evet "$([ $RED -gt 0 ] && echo evet || echo hayır)"
 
 echo "6) Kaldığı yerden devam ve sıralı açılma"
@@ -248,43 +245,43 @@ KOD3="$(dotnet "$YAYIN/VeliAkademisi.dll" veli-ekle "Sıra Deneme" "1-C" "$OKUL_
 # /api/durum cevabından istenen alanları "a|b|c" biçiminde çıkarır.
 dur() { curl -s "$ADRES/api/durum?kod=$KOD3&hikaye=$1" | python3 -c "
 import json,sys; d=json.load(sys.stdin); s={h['kod']:h['durum'] for h in d['hikayeler']}
-print(f\"{d['baslangicAdimi']}|{str(d['yarimKaldi']).lower()}|{s['m1']}|{s['m2a']}|{s['m2b']}\")"; }
+print(f\"{d['baslangicAdimi']}|{str(d['yarimKaldi']).lower()}|{s['el1']}|{s['el2']}|{s['el3']}\")"; }
 ilr() { post /api/ilerleme "{\"kod\":\"$KOD3\",\"hikaye\":\"$1\",\"adim\":$2}"; }
 toplam() { python3 -c "import json,sys; print(len(json.load(open(sys.argv[1],encoding='utf-8'))))" "$YAYIN/icerik/$1/steps.json"; }
 
-kontrol "ilk durum: m1 baştan, yarım değil; m1 başlanmadı, m2a ve m2b kilitli" "0|false|baslanmadi|kilitli|kilitli" "$(dur m1)"
-kontrol "bağlantı m1'e gider" "302 $ADRES/v/$KOD3/m1/" "$(yonlendirme "$ADRES/v/$KOD3")"
-kontrol "kilitli hikâyenin durumu sorulamaz (403)" 403 "$(durum "$ADRES/api/durum?kod=$KOD3&hikaye=m2a")"
-kontrol "kilitli hikâyeye ilerleme kaydedilmez (403)" 403 "$(ilr m2a 1)"
-kontrol "kilitli hikâyeye cevap kaydedilmez (403)" 403 "$(post /api/cevap "{\"kod\":\"$KOD3\",\"hikaye\":\"m2a\",\"adim\":1,\"secim\":0}")"
-kontrol "kilitli hikâyenin görseli verilmez (404)" 404 "$(durum "$ADRES/v/$KOD3/m2a/img/$(ls "$YAYIN/icerik/m2a/img" | head -1)")"
+kontrol "ilk durum: el1 baştan, yarım değil; el1 başlanmadı, el2 ve el3 kilitli" "0|false|baslanmadi|kilitli|kilitli" "$(dur el1)"
+kontrol "bağlantı el1'e gider" "302 $ADRES/v/$KOD3/el1/" "$(yonlendirme "$ADRES/v/$KOD3")"
+kontrol "kilitli hikâyenin durumu sorulamaz (403)" 403 "$(durum "$ADRES/api/durum?kod=$KOD3&hikaye=el2")"
+kontrol "kilitli hikâyeye ilerleme kaydedilmez (403)" 403 "$(ilr el2 1)"
+kontrol "kilitli hikâyeye cevap kaydedilmez (403)" 403 "$(post /api/cevap "{\"kod\":\"$KOD3\",\"hikaye\":\"el2\",\"adim\":1,\"secim\":0}")"
+kontrol "kilitli hikâyenin görseli verilmez (404)" 404 "$(durum "$ADRES/v/$KOD3/el2/img/$(ls "$YAYIN/icerik/el2/img" | head -1)")"
 
-ilr m1 7 > /dev/null
-kontrol "m1 adım 7'de bırakıldı: oradan devam, yarım kaldı" "7|true|devam|kilitli|kilitli" "$(dur m1)"
-kontrol "bağlantı yine m1'e gider" "302 $ADRES/v/$KOD3/m1/" "$(yonlendirme "$ADRES/v/$KOD3")"
+ilr el1 7 > /dev/null
+kontrol "el1 adım 7'de bırakıldı: oradan devam, yarım kaldı" "7|true|devam|kilitli|kilitli" "$(dur el1)"
+kontrol "bağlantı yine el1'e gider" "302 $ADRES/v/$KOD3/el1/" "$(yonlendirme "$ADRES/v/$KOD3")"
 
-ilr m1 $(( $(toplam m1) - 1 )) > /dev/null
-kontrol "m1 bitti: m1 tamamlandı (yeniden açılırsa baştan), m2a açıldı" "0|false|tamamlandi|baslanmadi|kilitli" "$(dur m1)"
-kontrol "bağlantı artık m2a'ya gider" "302 $ADRES/v/$KOD3/m2a/" "$(yonlendirme "$ADRES/v/$KOD3")"
-kontrol "m2a sayfası açılıyor" 200 "$(durum "$ADRES/v/$KOD3/m2a/")"
-kontrol "m2b hâlâ kilitli" "302 $ADRES/v/$KOD3" "$(yonlendirme "$ADRES/v/$KOD3/m2b/")"
-kontrol "bitmiş m1'e geri dönülebilir" 200 "$(durum "$ADRES/v/$KOD3/m1/")"
+ilr el1 $(( $(toplam el1) - 1 )) > /dev/null
+kontrol "el1 bitti: el1 tamamlandı (yeniden açılırsa baştan), el2 açıldı" "0|false|tamamlandi|baslanmadi|kilitli" "$(dur el1)"
+kontrol "bağlantı artık el2'ya gider" "302 $ADRES/v/$KOD3/el2/" "$(yonlendirme "$ADRES/v/$KOD3")"
+kontrol "el2 sayfası açılıyor" 200 "$(durum "$ADRES/v/$KOD3/el2/")"
+kontrol "el3 hâlâ kilitli" "302 $ADRES/v/$KOD3" "$(yonlendirme "$ADRES/v/$KOD3/el3/")"
+kontrol "bitmiş el1'e geri dönülebilir" 200 "$(durum "$ADRES/v/$KOD3/el1/")"
 
-ilr m1 3 > /dev/null   # bitmiş m1 tekrar izleniyor
-kontrol "bitmiş hikâye tekrar izlense de tamamlandı kalır, bağlantı m2a'ya gider" "302 $ADRES/v/$KOD3/m2a/" "$(yonlendirme "$ADRES/v/$KOD3")"
+ilr el1 3 > /dev/null   # bitmiş el1 tekrar izleniyor
+kontrol "bitmiş hikâye tekrar izlense de tamamlandı kalır, bağlantı el2'ya gider" "302 $ADRES/v/$KOD3/el2/" "$(yonlendirme "$ADRES/v/$KOD3")"
 
-for h in m2a m2b m3 m4 m5 m6 m7; do ilr $h $(( $(toplam $h) - 1 )) > /dev/null; done
-kontrol "hepsi bitti: bağlantı en son bakılan hikâyeye (m7) gider" "302 $ADRES/v/$KOD3/m7/" "$(yonlendirme "$ADRES/v/$KOD3")"
-sleep 1; ilr m3 2 > /dev/null
-kontrol "hepsi bitti, m3 tekrar izlendi: bağlantı m3'e gider" "302 $ADRES/v/$KOD3/m3/" "$(yonlendirme "$ADRES/v/$KOD3")"
-kontrol "durum: m7 son hikâye (sıradaki yok); 2 kart görseli, yazdırılabilir PDF, dış bağlantı yok" "None|2|m7-kartlar.pdf|True" \
-  "$(curl -s "$ADRES/api/durum?kod=$KOD3&hikaye=m7" | python3 -c "
+for h in el2 el3 el4 el5 el6 el7; do ilr $h $(( $(toplam $h) - 1 )) > /dev/null; done
+kontrol "hepsi bitti: bağlantı en son bakılan hikâyeye (el7) gider" "302 $ADRES/v/$KOD3/el7/" "$(yonlendirme "$ADRES/v/$KOD3")"
+sleep 1; ilr el4 2 > /dev/null
+kontrol "hepsi bitti, el4 tekrar izlendi: bağlantı el4'e gider" "302 $ADRES/v/$KOD3/el4/" "$(yonlendirme "$ADRES/v/$KOD3")"
+kontrol "durum: el7 son hikâye (sıradaki yok); 2 kart görseli, yazdırılabilir PDF, dış bağlantı yok" "None|2|el7-kartlar.pdf|True" \
+  "$(curl -s "$ADRES/api/durum?kod=$KOD3&hikaye=el7" | python3 -c "
 import json,sys; d=json.load(sys.stdin); m=d['materyaller']; print(d['sonraki'], len(m['gorseller']), (m['pdf'] or {}).get('dosya'), m['baglanti'] is None, sep='|')")"
-kontrol "  m7 PDF'i iniyor (application/pdf)" "200 application/pdf" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD3/m7/materyal/m7-kartlar.pdf")"
-# Gerçek materyaller: 8 hikâyenin her birinde materyaller.json, görseller ve PDF yerinde mi?
-kontrol "8 hikâyenin materyalleri yerinde (görsel sayısı)" "m1:0 m2a:0 m2b:0 m3:0 m4:2 m5:1 m6:1 m7:2" "$(for h in m1 m2a m2b m3 m4 m5 m6 m7; do printf '%s:%s ' "$h" "$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1],encoding='utf-8'))['gorseller']))" "$YAYIN/icerik/$h/materyaller.json")"; done | sed 's/ $//')"
-kontrol "8 sayfanın hepsi: onaylı sayfa + yalnızca belgelenmiş ekler; Google bağlantısı yok" "yok" \
-  "$(python3 "$GECICI/sayfa_denetle.py" "$YAYIN/icerik" "$ADRES" "$KOD3" m1 m2a m2b m3 m4 m5 m6 m7)"
+kontrol "  el7 PDF'i iniyor (application/pdf)" "200 application/pdf" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$ADRES/v/$KOD3/el7/materyal/el7-kartlar.pdf")"
+# Materyal yalnızca 7. hikâyede var (velinin kendisi için iki sayfa).
+kontrol "materyaller.json yalnızca el7'de, iki görselle" "el7:2" "$(for h in el1 el2 el3 el4 el5 el6 el7; do f="$YAYIN/icerik/$h/materyaller.json"; [ -f "$f" ] && printf '%s:%s ' "$h" "$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1],encoding='utf-8'))['gorseller']))" "$f")" || true; done | sed 's/ $//')"
+kontrol "7 sayfanın hepsi: onaylı sayfa + yalnızca belgelenmiş ekler; Google bağlantısı yok" "yok" \
+  "$(python3 "$GECICI/sayfa_denetle.py" "$YAYIN/icerik" "$ADRES" "$KOD3" el1 el2 el3 el4 el5 el6 el7)"
 
 echo "7) Tarayıcı testi (gerçek Chrome ile kayıt kancası)"
 # Ayrı bir deneme velisi: önceki velinin hız sınırı bu dakika dolmuş olabilir.
@@ -297,7 +294,7 @@ else
 fi
 # Tarayıcının gönderdiği kayıtlar veritabanına doğru düşmüş mü?
 VELI2="(select Id from Veliler where Kod='$KOD2')"
-kontrol "  veritabanında: m1 ilerlemesi soru adımında" "$SORU" "$(satir "select SonAdim from Ilerlemeler where VeliId=$VELI2 and Hikaye='m1'")"
+kontrol "  veritabanında: el1 ilerlemesi soru adımında" "$SORU" "$(satir "select SonAdim from Ilerlemeler where VeliId=$VELI2 and Hikaye='el1'")"
 kontrol "  veritabanında: iki seçim, sırayla B sonra C" "1,2" "$(satir "select group_concat(Secim) from (select Secim from Cevaplar where VeliId=$VELI2 and Adim=$SORU order by Id)")"
 
 echo "8) Yönetici girişi (kişisel hesaplar)"
@@ -433,7 +430,7 @@ kontrol "  sonuç sayfasında ad ve sınıf (Türkçe harfler doğru)" evet "$(i
 BAG="$(grep -o 'value="http://127.0.0.1:5080/v/[A-Za-z0-9_-]\{22\}"' "$GECICI/ekle.html" | head -1 | sed 's/^value="//; s/"$//')"
 kontrol "  tam bağlantı gösteriliyor (adresin sonundaki / atılmış)" evet "$([ -n "$BAG" ] && echo evet || echo hayır)"
 kontrol "  Kopyala düğmesi var" evet "$(icerir "$GECICI/ekle.html" 'class="btn kopyala"')"
-kontrol "  bağlantı çalışıyor (Modül 1'e gider)" "302 $BAG/m1/" "$(yonlendirme "$BAG")"
+kontrol "  bağlantı çalışıyor (1. hikâye'e gider)" "302 $BAG/el1/" "$(yonlendirme "$BAG")"
 kontrol "  veritabanında 1 veli arttı" "$((ONCE+1))" "$(veli_sayisi)"
 kontrol "  veli, ekleyen yöneticinin okuluna eklendi" "$OKUL_A" "$(satir "select OkulId from Veliler where Ad='Ayşe Hanım'")"
 
@@ -477,16 +474,16 @@ satir_sayisi() { grep -c '<tr data-veli=' "$1" || true; }
 
 sayfa_al "$ADRES/yonetim" "$GECICI/takip.html"
 kontrol "takip tablosunda bütün veliler" "$(veli_sayisi)" "$(satir_sayisi "$GECICI/takip.html")"
-kontrol "  'Sıra Deneme' m1: Tamamlandı" "Tamamlandı" "$(hucre "$GECICI/takip.html" "Sıra Deneme" m1)"
-kontrol "  'Sıra Deneme' m7: Tamamlandı" "Tamamlandı" "$(hucre "$GECICI/takip.html" "Sıra Deneme" m7)"
-BEKLENEN="%$(python3 -c "import sqlite3,sys,json; e=sqlite3.connect(sys.argv[1]).execute(\"select EnIleriAdim from Ilerlemeler i join Veliler v on v.Id=i.VeliId where v.Ad='Tarayıcı Deneme' and i.Hikaye='m1'\").fetchone()[0]; t=len(json.load(open(sys.argv[2],encoding='utf-8'))); print(min(99,(e+1)*100//t))" "$VeriTabani__Yol" "$YAYIN/icerik/m1/steps.json")"
-kontrol "  'Tarayıcı Deneme' m1: en ileri adıma göre yüzde" "$BEKLENEN" "$(hucre "$GECICI/takip.html" "Tarayıcı Deneme" m1)"
-kontrol "  'Tarayıcı Deneme' m2a: Başlanmadı" "Başlanmadı" "$(hucre "$GECICI/takip.html" "Tarayıcı Deneme" m2a)"
-kontrol "  'Mehmet Bey' m1: Başlanmadı" "Başlanmadı" "$(hucre "$GECICI/takip.html" "Mehmet Bey" m1)"
+kontrol "  'Sıra Deneme' el1: Tamamlandı" "Tamamlandı" "$(hucre "$GECICI/takip.html" "Sıra Deneme" el1)"
+kontrol "  'Sıra Deneme' el7: Tamamlandı" "Tamamlandı" "$(hucre "$GECICI/takip.html" "Sıra Deneme" el7)"
+BEKLENEN="%$(python3 -c "import sqlite3,sys,json; e=sqlite3.connect(sys.argv[1]).execute(\"select EnIleriAdim from Ilerlemeler i join Veliler v on v.Id=i.VeliId where v.Ad='Tarayıcı Deneme' and i.Hikaye='el1'\").fetchone()[0]; t=len(json.load(open(sys.argv[2],encoding='utf-8'))); print(min(99,(e+1)*100//t))" "$VeriTabani__Yol" "$YAYIN/icerik/el1/steps.json")"
+kontrol "  'Tarayıcı Deneme' el1: en ileri adıma göre yüzde" "$BEKLENEN" "$(hucre "$GECICI/takip.html" "Tarayıcı Deneme" el1)"
+kontrol "  'Tarayıcı Deneme' el2: Başlanmadı" "Başlanmadı" "$(hucre "$GECICI/takip.html" "Tarayıcı Deneme" el2)"
+kontrol "  'Mehmet Bey' el1: Başlanmadı" "Başlanmadı" "$(hucre "$GECICI/takip.html" "Mehmet Bey" el1)"
 
 sayfa_al "$ADRES/yonetim?sinif=1-C" "$GECICI/takip.html"
 kontrol "sınıf süzme (1-C): yalnızca 1 veli" 1 "$(satir_sayisi "$GECICI/takip.html")"
-kontrol "  o veli 'Sıra Deneme'" "Tamamlandı" "$(hucre "$GECICI/takip.html" "Sıra Deneme" m1)"
+kontrol "  o veli 'Sıra Deneme'" "Tamamlandı" "$(hucre "$GECICI/takip.html" "Sıra Deneme" el1)"
 sayfa_al "$ADRES/yonetim?ara=AY%C5%9EE" "$GECICI/takip.html"
 kontrol "arama 'AYŞE' (büyük harf): iki 'Ayşe Hanım'" 2 "$(satir_sayisi "$GECICI/takip.html")"
 sayfa_al "$ADRES/yonetim?ara=fatma%20han%C4%B1m" "$GECICI/takip.html"
@@ -497,8 +494,8 @@ kontrol "sonuçsuz arama: boş tablo mesajı" evet "$(icerir "$GECICI/takip.html
 VID="$(satir "select Id from Veliler where Ad='Tarayıcı Deneme'")"
 sayfa_al "$ADRES/yonetim/veli/$VID" "$GECICI/veli.html"
 kontrol "veli ayrıntısı açılıyor" evet "$(icerir "$GECICI/veli.html" 'Tarayıcı Deneme')"
-ILK_SORU="$(python3 -c "import json,sys,html; s=json.load(open(sys.argv[1],encoding='utf-8')); print(next(x['q'] for x in s if x['t']=='q'))" "$YAYIN/icerik/m1/steps.json")"
-kontrol "  m1 1. sorunun metni" evet "$(icerir "$GECICI/veli.html" "$ILK_SORU")"
+ILK_SORU="$(python3 -c "import json,sys,html; s=json.load(open(sys.argv[1],encoding='utf-8')); print(next(x['q'] for x in s if x['t']=='q'))" "$YAYIN/icerik/el1/steps.json")"
+kontrol "  el1 1. sorunun metni" evet "$(icerir "$GECICI/veli.html" "$ILK_SORU")"
 kontrol "  1. soru: ilk seçim B, son seçim C" 'data-ilk="B" data-son="C"' "$(grep -o 'data-soru="1" data-ilk="[A-C]*" data-son="[A-C]*"' "$GECICI/veli.html" | head -1 | sed 's/data-soru="1" //')"
 kontrol "  bağlantı ve Kopyala düğmesi" evet "$(icerir "$GECICI/veli.html" "value=\"http://127.0.0.1:5080/v/$KOD2\"")"
 kontrol "olmayan veli → 404" 404 "$(curl -s -o /dev/null -w '%{http_code}' -b "$CEREZ" "$ADRES/yonetim/veli/99999")"
@@ -546,39 +543,30 @@ echo "8d) Excel ve silme"
 indir() { curl -s -o "$2" -D "$2.baslik" -w '%{http_code}' -b "$CEREZ" "$1"; }   # indir <adres> <dosya>
 dosya_adi() { tr -d '\r' < "$1.baslik" | grep -i '^content-disposition:' | grep -o 'filename=[^;]*' | head -1 | sed 's/filename=//; s/"//g'; }
 
-# İdeal şıkkı olmayan (bütün şıkları eşit) bir soruya bir cevap: Excel'de "ideal" sütunu boş kalmalı.
-ESIT="$(python3 -c "import json,sys; s=json.load(open(sys.argv[1],encoding='utf-8')); print(next(k for k,x in enumerate(s) if x['t']=='q' and x.get('all')))" "$YAYIN/icerik/m1/steps.json")"
-kontrol "eşit şıklı soruya cevap kaydedildi" 204 "$(post /api/cevap "{\"kod\":\"$KOD3\",\"hikaye\":\"m1\",\"adim\":$ESIT,\"secim\":0}")"
-
 kontrol "Excel indiriliyor" 200 "$(indir "$ADRES/yonetim?handler=excel" "$GECICI/rapor.xlsx")"
-kontrol "  dosya adı (okulun adıyla)" evet "$(dosya_adi "$GECICI/rapor.xlsx" | gq -E '^veli-akademisi-deneme-okulu-a-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}\.xlsx$' && echo evet || echo hayır)"
-IDEAL1="$(python3 -c "import json,sys; s=json.load(open(sys.argv[1],encoding='utf-8')); print('ABC'[next(x for x in s if x['t']=='q')['ov']['i']])" "$YAYIN/icerik/m1/steps.json")"
-EXCEL="$(python3 - "$GECICI/rapor.xlsx" "$IDEAL1" <<'PY'
+kontrol "  dosya adı (okulun adıyla)" evet "$(dosya_adi "$GECICI/rapor.xlsx" | gq -E '^el-ele-deneme-okulu-a-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}\.xlsx$' && echo evet || echo hayır)"
+EXCEL="$(python3 - "$GECICI/rapor.xlsx" <<'PY'
 import sys, datetime, openpyxl
-k = openpyxl.load_workbook(sys.argv[1]); ideal1 = sys.argv[2]
+k = openpyxl.load_workbook(sys.argv[1])
 t, c = k["Takip"], k["Cevaplar"]
 sonuc = [",".join(k.sheetnames), str(t.max_row - 1)]
 takip = {r[0].value: [x.value for x in r] for r in t.iter_rows(min_row=2)}
 sonuc.append(takip.get("Ayşe Hanım", ["yok"]*3)[2])                      # Türkçe harfler ve "Başlanmadı"
-sonuc.append(takip.get("Sıra Deneme", ["yok"]*10)[9])                    # M7 sütunu
+sonuc.append(takip.get("Sıra Deneme", ["yok"]*10)[8])                    # 7. hikâye sütunu
 satirlar = [[x.value for x in r] for r in c.iter_rows(min_row=2)]
-tar = next((r for r in satirlar if r[0] == "Tarayıcı Deneme" and r[2].startswith("M1") and r[3] == 1), None)
-sonuc.append("yok" if tar is None else f"{tar[5]}>{tar[8]}|ideal:{tar[11]}|tarih:{isinstance(tar[7], datetime.datetime)}")
-sonuc.append("Hayır" if ideal1 != "C" else "Evet")                       # beklenen ideal sonucu (son seçim C)
-hiza = c.cell(row=2, column=5).alignment.vertical == "top" and all(c.cell(row=2, column=k).alignment.horizontal == "center" for k in (4, 6, 9, 12))
-esit = [r for r in satirlar if r[0] == "Sıra Deneme" and r[2].startswith("M1")]
-sonuc.append("esit-bos" if esit and esit[0][11] in (None, "") else "esit-dolu")
+tar = next((r for r in satirlar if r[0] == "Tarayıcı Deneme" and r[2].startswith("1. hikâye") and r[3] == 1), None)
+sonuc.append("yok" if tar is None else f"{tar[5]}>{tar[8]}|sütun:{len(tar)}|tarih:{isinstance(tar[7], datetime.datetime)}")
+hiza = c.cell(row=2, column=5).alignment.vertical == "top" and all(c.cell(row=2, column=k).alignment.horizontal == "center" for k in (4, 6, 9))
 sonuc.append("hiza-tamam" if hiza else "hiza-yanlis")
 print("#".join(str(x) for x in sonuc))
 PY
 )"
-IFS='#' read -r SAYFALAR TAKIPSATIR AYSE SIRA7 TARAYICI BEKIDEAL ESITSONUC HIZA <<< "$EXCEL"
+IFS='#' read -r SAYFALAR TAKIPSATIR AYSE SIRA7 TARAYICI HIZA <<< "$EXCEL"
 kontrol "  iki sayfa: Takip, Cevaplar" "Takip,Cevaplar" "$SAYFALAR"
 kontrol "  Takip: her veli bir satır" "$(veli_sayisi)" "$TAKIPSATIR"
-kontrol "  Takip: 'Ayşe Hanım' M1 Başlanmadı (Türkçe harfler doğru)" "Başlanmadı" "$AYSE"
-kontrol "  Takip: 'Sıra Deneme' M7 Tamamlandı" "Tamamlandı" "$SIRA7"
-kontrol "  Cevaplar: ilk B, son C, ideal sütunu, tarih hücresi" "B>C|ideal:$BEKIDEAL|tarih:True" "$TARAYICI"
-kontrol "  Cevaplar: eşit şıklı soruda ideal sütunu boş" "esit-bos" "$ESITSONUC"
+kontrol "  Takip: 'Ayşe Hanım' 1. hikâye Başlanmadı (Türkçe harfler doğru)" "Başlanmadı" "$AYSE"
+kontrol "  Takip: 'Sıra Deneme' 7. hikâye Tamamlandı" "Tamamlandı" "$SIRA7"
+kontrol "  Cevaplar: ilk B, son C, 11 sütun (değerlendirme sütunu yok), tarih hücresi" "B>C|sütun:11|tarih:True" "$TARAYICI"
 kontrol "  Cevaplar: hücreler üste hizalı, numara ve harf sütunları ortalı" "hiza-tamam" "$HIZA"
 
 kontrol "girişsiz Excel indirilemez" 302 "$(curl -s -o /dev/null -w '%{http_code}' "$ADRES/yonetim?handler=excel")"
@@ -684,7 +672,7 @@ kontrol "olmayan okula yönetici eklenmez (404)" "404" "$(T="$(belirtec_al "$ADR
 kontrol "onaysız okul pasife alınmaz" 1 "$(sis_islem "$O_ADRES" pasif >/dev/null; satir "select Etkin from Okullar where Id=$OKUL_B")"
 kontrol "okul pasife alındı" 0 "$(sis_islem "$O_ADRES" pasif "Anladim=true" >/dev/null; satir "select Etkin from Okullar where Id=$OKUL_B")"
 kontrol "  pasif okulun veli bağlantısı çalışmaz" 404 "$(durum "$ADRES/v/$KOD_B")"
-kontrol "  pasif okulun velisi kayıt gönderemez" 404 "$(post /api/ilerleme "{\"kod\":\"$KOD_B\",\"hikaye\":\"m1\",\"adim\":0}")"
+kontrol "  pasif okulun velisi kayıt gönderemez" 404 "$(post /api/ilerleme "{\"kod\":\"$KOD_B\",\"hikaye\":\"el1\",\"adim\":0}")"
 Y="$(git_c "$GECICI/cerez-b3.txt" "$ADRES/yonetim")"
 kontrol "  pasif okulun yöneticisinin açık oturumu kapandı" "302 $ADRES/yonetim/giris" "${Y%%\?*}"
 kontrol "  pasif okulun yöneticisi giriş yapamaz" evet "$(giris bora.b "$SIFRE_B-yeni" "$GECICI/cerez-b4.txt" >/dev/null; grep -q 'kullanımı şu an kapalı' "$GECICI/giris.html" && echo evet || echo hayır)"
@@ -714,8 +702,8 @@ GECICI_I="$(python3 -c "import re,sys; m=re.search(r'data-gecici=\"ilce.izleyici
 CI="$GECICI/cerez-i.txt"
 kontrol "ilçe izleyicisi açıldı, geçici şifreyle girdi" "302 $ADRES/yonetim/sifre" "$(giris ilce.izleyici "$GECICI_I" "$CI")"
 kontrol "  kendi şifresini belirledi" "302 $ADRES/yonetim/sifre?degisti=true" "$(sifre_degistir "$CI" "$GECICI_I" "ilce-kendi-sifresi-1")"
-# B okulunun velisi m1'i bitirsin: ilçe sayılarında görünmeli.
-post /api/ilerleme "{\"kod\":\"$KOD_B\",\"hikaye\":\"m1\",\"adim\":$(( $(toplam m1) - 1 ))}" > /dev/null
+# B okulunun velisi el1'i bitirsin: ilçe sayılarında görünmeli.
+post /api/ilerleme "{\"kod\":\"$KOD_B\",\"hikaye\":\"el1\",\"adim\":$(( $(toplam el1) - 1 ))}" > /dev/null
 curl -s -b "$CI" "$ADRES/yonetim/ilce" > "$GECICI/ilce.html"
 ilce_hucre() { python3 -c "
 import re,sys
@@ -723,8 +711,8 @@ s=open(sys.argv[1],encoding='utf-8').read()
 tr=re.search(r'<tr data-okul=\"'+re.escape(sys.argv[2])+r'\">(.*?)</tr>', s, re.S)
 if not tr: print('satır yok'); sys.exit()
 v=lambda a: (re.search(a+r'>\s*([0-9]+)\s*<', tr.group(1)) or [None,'?'])[1]
-print(v('data-sayi=\"veli\"'), v('data-sayi=\"baslayan\"'), v('data-hikaye=\"m1\"'), v('data-hikaye=\"m2a\"'), sep='|')" "$GECICI/ilce.html" "$1"; }
-kontrol "  B okulu: 1 veli, 1 başlayan, m1'i 1 kişi bitirdi, m2a 0" "1|1|1|0" "$(ilce_hucre "Deneme Okulu B")"
+print(v('data-sayi=\"veli\"'), v('data-sayi=\"baslayan\"'), v('data-hikaye=\"el1\"'), v('data-hikaye=\"el2\"'), sep='|')" "$GECICI/ilce.html" "$1"; }
+kontrol "  B okulu: 1 veli, 1 başlayan, el1'i 1 kişi bitirdi, el2 0" "1|1|1|0" "$(ilce_hucre "Deneme Okulu B")"
 kontrol "  C okulu: 0 veli" "0|0|0|0" "$(ilce_hucre "Deneme Okulu C")"
 kontrol "  toplam satırı var" evet "$(grep -q 'id="toplam"' "$GECICI/ilce.html" && echo evet || echo hayır)"
 kontrol "  veli adı ve kodu sayfada yok" "hayır|hayır" "$(grep -q 'Bora Veli' "$GECICI/ilce.html" && echo evet || echo hayır)|$(grep -q "$KOD_B" "$GECICI/ilce.html" && echo evet || echo hayır)"
@@ -740,14 +728,14 @@ kontrol "günlükte istek adresleri yazılmıyor" yok "$(grep -q 'Request starti
 echo "8k) Kapatılmış hikâye: paketteki ayarla (ayrı site ve veritabanı)"
 K_ADRES="http://127.0.0.1:5083"
 K_DB="$GECICI/kapali/v.db"
-kapali_VA() { env -u Uygulama__KapaliHikayeler VeriTabani__Yol="$K_DB" ASPNETCORE_URLS="$K_ADRES" dotnet "$YAYIN/VeliAkademisi.dll" "$@"; }
-kontrol "pakette kapalı olan hikâye: yalnızca m4" "m4" "$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['Uygulama']['KapaliHikayeler'])" "$YAYIN/appsettings.json")"
-HATALI_KOD="$(Uygulama__KapaliHikayeler=m9 VeriTabani__Yol="$GECICI/kapali-hatali.db" dotnet "$YAYIN/VeliAkademisi.dll" okul-ekle X 2>&1 || true)"
-kontrol "yanlış yazılmış hikâye kodunda site açılmaz, nedeni yazılır" evet "$(echo "$HATALI_KOD" | gq 'bilinmeyen hikâye kodu "m9"' && echo evet || echo hayır)"
+kapali_VA() { env Uygulama__KapaliHikayeler=el5 VeriTabani__Yol="$K_DB" ASPNETCORE_URLS="$K_ADRES" dotnet "$YAYIN/VeliAkademisi.dll" "$@"; }
+kontrol "pakette kapalı hikâye yok" "" "$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['Uygulama']['KapaliHikayeler'])" "$YAYIN/appsettings.json")"
+HATALI_KOD="$(Uygulama__KapaliHikayeler=el9 VeriTabani__Yol="$GECICI/kapali-hatali.db" dotnet "$YAYIN/VeliAkademisi.dll" okul-ekle X 2>&1 || true)"
+kontrol "yanlış yazılmış hikâye kodunda site açılmaz, nedeni yazılır" evet "$(echo "$HATALI_KOD" | gq 'bilinmeyen hikâye kodu "el9"' && echo evet || echo hayır)"
 kapali_VA okul-ekle "Kapalı Deneme" > /dev/null
 KA="$(kapali_VA veli-ekle "Yeni" "1" 1 | sed -n 's/^Kod: //p')"      # sırayla ilerleyen veli
-KY="$(kapali_VA veli-ekle "Yarida" "1" 1 | sed -n 's/^Kod: //p')"    # m4 kapatılmadan önce m4'ün ortasında kalmış veli
-KH="$(kapali_VA veli-ekle "Hepsi" "1" 1 | sed -n 's/^Kod: //p')"     # hepsini bitirmiş, en son m4'e bakmış veli
+KY="$(kapali_VA veli-ekle "Yarida" "1" 1 | sed -n 's/^Kod: //p')"    # el5 kapatılmadan önce el5'ün ortasında kalmış veli
+KH="$(kapali_VA veli-ekle "Hepsi" "1" 1 | sed -n 's/^Kod: //p')"     # hepsini bitirmiş, en son el5'e bakmış veli
 python3 - "$K_DB" "$KY" "$KH" <<'PY'
 import sqlite3, sys
 db = sqlite3.connect(sys.argv[1])
@@ -755,30 +743,30 @@ no = lambda kod: db.execute("select Id from Veliler where Kod=?", (kod,)).fetcho
 def ekle(veli, h, adim, bitti, zaman):
     db.execute("insert into Ilerlemeler (VeliId,Hikaye,EnIleriAdim,SonAdim,Tamamlandi,IlkGiris,SonGuncelleme) values (?,?,?,?,?,?,?)",
                (veli, h, adim, adim, bitti, zaman, zaman))
-for h in ["m1", "m2a", "m2b", "m3"]: ekle(no(sys.argv[2]), h, 5, 1, "2026-12-01 10:00:00")
-ekle(no(sys.argv[2]), "m4", 12, 0, "2026-12-02 10:00:00")
-for h in ["m1", "m2a", "m2b", "m3", "m5", "m6", "m7"]: ekle(no(sys.argv[3]), h, 5, 1, "2026-12-01 10:00:00")
-ekle(no(sys.argv[3]), "m4", 5, 1, "2026-12-02 10:00:00")
+for h in ["el1", "el2", "el3", "el4"]: ekle(no(sys.argv[2]), h, 5, 1, "2026-12-01 10:00:00")
+ekle(no(sys.argv[2]), "el5", 12, 0, "2026-12-02 10:00:00")
+for h in ["el1", "el2", "el3", "el4", "el6", "el7"]: ekle(no(sys.argv[3]), h, 5, 1, "2026-12-01 10:00:00")
+ekle(no(sys.argv[3]), "el5", 5, 1, "2026-12-02 10:00:00")
 db.commit()
 PY
 # (İşlev yerine doğrudan "env" ile başlatılır; böylece K_PID sitenin kendi numarasıdır ve site test bitince kapanır.)
-env -u Uygulama__KapaliHikayeler VeriTabani__Yol="$K_DB" ASPNETCORE_URLS="$K_ADRES" dotnet "$YAYIN/VeliAkademisi.dll" > "$GECICI/kapali.log" 2>&1 &
+env Uygulama__KapaliHikayeler=el5 VeriTabani__Yol="$K_DB" ASPNETCORE_URLS="$K_ADRES" dotnet "$YAYIN/VeliAkademisi.dll" > "$GECICI/kapali.log" 2>&1 &
 K_PID=$!
 trap 'kill "$SITE_PID" "$K_PID" 2>/dev/null || true; wait "$SITE_PID" "$K_PID" 2>/dev/null || true' EXIT
 for i in $(seq 1 30); do curl -s "$K_ADRES/saglik" > /dev/null && break; sleep 1; done
 k_ilr() { curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" -d "{\"kod\":\"$1\",\"hikaye\":\"$2\",\"adim\":$3}" "$K_ADRES/api/ilerleme"; }
-k_dur() { curl -s "$K_ADRES/api/durum?kod=$1&hikaye=$2" | python3 -c "import json,sys; d=json.load(sys.stdin); h={x['kod']:x['durum'] for x in d['hikayeler']}; print(d['sonraki'], h['m4'], h['m5'], sep='|')"; }
-for h in m1 m2a m2b m3; do k_ilr "$KA" $h $(( $(toplam $h) - 1 )) > /dev/null; done
-kontrol "m3 bitince sıradaki m5; m4 kilitli görünür, m5 açılır" "m5|kilitli|baslanmadi" "$(k_dur "$KA" m3)"
-kontrol "  veli bağlantısı m5'e gider" "302 $K_ADRES/v/$KA/m5/" "$(yonlendirme "$K_ADRES/v/$KA")"
-kontrol "  m4 adresi elle yazılsa da açılmaz" "302 $K_ADRES/v/$KA" "$(yonlendirme "$K_ADRES/v/$KA/m4/")"
-kontrol "m4'ün ortasındaki veli m5'e geçer" "302 $K_ADRES/v/$KY/m5/" "$(yonlendirme "$K_ADRES/v/$KY")"
-kontrol "  m4 ona da açılmaz" "302 $K_ADRES/v/$KY" "$(yonlendirme "$K_ADRES/v/$KY/m4/")"
-kontrol "  m4'ün görseli, kartı ve PDF'i verilmez" "404|404|404" "$(durum "$K_ADRES/v/$KY/m4/img/$(ls "$YAYIN/icerik/m4/img" | head -1)")|$(durum "$K_ADRES/v/$KY/m4/materyal/m4-kart-1.webp")|$(durum "$K_ADRES/v/$KY/m4/materyal/m4-kartlar.pdf")"
-kontrol "  m4'e kayıt yapılmaz" 403 "$(k_ilr "$KY" m4 13)"
-kontrol "  eski m4 kaydı duruyor" "12|0" "$(python3 -c "import sqlite3,sys; print(*sqlite3.connect(sys.argv[1]).execute(\"select i.EnIleriAdim,i.Tamamlandi from Ilerlemeler i join Veliler v on v.Id=i.VeliId where v.Kod=? and i.Hikaye='m4'\",(sys.argv[2],)).fetchone(),sep='|')" "$K_DB" "$KY")"
-kontrol "hepsini bitirmiş veli m4'e değil, açık bir hikâyeye gider" 200 "$(curl -s -L -o /dev/null -w "%{http_code}" -H "Cookie: va-baslarken=1" --max-redirs 3 "$K_ADRES/v/$KH")"
-kontrol "  m4'e yönlenmiyor" hayır "$(yonlendirme "$K_ADRES/v/$KH" | gq '/m4/' && echo evet || echo hayır)"
+k_dur() { curl -s "$K_ADRES/api/durum?kod=$1&hikaye=$2" | python3 -c "import json,sys; d=json.load(sys.stdin); h={x['kod']:x['durum'] for x in d['hikayeler']}; print(d['sonraki'], h['el5'], h['el6'], sep='|')"; }
+for h in el1 el2 el3 el4; do k_ilr "$KA" $h $(( $(toplam $h) - 1 )) > /dev/null; done
+kontrol "el4 bitince sıradaki el6; el5 kilitli görünür, el6 açılır" "el6|kilitli|baslanmadi" "$(k_dur "$KA" el4)"
+kontrol "  veli bağlantısı el6'e gider" "302 $K_ADRES/v/$KA/el6/" "$(yonlendirme "$K_ADRES/v/$KA")"
+kontrol "  el5 adresi elle yazılsa da açılmaz" "302 $K_ADRES/v/$KA" "$(yonlendirme "$K_ADRES/v/$KA/el5/")"
+kontrol "el5'ün ortasındaki veli el6'e geçer" "302 $K_ADRES/v/$KY/el6/" "$(yonlendirme "$K_ADRES/v/$KY")"
+kontrol "  el5 ona da açılmaz" "302 $K_ADRES/v/$KY" "$(yonlendirme "$K_ADRES/v/$KY/el5/")"
+kontrol "  el5'ün görseli verilmez" "404" "$(durum "$K_ADRES/v/$KY/el5/img/$(ls "$YAYIN/icerik/el5/img" | head -1)")"
+kontrol "  el5'e kayıt yapılmaz" 403 "$(k_ilr "$KY" el5 13)"
+kontrol "  eski el5 kaydı duruyor" "12|0" "$(python3 -c "import sqlite3,sys; print(*sqlite3.connect(sys.argv[1]).execute(\"select i.EnIleriAdim,i.Tamamlandi from Ilerlemeler i join Veliler v on v.Id=i.VeliId where v.Kod=? and i.Hikaye='el5'\",(sys.argv[2],)).fetchone(),sep='|')" "$K_DB" "$KY")"
+kontrol "hepsini bitirmiş veli el5'e değil, açık bir hikâyeye gider" 200 "$(curl -s -L -o /dev/null -w "%{http_code}" -H "Cookie: va-baslarken=1" --max-redirs 3 "$K_ADRES/v/$KH")"
+kontrol "  el5'e yönlenmiyor" hayır "$(yonlendirme "$K_ADRES/v/$KH" | gq '/el5/' && echo evet || echo hayır)"
 kill "$K_PID" 2>/dev/null || true; wait "$K_PID" 2>/dev/null || true
 
 echo "9) Site günlüğü"

@@ -18,7 +18,7 @@ Bu betikler, sunucudaki adımların aynısıyla GitHub'ın Ubuntu 24.04 makinesi
 - Windows bilgisayar ve **PowerShell**. Başlat menüsüne "PowerShell" yazıp açın.
   - PowerShell'de yapıştırmak için: **sağ tık** ya da **Ctrl+V**.
   - Seçip kopyalamak için: fareyle seçin, **Enter** ya da **sağ tık**.
-- Ses paketi: `Veli_Akademisi_8_Hikaye_Sesli.zip` (bilgisayarınızda).
+- Ses paketi: `ElEle_sesler.zip` (bilgisayarınızda).
 
 ## 1) DNS kaydı (Turhost paneli)
 
@@ -71,16 +71,16 @@ Sistem yöneticisi şifresini bir yere not edin.
 Dosyanın yerini kendi bilgisayarınıza göre yazın (örnek):
 
 ```
-scp -P 23422 "C:\Users\KULLANICI\Downloads\Veli_Akademisi_8_Hikaye_Sesli.zip" root@109.232.220.177:/root/
+scp -P 23422 "C:\Users\KULLANICI\Downloads\ElEle_sesler.zip" root@109.232.220.177:/root/
 ```
 
 Yükleme bitince sunucuya bağlı pencerede:
 
 ```
-sudo bash kurulum.sh sesler /root/Veli_Akademisi_8_Hikaye_Sesli.zip
+sudo bash kurulum.sh sesler /root/ElEle_sesler.zip
 ```
 
-Beklenen: `mp3: 729   ortam.wav: 8` ve `TAMAM`.
+Paket önce denetlenir; eksik ya da bozuk tek ses varsa sunucuda hiçbir şey değişmez. Beklenen: `TAMAM  sesler yerinde`.
 
 ## 6) HTTPS (DNS kaydı yayıldıktan sonra)
 
@@ -133,6 +133,7 @@ son çare olarak (iki yönetici de ulaşılamıyorsa) okulun ayrıntı sayfasın
 | `sudo veliakademisi-guncelle` | GitHub'daki son sürümü kurar; açılmazsa önceki sürüme kendiliğinden döner |
 | `sudo veliakademisi-yedek` | Hemen bir yedek alır (`/var/backups/veliakademisi/`) |
 | `sudo bash /root/kurulum/kurulum.sh ses-guncelle /root/<zip>` | Yeniden üretilen ses dosyalarını yerine koyar; yalnızca sitede var olan adlar kabul edilir, tek bir hatalı dosyada hiçbiri değişmez; eskiler `/var/backups/veliakademisi/ses-<tarih-saat>/` altına yedeklenir |
+| `sudo bash /root/kurulum/kurulum.sh kayitlari-sil` | **Bütün** velileri, ilerlemeleri ve cevapları siler (okullar ve yönetici hesapları kalır). Önce yedek alır, `SIL` yazılmadan silmez. |
 | `sudo bash /root/kurulum/kurulum.sh okul-ekle "Okulun adı"` | Okul ekler (normalde sistem yöneticisi sayfasından yapılır) |
 
 ## Çok okullu sürüme geçiş (27 Ekim'de kurulan sunucu için, bir kez)
